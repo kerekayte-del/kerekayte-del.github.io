@@ -62,7 +62,8 @@ b{font-weight:600;color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
 .right{display:flex;align-items:center;gap:10px}
 .sw{font:inherit;font-size:12.5px;font-weight:500;line-height:1.2;color:var(--soft);background:var(--box);border:1px solid var(--line2);border-radius:999px;padding:7px 13px;cursor:pointer}
-.sw[aria-pressed=true]{color:#79c0ff;border-color:#1f6feb;background:#0c1d33}
+.pfb{display:inline-flex;align-items:center;gap:4px;max-width:46vw}
+#pfName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sw:focus-visible{outline:2px solid #388bfd;outline-offset:2px}
 .ob{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;margin-top:14px;padding:9px 12px;border:1px solid #1f6feb;background:#0c1d33;border-radius:10px;font-size:12.5px;color:#79c0ff}
 .ob .up{color:var(--green)}.ob .dn{color:var(--red)}
@@ -83,11 +84,10 @@ b{font-weight:600;color:var(--ink)}
 </style>
 <div class="top">
 <span class="eye">Binance Spot · <span id="save">kayıt açık</span></span>
-<span class="right"><span class="st" id="st"><i class="dot"></i><span id="stText">bağlanıyor…</span></span><button class="sw" id="swap" type="button" aria-pressed="false">⇄ Takas</button></span>
+<span class="right"><span class="st" id="st"><i class="dot"></i><span id="stText">bağlanıyor…</span></span><button class="sw pfb" id="pfBtn" type="button" aria-haspopup="dialog"><span id="pfName">Ana portföy</span> ▾</button></span>
 </div>
-<div class="ob" id="oldBar" hidden><span>Eski coinlerin gösteriliyor</span><span id="diff"></span></div>
 <div class="hero">
-<div class="lab" id="heroLab">Güncel portföy</div>
+<div class="lab" id="heroLab">Ana portföy</div>
 <div class="big" id="total">—</div>
 <div class="tryv" id="totalTry">— TRY</div>
 <div class="chg" id="chg" hidden></div>
@@ -152,6 +152,51 @@ td small{display:block;color:var(--amber);font-size:11px;margin-top:2px}
 </section>
 </div>
 
+<div class="sheet" id="sheet" hidden>
+<style>
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sh-bg{position:absolute;inset:0;background:rgba(1,4,9,.72)}
+.sh{position:relative;width:100%;max-width:600px;max-height:88vh;overflow:auto;background:var(--bg);border:1px solid var(--line2);border-radius:16px 16px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+@media (min-width:640px){.sheet{align-items:center}.sh{border-radius:16px}}
+.sh-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sh-hd h3{margin:0;font-size:16px;font-weight:600}
+.x{background:none;border:0;color:var(--mut);font-size:18px;width:44px;height:44px;cursor:pointer}
+.pf{display:flex;gap:6px;margin-bottom:8px}
+.pf-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:var(--box);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:56px}
+.pf-main:focus-visible{outline:2px solid #388bfd;outline-offset:2px}
+.pf.on .pf-main{border-color:#1f6feb;background:#0c1d33}
+.pf-n{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-v{grid-row:span 2;font-weight:600;font-size:13.5px;white-space:nowrap;text-align:right}
+.pf-d{font-size:12px;color:var(--mut)}.pf-d.up{color:var(--green)}.pf-d.dn{color:var(--red)}.pf.on .pf-d{color:#79c0ff}
+.pf-ed{width:44px;flex:none;background:var(--box);border:1px solid var(--line);border-radius:10px;color:var(--mut);font-size:15px;cursor:pointer}
+.pf-in{font:inherit;font-size:16px;font-weight:600;width:100%;background:var(--bg);color:var(--ink);border:1px solid #388bfd;border-radius:8px;padding:5px 8px}
+.sh-ft,.row{display:flex;gap:8px;margin-top:12px}.sh-ft .sw,.row .sw{flex:1;padding:10px}
+.sh textarea{display:block;width:100%;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--box);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:10px;resize:vertical;word-break:break-all}
+.sh .pri{width:100%;margin-top:8px;padding:10px;background:#1f6feb;border-color:#1f6feb;color:#fff}
+.msg{font-size:12.5px;margin:8px 0 0;color:var(--mut)}.msg.ok{color:var(--green)}.msg.err{color:var(--red)}
+#bkBox,#rsBox{margin-top:12px}
+#bkBox .hint,#rsBox .hint{margin:0 0 8px}
+</style>
+<div class="sh-bg" data-close></div>
+<div class="sh" role="dialog" aria-modal="true" aria-labelledby="shT">
+<div class="sh-hd"><h3 id="shT">Portföylerim</h3><button class="x" type="button" data-close aria-label="Kapat">✕</button></div>
+<div id="pfList"></div>
+<div class="sh-ft"><button class="sw" id="bkBtn" type="button">Yedekle</button><button class="sw" id="rsBtn" type="button">Geri yükle</button></div>
+<div id="bkBox" hidden>
+<p class="hint">Bu kod 5 portföyünün hepsini içerir. Kopyala ya da paylaş, kendine WhatsApp'tan veya not olarak gönder.</p>
+<textarea id="bkCode" rows="3" readonly aria-label="Yedek kodu"></textarea>
+<div class="row"><button class="sw" id="bkCopy" type="button">Kopyala</button><button class="sw" id="bkShare" type="button">Paylaş</button></div>
+<p class="msg" id="bkMsg"></p>
+</div>
+<div id="rsBox" hidden>
+<p class="hint">Daha önce aldığın yedek kodunu yapıştır. Şu anki 5 portföyünün yerine geçer.</p>
+<textarea id="rsCode" rows="3" placeholder="KRIPTO1:…" aria-label="Yedek kodunu yapıştır"></textarea>
+<button class="sw pri" id="rsGo" type="button">Yedeği yükle</button>
+<p class="msg" id="rsMsg"></p>
+</div>
+</div>
+</div>
+
 <script>
 {
 const TARGET = 100000, REF = 'ADA';
@@ -188,11 +233,37 @@ function readList(k){
   return Array.isArray(v) ? v.filter(h => h && typeof h.s === 'string' && num(h.q) > 0)
     .map(h => ({s: h.s, q: String(h.q), id: h.id || null})) : null;
 }
-// İki ayrı liste: şimdiki coinler ve takas öncesi (eski) coinler
-const lists = {now: readList(KEY) || [], old: readList(OLDKEY)};
-let mode = 'now', holds = lists.now;
-const allHolds = () => [...lists.now, ...(lists.old || [])];
-function save(){ store(mode === 'old' ? OLDKEY : KEY, holds.filter(h => num(h.q) > 0)); }
+// ---- 5 portföy: hangisi seçiliyse o aktif ----
+const PFKEY = 'portfoy.portfoyler.v1', PFN = 5;
+const DEFN = i => i === 0 ? 'Ana portföy' : `Portföy ${i + 1}`;
+function cleanList(v){
+  return Array.isArray(v) ? v.filter(h => h && typeof h.s === 'string' && num(h.q) > 0)
+    .map(h => ({s: h.s.slice(0, 20), q: String(h.q).slice(0, 40), id: typeof h.id === 'string' ? h.id.slice(0, 80) : null})) : [];
+}
+function makePF(raw){
+  const p = Array.from({length: PFN}, (_, i) => {
+    const r = raw && Array.isArray(raw.p) ? raw.p[i] : null;
+    const n = r && typeof r.n === 'string' && r.n.trim() ? r.n.trim().slice(0, 24) : DEFN(i);
+    return {n, h: cleanList(r && r.h)};
+  });
+  const a = raw && Number.isInteger(raw.a) && raw.a >= 0 && raw.a < PFN ? raw.a : 0;
+  return {a, p};
+}
+let migrated = false;
+let PF = (() => {
+  const v = load(PFKEY);
+  if (v && Array.isArray(v.p)) return makePF(v);
+  // önceki sürümden taşı: şimdiki adetler → Ana portföy, takas öncesi coinler → Eski portföy
+  migrated = true;
+  const now = readList(KEY) || [], old = readList(OLDKEY);
+  const raw = {a: 0, p: [{n: 'Ana portföy', h: now}]};
+  if (old && old.length) raw.p[1] = {n: 'Eski portföy', h: old};
+  return makePF(raw);
+})();
+let holds = PF.p[PF.a].h;
+const allHolds = () => PF.p.flatMap(x => x.h);
+function save(){ store(PFKEY, {a: PF.a, p: PF.p.map(x => ({n: x.n, h: x.h.filter(h => num(h.q) > 0)}))}); }
+if (migrated) save();
 
 // ---- fiyatlar ----
 const bp = {}, gp = {}, bo = {}, go = {};   // bp/gp: şimdiki fiyat, bo/go: 24 saat önceki fiyat (Binance / CoinGecko)
@@ -324,12 +395,7 @@ function sum(list){
 function render(){
   const t = sum(holds);
   const have = holds.some(h => num(h.q) > 0);
-  if (mode === 'old'){
-    const r2 = v => Math.round(v * 100) / 100;           // ekrandaki toplamlarla birebir tutsun
-    const d = r2(r2(t) - r2(sum(lists.now))), el = $('diff');
-    el.className = d > 0.005 ? 'up' : d < -0.005 ? 'dn' : '';
-    el.textContent = Math.abs(d) < 0.005 ? 'şimdikiyle aynı' : `şimdikinden ${d > 0 ? '+' : '−'}${loc(Math.abs(d), 2, 2)} $ ${d > 0 ? 'fazla' : 'az'}`;
-  }
+  if (!$('sheet').hidden) updateList();
   const m = t > 0 ? TARGET / t : null;
 
   $('total').innerHTML = have && t === 0 ? '—' : loc(t, 2, 2) + ' <span>USDT</span>';
@@ -523,22 +589,140 @@ hb.addEventListener('focusout', e => {
   if (el && num(e.target.value) === 0) drop(el);
 });
 hb.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.q')) e.target.blur(); });
-function setMode(m){
-  if (m === 'old' && !lists.old){
-    lists.old = lists.now.map(h => ({...h}));   // ilk açılışta şimdikinin kopyasıyla başlar
-    store(OLDKEY, lists.old.filter(h => num(h.q) > 0));
-  }
-  mode = m; holds = lists[m];
-  const old = m === 'old';
-  document.body.classList.toggle('old', old);
-  $('swap').setAttribute('aria-pressed', String(old));
-  $('swap').textContent = old ? '✕ Kapat' : '⇄ Takas';
-  $('oldBar').hidden = !old;
-  $('heroLab').textContent = old ? 'Eski portföy (takas öncesi)' : 'Güncel portföy';
-  $('holdTitle').textContent = old ? 'Eski adetler' : 'Mevcut adetler';
+function labels(){ $('pfName').textContent = PF.p[PF.a].n; $('heroLab').textContent = PF.p[PF.a].n; }
+function setActive(i){
+  PF.a = i; holds = PF.p[i].h; save(); labels();
   buildHolds(); render(); resub(); cgPrices();
 }
-$('swap').addEventListener('click', () => setMode(mode === 'old' ? 'now' : 'old'));
+
+// ---- portföy listesi ----
+const r2 = v => Math.round(v * 100) / 100;              // ekrandaki toplamlarla birebir tutsun
+function buildList(){
+  $('pfList').innerHTML = PF.p.map((x, i) => `<div class="pf${i === PF.a ? ' on' : ''}" data-i="${i}">
+<div class="pf-main" role="button" tabindex="0" data-pick="${i}"><span class="pf-n" data-k="n">${esc(x.n)}</span><span class="pf-v" data-k="v">—</span><span class="pf-d" data-k="d"></span></div>
+<button class="pf-ed" type="button" data-edit="${i}" aria-label="${esc(x.n)} adını değiştir">✎</button></div>`).join('');
+  updateList();
+}
+function updateList(){
+  const at = r2(sum(holds));
+  for (const el of $('pfList').querySelectorAll('.pf')){
+    const i = +el.dataset.i, list = PF.p[i].h, has = list.some(h => num(h.q) > 0), t = r2(sum(list));
+    setK(el, 'v', has ? loc(t, 2, 2) + ' USDT' : '—');
+    let txt, cls = '';
+    if (i === PF.a) txt = 'aktif';
+    else if (!has) txt = 'boş';
+    else {
+      const d = r2(t - at);
+      cls = d > 0.005 ? 'up' : d < -0.005 ? 'dn' : '';
+      txt = Math.abs(d) < 0.005 ? 'aktifle aynı' : `aktiften ${d > 0 ? '+' : '−'}${loc(Math.abs(d), 2, 2)} $`;
+    }
+    const de = el.querySelector('[data-k="d"]');
+    if (de.textContent !== txt) de.textContent = txt;
+    de.className = 'pf-d ' + cls;
+  }
+}
+function editName(i){
+  const n = $('pfList').querySelector(`.pf[data-i="${i}"] .pf-n`);
+  if (!n || n.querySelector('input')) return;
+  n.innerHTML = `<input class="pf-in" maxlength="24" value="${esc(PF.p[i].n)}" aria-label="Portföy adı" enterkeyhint="done">`;
+  const inp = n.querySelector('input');
+  inp.focus(); inp.select();
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); inp.blur(); } });
+  inp.addEventListener('blur', () => {
+    PF.p[i].n = inp.value.trim().slice(0, 24) || DEFN(i);
+    save(); n.textContent = PF.p[i].n;
+    n.closest('.pf').querySelector('.pf-ed').setAttribute('aria-label', PF.p[i].n + ' adını değiştir');
+    if (i === PF.a) labels();
+  }, {once: true});
+}
+function openSheet(){
+  buildList(); $('bkBox').hidden = true; $('rsBox').hidden = true;
+  $('sheet').hidden = false; document.body.style.overflow = 'hidden';
+  $('sheet').querySelector('.pf.on .pf-main').focus({preventScroll: true});
+}
+function closeSheet(){
+  $('sheet').hidden = true; document.body.style.overflow = '';
+  $('pfBtn').focus({preventScroll: true});
+}
+$('pfBtn').addEventListener('click', openSheet);
+$('sheet').addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) return closeSheet();
+  if (e.target.closest('.pf-in')) return;
+  const ed = e.target.closest('[data-edit]'); if (ed) return editName(+ed.dataset.edit);
+  const pk = e.target.closest('[data-pick]');
+  if (pk){ const i = +pk.dataset.pick; if (i !== PF.a) setActive(i); closeSheet(); }
+});
+$('sheet').addEventListener('keydown', e => {
+  if (e.key === 'Escape') return closeSheet();
+  if (e.target.closest('.pf-in')) return;
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-pick]')){ e.preventDefault(); e.target.click(); }
+});
+
+// ---- yedekle / geri yükle ----
+function toB64(str){
+  let b = ''; for (const x of new TextEncoder().encode(str)) b += String.fromCharCode(x);
+  return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function fromB64(t){
+  t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '=';
+  const s = atob(t), b = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+  return new TextDecoder().decode(b);
+}
+function backupCode(){
+  return 'KRIPTO1:' + toB64(JSON.stringify({v: 1, a: PF.a,
+    p: PF.p.map(x => ({n: x.n, h: x.h.filter(h => num(h.q) > 0).map(h => h.id ? [h.s, h.q, h.id] : [h.s, h.q])}))}));
+}
+function readBackup(text){
+  const m = String(text).match(/KRIPTO1:([A-Za-z0-9_-]+)/);
+  if (!m) return null;
+  try {
+    const o = JSON.parse(fromB64(m[1]));
+    if (!o || !Array.isArray(o.p)) return null;
+    return makePF({a: o.a, p: o.p.map(x => ({n: x && x.n,
+      h: x && Array.isArray(x.h) ? x.h.map(r => Array.isArray(r) ? {s: r[0], q: r[1], id: r[2]} : r) : []}))});
+  } catch(e){ return null; }
+}
+let pending = null;
+function resetRestore(){ pending = null; $('rsGo').textContent = 'Yedeği yükle'; $('rsMsg').textContent = ''; $('rsMsg').className = 'msg'; }
+$('bkBtn').addEventListener('click', () => {
+  $('rsBox').hidden = true;
+  const b = $('bkBox'); b.hidden = !b.hidden;
+  if (!b.hidden){ $('bkCode').value = backupCode(); $('bkMsg').textContent = ''; }
+});
+$('rsBtn').addEventListener('click', () => {
+  $('bkBox').hidden = true;
+  const b = $('rsBox'); b.hidden = !b.hidden; resetRestore();
+  if (!b.hidden) $('rsCode').focus();
+});
+$('bkCopy').addEventListener('click', async () => {
+  const t = $('bkCode'), m = $('bkMsg'); let ok = false;
+  try { await navigator.clipboard.writeText(t.value); ok = true; }
+  catch(e){ try { t.focus(); t.select(); ok = document.execCommand('copy'); } catch(_){} }
+  m.className = 'msg ' + (ok ? 'ok' : 'err');
+  m.textContent = ok ? 'Kopyalandı ✓ Şimdi kendine WhatsApp\'tan ya da not olarak gönder.' : 'Kopyalanamadı. Kodu basılı tutup kendin kopyala.';
+});
+if (!navigator.share) $('bkShare').hidden = true;
+$('bkShare').addEventListener('click', async () => {
+  const d = new Date().toLocaleDateString('tr-TR');
+  try { await navigator.share({title: 'Kripto yedeği', text: `Kripto yedeği (${d}):\n${$('bkCode').value}`}); } catch(e){}
+});
+$('rsCode').addEventListener('input', resetRestore);
+$('rsGo').addEventListener('click', () => {
+  const msg = $('rsMsg');
+  if (!pending){
+    const p = readBackup($('rsCode').value);
+    if (!p){ msg.className = 'msg err'; msg.textContent = 'Kod tanınmadı. Yedek kodunu eksiksiz yapıştırdığından emin ol.'; return; }
+    const full = p.p.filter(x => x.h.length).length, coins = p.p.reduce((a, x) => a + x.h.length, 0);
+    pending = p; msg.className = 'msg';
+    msg.textContent = `Yedekte ${full} dolu portföy ve toplam ${coins} coin var. Şu anki 5 portföyünün yerine geçecek.`;
+    $('rsGo').textContent = 'Evet, yükle'; return;
+  }
+  PF = pending; pending = null; holds = PF.p[PF.a].h;
+  setActive(PF.a); buildList();
+  $('rsCode').value = ''; $('rsGo').textContent = 'Yedeği yükle';
+  msg.className = 'msg ok'; msg.textContent = 'Yedek yüklendi ✓';
+});
 for (const id of ['tb100', 'tbTop']) $(id).addEventListener('click', e => {
   const tr = e.target.closest('tr[data-s]'); if (tr) add(tr.dataset.s, tr.dataset.id);
 });
@@ -551,7 +735,7 @@ document.addEventListener('visibilitychange', () => {
 // ---- başlat ----
 const cached = load(TOPKEY);
 if (cached && Array.isArray(cached.top)){ useTop(cached.top); topAt = cached.at || 0; }
-buildHolds(); render();
+labels(); buildHolds(); render();
 connect();
 restAll().then(ok => { if (!ok) onB = new Set(); resub(); req(); cgPrices(); });
 loadTop();
