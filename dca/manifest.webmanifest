@@ -1,0 +1,17 @@
+{
+  "id": "/dca/",
+  "name": "DCA hesaplayıcı",
+  "short_name": "DCA",
+  "description": "Düzenli alım yapsaydın bugün ne kadar olurdu?",
+  "lang": "tr",
+  "start_url": "/dca/",
+  "scope": "/dca/",
+  "display": "standalone",
+  "background_color": "#1a0f1f",
+  "theme_color": "#1a0f1f",
+  "icons": [
+    {"src": "simge-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "simge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "simge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
