@@ -154,7 +154,7 @@ svg#ch{display:block;width:100%;height:300px;touch-action:pan-y}
     </ul>
     <h3>Kaynaklar</h3>
     <ul>
-      <li>Kripto: CoinMarketCap günlük kapanışları (UTC 23:59) ve son fiyatı. Liste CoinMarketCap'in stablecoinler hariç ilk 100'üdür.</li>
+      <li>Kripto: CoinMarketCap günlük kapanışları (UTC 23:59) ve son fiyatı. Binance'te işlem gören bir coin seçiliyken son fiyat Binance'in USDT paritesinden anlık gelir; geçmiş fiyatlar yine CoinMarketCap'tendir. Liste CoinMarketCap'in stablecoinler hariç ilk 100'üdür.</li>
       <li>ABD hisseleri: Yahoo Finance, temettü ve bölünme düzeltmeli kapanış. Liste, ABD borsalarında (NYSE, Nasdaq) işlem gören en büyük 50 şirkettir; yabancı şirketler dahil, şirket başına tek hisse sınıfı.</li>
       <li>BIST: İş Yatırım'ın sermaye artırımı ve temettüye göre düzeltilmiş TL kapanışı. Her günün fiyatı, o gün geçerli TCMB ABD doları döviz satış kuruna bölünerek dolara çevrilir (kur İş Yatırım verisinde birebir yer alır). TCMB kur yayımlamadığı günlerde ve 15:30'dan önce son yayımlanan kur kullanılır. Gün içi fiyat Yahoo Finance'ten alınır. Liste, İş Yatırım'daki piyasa değerine göre en büyük 50 hissedir.</li>
       <li>Emtia: Yahoo Finance, en yakın vadeli işlem sözleşmesinin fiyatı (altın, gümüş, Brent, doğalgaz, bakır). Vade değişim günlerinde fiyat sıçrayabilir; örneğin doğalgazda 28–29 Ocak 2026.</li>
@@ -165,7 +165,7 @@ svg#ch{display:block;width:100%;height:300px;touch-action:pan-y}
       <li>TAO: CoinMarketCap'teki ilk gün kaydı (5 Mart 2023, 0,126 $; ertesi gün 87,78 $) açıkça hatalı olduğu için çıkarıldı.</li>
       <li>SHEL: Yahoo'daki 18 Ocak 1989 öncesi veri tutarsız (tek günde iki katına çıkma, sık %30 düşüşler) olduğu için Shell verisi bu tarihten başlatıldı.</li>
       <li>Her varlığın verisi, kaynağın sahip olduğu ilk günden başlar; bu tarih varlık seçilince gösterilir.</li>
-      <li>Güncelleme: kripto fiyatları sayfa açıkken dakikada bir doğrudan CoinMarketCap'ten gelir. Hisse, emtia ve dolar kuru GitHub üzerinde en sık 5 dakikada bir güncellenir; GitHub yoğunsa gecikebilir. Kaynaklar borsa fiyatlarını gecikmeli verebilir. Günlük kapanışlar, temettü ve bölünme düzeltmeleri ile listeler günde birkaç kez yenilenir. Bir kaynağa ulaşılamazsa önceki veri kalır.</li>
+      <li>Güncelleme: seçili coinin son fiyatı sayfa açıkken Binance'ten anlık, Binance'te yoksa CoinMarketCap'ten birkaç dakikada bir gelir. Hisse, emtia ve dolar kuru GitHub üzerinde en sık 5 dakikada bir güncellenir; GitHub yoğunsa gecikebilir. Kaynaklar borsa fiyatlarını gecikmeli verebilir. Günlük kapanışlar, temettü ve bölünme düzeltmeleri ile listeler günde birkaç kez yenilenir. Bir kaynağa ulaşılamazsa önceki veri kalır.</li>
     </ul>
   </details>
 </section>
@@ -291,8 +291,9 @@ function show(r,note){
 }
 const svg=$('ch'),NS='http://www.w3.org/2000/svg';
 function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
-let geo=null;
+let geo=null,noDraw=false;
 function draw(){
+  if(noDraw)return;
   svg.textContent='';geo=null;
   const W=svg.clientWidth,H=svg.clientHeight;if(!W||!last)return;
   const pts=last.pts,step=Math.max(1,Math.floor(pts.length/700)),S=[];
@@ -323,10 +324,10 @@ svg.addEventListener('pointermove',hover);svg.addEventListener('pointerdown',hov
 svg.addEventListener('pointerleave',()=>{$('tip').style.display='none';geo&&geo.g.setAttribute('visibility','hidden')});
 const ro=new ResizeObserver(draw);ro.observe(svg);
 
-document.querySelectorAll('input[name=cat]').forEach(r=>r.addEventListener('change',()=>{$('q').value='';fillAssets()}));
+document.querySelectorAll('input[name=cat]').forEach(r=>r.addEventListener('change',()=>{$('q').value='';fillAssets();bnOpen()}));
 document.querySelectorAll('input[name=freq]').forEach(r=>r.addEventListener('change',calc));
 $('q').addEventListener('input',()=>fillAssets());
-$('asset').addEventListener('change',load);
+$('asset').addEventListener('change',()=>{load();bnOpen()});
 $('amt').addEventListener('input',calc);
 $('start').addEventListener('change',calc);
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPreset(+b.dataset.y)});
@@ -345,33 +346,59 @@ async function newRef(){ /* dalın son kaydı: önbelleğe takılmadan en yeni v
   return BR;
 }
 /* ---- Kripto: CoinMarketCap'in anahtarsız resmi servisi, doğrudan tarayıcıdan ---- */
+const CM={}; /* CoinMarketCap'in son fiyatları: canlı fiyatın doğru coine ait olduğunu denetler */
 const CMC='https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/listings/latest?start=1&limit=200&convert=USD&aux=tags';
 async function pollCmc(){
   const j=await jget(CMC);let n=0;
   for(const c of Array.isArray(j&&j.data)?j.data:[]){
     const q=Array.isArray(c.quote)?(c.quote.find(x=>x&&x.symbol==='USD')||c.quote[0]):c.quote&&c.quote.USD,f='cmc_'+c.id;
     const price=+(q&&q.price),ts=Math.floor(Date.parse(q&&q.last_updated||c.last_updated)/1000);
-    if(!(price>0)||!(ts>0))continue;n++;
+    if(!(price>0)||!(ts>0))continue;n++;CM[f]=price;
     if(!LIVE[f]||ts>=(LIVE[f][2]||0))LIVE[f]=[Math.floor(ts/86400),price,ts];
   }
   if(n<50)throw new Error('eksik liste');
   cmcAt=Date.now();
 }
+/* ---- Seçili coin: Binance'in resmi açık canlı yayını (USDT paritesi), saniyede bir ---- */
+const BN=['wss://data-stream.binance.vision/ws/','wss://stream.binance.com:9443/ws/'],NOBN=new Set();
+let ws=null,wsF=null,wsAt=0,wsN=0,wsT=0,lastTick=0,lastDraw=0;
+const bnLive=()=>wsF&&wsF===$('asset').value&&Date.now()-wsAt<2e4;
+function bnClose(){clearTimeout(wsT);const w=ws;ws=null;wsF=null;wsAt=0;if(w){w.onmessage=w.onclose=w.onerror=null;try{w.close()}catch(e){}}}
+function bnOpen(){
+  const f=$('asset').value,a=IDX.find(x=>x.f===f);
+  if(document.hidden||!a||a.c!=='crypto'||NOBN.has(f)||!/^[A-Za-z0-9]{1,15}$/.test(a.t)){bnClose();return}
+  if(ws&&wsF===f)return;
+  bnClose();wsF=f;const opened=Date.now();
+  let w;try{w=new WebSocket(BN[wsN%2]+a.t.toLowerCase()+'usdt@miniTicker')}catch(e){return}
+  ws=w;
+  const again=()=>{if(ws!==w)return;bnClose();wsN++;wsT=setTimeout(bnOpen,Math.min(3e3*2**Math.min(wsN,5),6e4))};
+  w.onmessage=e=>{
+    let m;try{m=JSON.parse(e.data)}catch(x){return}
+    const price=+m.c,ts=Math.floor(+m.E/1000),ref=CM[f]||(NOW&&NOW.a[f]&&NOW.a[f][1]);
+    if(!(price>0)||!(ts>0))return;
+    if(!ref||Math.abs(price/ref-1)>.06){NOBN.add(f);bnClose();if(NOW.a[f])LIVE[f]=NOW.a[f];return} /* aynı kodlu başka bir coin olabilir */
+    wsAt=Date.now();wsN=0;LIVE[f]=[Math.floor(ts/86400),price,ts];
+    if(wsAt-lastTick>=950){lastTick=wsAt;tick(wsAt-lastDraw<1e4)}
+  };
+  w.onclose=w.onerror=again;
+  wsT=setTimeout(()=>{if(ws===w&&!wsAt){NOBN.add(f);bnClose()}},2e4); /* bu coin Binance'te yok */
+}
 const hm=ms=>new Date(ms).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
 function stamp(){
   if(!NOW)return;
-  const cr=cat()==='crypto',at=cr?Math.max(cmcAt,NOW.t*1000):NOW.t*1000,age=Date.now()-at;
+  const cr=cat()==='crypto',bn=cr&&bnLive(),at=bn?wsAt:cr?Math.max(cmcAt,NOW.t*1000):NOW.t*1000,age=Date.now()-at;
   const b=document.createElement('b');b.textContent=hm(at);
   $('fresh').querySelector('span').replaceChildren('Son güncelleme: ',b);
   $('fresh').className=age<(cr?3:20)*6e4?'on':age>36e5?'bad':'';
-  $('how').textContent=cr?'Kripto fiyatları sayfa açıkken dakikada bir kendiliğinden yenilenir.':'Hisse ve emtia fiyatları birkaç dakikada bir kendiliğinden yenilenir. Piyasa kapalıysa son kapanış görünür.';
+  $('how').textContent=bn?'Canlı: '+meta.t+' fiyatı Binance’ten anlık geliyor.':cr?'Bu coinin fiyatı CoinMarketCap’ten birkaç dakikada bir kendiliğinden yenilenir.':'Hisse ve emtia fiyatları birkaç dakikada bir kendiliğinden yenilenir. Piyasa kapalıysa son kapanış görünür.';
 }
 let ptr=false;
 svg.addEventListener('pointerenter',()=>ptr=true);svg.addEventListener('pointerleave',()=>ptr=false);
-function tick(){ /* yeni fiyat geldi: seçili varlığı yeniden hesapla */
+function tick(light){ /* yeni fiyat geldi: seçili varlığı yeniden hesapla (light: grafiği çizmeden) */
   stamp();
   const f=$('asset').value;if(!f||!cache[f]||document.activeElement===$('start')||ptr)return;
-  load(true);
+  noDraw=!!light;if(!light)lastDraw=Date.now();
+  load(true).finally(()=>{noDraw=false});
 }
 async function pull(first){
   const r=await newRef();if(!first&&r===ref&&r!==BR)return;
@@ -386,7 +413,8 @@ const T={cmc:0,gh:0};let cmcWait=6e4;
 async function loop(){
   if(document.hidden)return;
   const t=Date.now();
-  if(t-T.cmc>=cmcWait){T.cmc=t;try{await pollCmc();cmcWait=6e4;tick()}catch(e){cmcWait=Math.min(cmcWait*2,6e5)}}
+  bnOpen();
+  if(t-T.cmc>=(bnLive()?Math.max(cmcWait,3e5):cmcWait)){T.cmc=t;try{await pollCmc();cmcWait=9e4;if(!bnLive())tick()}catch(e){cmcWait=Math.min(Math.max(cmcWait,6e4)*2,6e5)}}
   if(t-T.gh>=12e4){T.gh=t;try{const full=await pull();if(full)fillAssets();else if(full===false)tick()}catch(e){}}
   stamp();
 }
@@ -396,7 +424,7 @@ async function loop(){
   try{await pull(true)}catch(e){$('fresh').className='bad';$('fresh').querySelector('span').textContent='Veriler yüklenemedi. İnternetini kontrol edip sayfayı yenile.';return}
   T.gh=Date.now();fillAssets(f);
   loop();setInterval(loop,5e3);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){T.cmc=Math.min(T.cmc,Date.now()-5e4);loop()}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)bnClose();else{T.cmc=Math.min(T.cmc,Date.now()-5e4);loop()}});
 })();
 }
 </script>
