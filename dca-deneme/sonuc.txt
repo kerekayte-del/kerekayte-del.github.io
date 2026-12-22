@@ -1,0 +1,16 @@
+Tue Dec 22 21:33:36 UTC 2026
+cmc-liste -> 200 9171b 0.140582s
+cmc-gecmis -> 200 4718b 0.148818s
+yahoo -> 200 1735b 0.180468s
+yahoo-bist -> 200 1493b 0.124838s
+yahoo-liste -> 200 651601b 0.326110s
+isyatirim -> 200 7894b 1.282726s
+isyatirim-tablo -> 200 1693151b 3.962573s
+tcmb -> 200 9096b 3.638504s
+listeler hazır 9 sn
+veriler hazır 69 sn; tür başına toplam: {'crypto': 10, 'us': 7, 'bist': 277, 'commodity': 0} en yavaşlar: [(23.0, 'TTKOM', 'bist'), (22.9, 'TCELL', 'bist'), (22.8, 'MGROS', 'bist'), (22.8, 'KCHOL', 'bist')]
+Tamam: 3 dosya yayımlanacak. Rapor:
+Sorun yok.
+cikis kodu 0
+sure 68 sn
+Sorun yok.
