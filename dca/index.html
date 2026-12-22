@@ -13,139 +13,83 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24152b;--ink:#fff;--mute:#cdbfd8;--dim:#9c8aab;--accent:#ff9f45;--dusk:#8f7aa8;--line:rgba(255,255,255,.13);--bad:#ff8f8f;--good:#9fe3b8}
+:root{color-scheme:dark;--bg:#1a0f1f;--box:#28182f;--ink:#fff;--mute:#cdbfd8;--dim:#a892c0;--accent:#ff9f45;--good:#9fe3b8;--bad:#ff9d9d}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;line-height:1.05;margin:0}
-button,input,select{font:inherit;color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{max-width:1040px;margin:0 auto;padding:14px 18px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:860px){main{grid-template-columns:minmax(0,1fr) 370px;gap:36px;padding-top:36px}.more{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#pick{display:flex;align-items:center;gap:8px;min-height:44px;font-size:17px;text-align:start}
+#pick b{flex:none;font-weight:600}#pick span{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pick svg{flex:none}
+#fresh{flex:none;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+#fresh i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);margin-right:6px}
+#fresh.on i{background:var(--good)}#fresh.bad i{background:var(--bad)}
+#val{font:300 48px/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-1px;margin:2px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+#val.l{font-size:36px}#val.xl{font-size:28px}
+#pl{font-size:17px;font-weight:500}#pl.up{color:var(--good)}#pl.down{color:var(--bad)}
+#inv{color:var(--mute);font-size:14px;margin-left:6px;white-space:nowrap}
+#note{margin:6px 0 0;font-size:14px;color:var(--accent)}
+.chart{position:relative;margin-top:10px}
+#ch{display:block;width:100%;height:clamp(130px,21vh,190px);touch-action:pan-y}
+@media(min-width:860px){#ch{height:340px}}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+#tip{position:absolute;top:0;pointer-events:none;background:#0f0713;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45;display:none;white-space:nowrap}
+.set{display:grid;gap:10px;align-content:start}
+.seg{display:flex;gap:4px;background:var(--box);border-radius:13px;padding:4px}
+.seg button{flex:1;min-height:42px;border-radius:10px;color:var(--mute);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--accent);color:#1a0f1f;font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--box);border-radius:13px;padding:0 14px;min-height:50px;color:var(--mute)}
+.row input{background:none;border:0;outline-offset:6px;text-align:end;color:var(--ink);font-size:17px;font-weight:500;min-height:44px}
+.row:focus-within{outline:2px solid var(--accent)}.row input:focus-visible{outline:none}
+#amt{width:4ch;max-width:150px;text-align:start}#amt::-webkit-inner-spin-button{display:none}#amt{appearance:textfield}
+.money{white-space:nowrap;color:var(--ink);font-size:17px;font-weight:500}
+.more{display:grid;gap:10px}
+details{background:var(--box);border-radius:13px;padding:0 14px}
+summary{cursor:pointer;min-height:50px;display:flex;align-items:center;color:var(--mute)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 14px;margin:0;padding:2px 0 14px}
+dt{color:var(--mute)}dd{margin:0;text-align:end;overflow-wrap:anywhere}
+.rules h3{font-size:15px;margin:10px 0 4px;color:var(--accent)}.rules ul{padding-left:18px;margin:4px 0 14px}.rules li{color:var(--mute);max-width:75ch;margin-bottom:6px}
+dialog{border:0;padding:0;margin:0 auto;width:min(560px,100%);max-width:100%;height:100dvh;max-height:100dvh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.find{position:sticky;top:0;background:var(--bg);display:flex;gap:10px;padding:14px 16px 10px;align-items:center}
+.find input{flex:1;min-height:48px;border:0;border-radius:13px;background:var(--box);padding:0 14px;font-size:16px}
+.find button{min-height:44px;padding:0 6px;color:var(--accent)}
+#list{padding:0 8px 24px}
+#list button{display:flex;gap:12px;align-items:baseline;width:100%;min-height:50px;padding:12px 10px;border-radius:10px;text-align:start}
+#list button[aria-current=true]{background:var(--box)}
+#list b{flex:none;width:86px;font-weight:600;overflow:hidden;text-overflow:ellipsis}#list span{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#list p{color:var(--mute);padding:12px 10px;margin:0}
 </style>
 </head>
 <body>
-
-<style>
-header.wrap{padding-top:22px;padding-bottom:8px}
-header h1{font-size:clamp(32px,6vw,48px)}
-#fresh b{color:var(--ink);font-weight:500}
-#fresh i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--dim);margin-right:8px;vertical-align:1px}
-#fresh.on i{background:var(--good)}#fresh.bad i{background:var(--bad)}
-#how{font-size:13px;color:var(--dim)}
-</style>
-<header class="wrap">
-  <h1>DCA hesaplayıcı</h1>
-  <p id="fresh" role="status"><i></i><span>Veriler yükleniyor…</span></p>
-  <p id="how"></p>
-</header>
-
-<style>
-.app{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-top:10px;padding-bottom:28px}
-@media(min-width:900px){.app{grid-template-columns:360px minmax(0,1fr)}}
-.panel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
-.lbl{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
-.lbl:first-child{margin-top:0}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips input{position:absolute;opacity:0;pointer-events:none}
-.chips label{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:22px;border:1px solid var(--line);cursor:pointer;font-size:15px;color:var(--mute)}
-.chips input:checked+label{background:var(--accent);border-color:var(--accent);color:#1a0f1f;font-weight:600}
-.chips input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
-.field{width:100%;min-height:46px;font-size:16px;background:#12091a;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-select.field{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px}
-.row{display:flex;gap:8px}
-.money{position:relative}
-.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--dim)}
-.money input{padding-left:28px}
-.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.presets button{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;font-size:14px}
-.presets button:hover{border-color:var(--accent);color:var(--ink)}
-.info{margin-top:14px;font-size:13px;color:var(--dim);line-height:1.5}
-.info b{color:var(--mute);font-weight:500}
-</style>
-<main class="wrap app">
-  <form class="panel" id="form" autocomplete="off">
-    <span class="lbl">Varlık türü</span>
-    <div class="chips" role="radiogroup" aria-label="Varlık türü">
-      <input type="radio" name="cat" id="c-crypto" value="crypto" checked><label for="c-crypto">Kripto</label>
-      <input type="radio" name="cat" id="c-us" value="us"><label for="c-us">ABD</label>
-      <input type="radio" name="cat" id="c-bist" value="bist"><label for="c-bist">BIST</label>
-      <input type="radio" name="cat" id="c-commodity" value="commodity"><label for="c-commodity">Emtia</label>
-    </div>
-    <label class="lbl" for="q">Ara</label>
-    <input class="field" id="q" type="search" placeholder="Kod veya ad: BTC, AAPL, THYAO…">
-    <label class="lbl" for="asset">Varlık</label>
-    <select class="field" id="asset"></select>
-    <label class="lbl" for="amt">Her alımda yatırılan tutar</label>
-    <div class="money"><span>$</span><input class="field" id="amt" type="number" inputmode="decimal" min="0.01" step="any" value="100"></div>
-    <span class="lbl">Sıklık</span>
-    <div class="chips" role="radiogroup" aria-label="Sıklık">
-      <input type="radio" name="freq" id="f-d" value="d"><label for="f-d">Günlük</label>
-      <input type="radio" name="freq" id="f-w" value="w" checked><label for="f-w">Haftalık</label>
-      <input type="radio" name="freq" id="f-m" value="m"><label for="f-m">Aylık</label>
-    </div>
-    <label class="lbl" for="start">Başlangıç tarihi</label>
-    <input class="field" id="start" type="date">
-    <div class="presets" id="presets">
-      <button type="button" data-y="1">1 yıl</button><button type="button" data-y="3">3 yıl</button><button type="button" data-y="5">5 yıl</button><button type="button" data-y="10">10 yıl</button><button type="button" data-y="0">İlk işlem günü</button>
-    </div>
-    <p class="info" id="ainfo"></p>
-  </form>
-
-<style>
-.out{display:flex;flex-direction:column;gap:14px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
-.hero .k{font-size:14px;color:var(--mute)}
-.hero .big{font-size:clamp(40px,9vw,72px);letter-spacing:-.01em;overflow-wrap:anywhere}
-.pl{font-size:20px;font-family:"Inter Tight",Inter,sans-serif}
-.pl.up{color:var(--good)}.pl.down{color:var(--bad)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media(min-width:700px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.stat{border-top:1px solid var(--line);padding-top:8px}
-.stat .k{font-size:13px;color:var(--dim)}
-.stat .v{font-size:18px;font-family:"Inter Tight",Inter,sans-serif;overflow-wrap:anywhere}
-.chartbox{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 6px 6px}
-.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);padding:0 8px 6px;flex-wrap:wrap}
-.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
-svg#ch{display:block;width:100%;height:300px;touch-action:pan-y}
-@media(max-width:600px){svg#ch{height:240px}}
-.tip{position:absolute;pointer-events:none;background:#0f0713;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px;line-height:1.4;display:none;white-space:nowrap}
-.note{font-size:14px;color:var(--accent);margin:0}
-.status{color:var(--mute)}
-</style>
-  <section class="out" aria-live="polite">
-    <div class="hero">
-      <span class="k" id="hk">Bugünkü değer</span>
-      <span class="big" id="val">—</span>
-      <span class="pl" id="pl"></span>
-    </div>
-    <p class="note" id="note" hidden></p>
-    <div class="stats">
-      <div class="stat"><div class="k">Toplam yatırılan</div><div class="v" id="s-inv">—</div></div>
-      <div class="stat"><div class="k">Alım sayısı</div><div class="v" id="s-n">—</div></div>
-      <div class="stat"><div class="k">Biriken miktar</div><div class="v" id="s-u">—</div></div>
-      <div class="stat"><div class="k">Ortalama maliyet</div><div class="v" id="s-avg">—</div></div>
-      <div class="stat"><div class="k">Son fiyat</div><div class="v" id="s-last">—</div></div>
-      <div class="stat"><div class="k">İlk / son alım</div><div class="v" id="s-dates">—</div></div>
-    </div>
-    <div class="chartbox">
-      <div class="legend"><span><i style="background:var(--accent)"></i>Portföy değeri</span><span><i style="background:var(--dusk)"></i>Yatırılan para</span></div>
-      <svg id="ch" role="img" aria-label="Yatırılan para ve portföy değeri grafiği"></svg>
-      <div class="tip" id="tip"></div>
-    </div>
-  </section>
-</main>
-
-<style>
-.method{padding-bottom:40px}
-.method details{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:4px 16px}
-.method summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:500}
-.method h3{font-size:15px;margin:16px 0 4px;color:var(--accent);font-weight:600}
-.method p,.method li{font-size:15px;color:var(--mute);max-width:70ch}
-.method ul{padding-left:20px;margin:4px 0 12px}
-</style>
-<section class="wrap method">
-  <details>
-    <summary>Hesap kuralları ve veri kaynakları</summary>
+<main>
+<h1 class="sr">DCA hesaplayıcı</h1>
+<section aria-label="Sonuç">
+  <div class="top">
+    <button type="button" id="pick" aria-haspopup="dialog"><b id="tk">DCA</b><span id="nm">hesaplayıcı</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="#ff9f45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></button>
+    <span id="fresh"><i></i><span>yükleniyor</span></span>
+  </div>
+  <div id="val">…</div>
+  <div><span id="pl"></span><span id="inv"></span></div>
+  <p id="note" role="status" hidden></p>
+  <div class="chart"><svg id="ch" role="img" aria-label="Turuncu çizgi portföy değeri, kesikli çizgi yatırılan para"></svg><div id="tip"></div></div>
+  <div class="ends"><span id="d0"></span><span>bugün</span></div>
+</section>
+<section class="set" aria-label="Ayarlar">
+  <div class="seg" id="y" role="group" aria-label="Süre"></div>
+  <div class="seg" id="c" role="group" aria-label="Varlık türü"></div>
+  <label class="row">Her alımda<span class="money">$ <input id="amt" type="number" inputmode="decimal" min="0.01" step="any" value="100"></span></label>
+  <div class="seg" id="q" role="group" aria-label="Alım sıklığı"></div>
+  <label class="row">Başlangıç<input id="start" type="date"></label>
+</section>
+<section class="more">
+  <details><summary>Ayrıntılar</summary><dl id="info"></dl></details>
+  <details class="rules"><summary>Hesap kuralları ve veri kaynakları</summary>
     <h3>Nasıl hesaplanıyor</h3>
     <ul>
       <li>Her alım o günün kapanış fiyatından yapılır. Son gün için en son gelen fiyat kullanılır.</li>
@@ -172,43 +116,51 @@ svg#ch{display:block;width:100%;height:300px;touch-action:pan-y}
     </ul>
   </details>
 </section>
-
+</main>
+<dialog id="dlg" aria-label="Varlık seç">
+  <div class="find"><input id="s" type="search" placeholder="Ara: BTC, Apple, THYAO…" aria-label="Varlık ara" autocomplete="off"><button type="button" id="close">Kapat</button></div>
+  <div id="list"></div>
+</dialog>
 <script>
 {
-const $=i=>document.getElementById(i);
-const DAY=864e5;
+const $=i=>document.getElementById(i),DAY=864e5;
+const CATS={crypto:'Kripto',us:'ABD',bist:'BIST',commodity:'Emtia'},FREQ={d:'Günlük',w:'Haftalık',m:'Aylık'},YEARS={1:'1 yıl',3:'3 yıl',5:'5 yıl',10:'10 yıl',0:'En baş'};
+/* seçimler: tür, varlık, her türde son bakılan varlık, tutar, sıklık, süre (null: elle seçilen tarih) */
+const st={c:'crypto',f:'',l:{},a:'100',q:'w',y:5,s:''};
 let IDX=[],LIVE={},REC={},cache={},series=null,meta=null,last=null;
-const nf=(o)=>new Intl.NumberFormat('tr-TR',o);
-const usd=v=>{if(!isFinite(v))return'—';const a=Math.abs(v);return nf({style:'currency',currency:'USD',...(a>=1||a===0?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumSignificantDigits:6})}).format(v)};
-const usd0=v=>nf({style:'currency',currency:'USD',notation:Math.abs(v)>=1e6?'compact':'standard',maximumFractionDigits:Math.abs(v)>=1e6?2:0}).format(v);
-const qty=v=>nf({maximumSignificantDigits:8}).format(v);
-const pct=v=>(v>=0?'+':'')+nf({maximumFractionDigits:2,minimumFractionDigits:2}).format(v)+'%';
+const nf=o=>new Intl.NumberFormat('tr-TR',o);
+const N2=nf({minimumFractionDigits:2,maximumFractionDigits:2}),N6=nf({maximumSignificantDigits:6}),N0=nf({});
+const usd=v=>{if(!isFinite(v))return'—';const a=Math.abs(v);return(v<0?'-$':'$')+(a>=1||a===0?N2:N6).format(a)};
+const pad=n=>String(n).padStart(2,'0');
 const iso=dn=>new Date(dn*DAY).toISOString().slice(0,10);
-const trd=dn=>{const d=new Date(dn*DAY);return nf({}).format(d.getUTCDate()).padStart(2,'0')+'.'+String(d.getUTCMonth()+1).padStart(2,'0')+'.'+d.getUTCFullYear()};
+const trd=dn=>{const d=new Date(dn*DAY);return pad(d.getUTCDate())+'.'+pad(d.getUTCMonth()+1)+'.'+d.getUTCFullYear()};
 const toDn=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/DAY};
 const lb=(a,x)=>{let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;a[m]<x?lo=m+1:hi=m}return lo};
-const when=ts=>ts?new Date(ts*1000).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
-const cat=()=>document.querySelector('input[name=cat]:checked').value;
-const freq=()=>document.querySelector('input[name=freq]:checked').value;
-
+const full=ms=>{const d=new Date(ms);return pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())};
 const KEY='dca-secim';
-const pick=()=>({c:cat(),f:$('asset').value,a:$('amt').value,q:freq(),s:$('start').value});
-const saveSel=()=>{try{localStorage.setItem(KEY,JSON.stringify(pick()))}catch(e){}};
-function restore(o){
-  if(!o||!document.getElementById('c-'+o.c))return null;
-  $('c-'+o.c).checked=true;if($('f-'+o.q))$('f-'+o.q).checked=true;
-  if(+o.a>0)$('amt').value=o.a;if(/^\d{4}-\d\d-\d\d$/.test(o.s||''))$('start').value=o.s;
-  return o.f;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+function restore(){
+  let o;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(!o)return;
+  if(CATS[o.c])st.c=o.c;if(typeof o.f==='string')st.f=o.f;if(o.l&&typeof o.l==='object')st.l=o.l;if(+o.a>0)st.a=String(o.a);if(FREQ[o.q])st.q=o.q;
+  if(/^\d{4}-\d\d-\d\d$/.test(o.s||''))st.s=o.s;
+  st.y=o.y in YEARS?+o.y:o.y===null||st.s?null:5;
 }
-function fillAssets(keep){
-  const q=$('q').value.trim().toLocaleLowerCase('tr');
-  const list=IDX.filter(a=>a.c===cat()&&(!q||a.t.toLocaleLowerCase('tr').includes(q)||(a.n||'').toLocaleLowerCase('tr').includes(q)));
-  const sel=$('asset'),prev=keep||sel.value;
-  sel.textContent='';
-  for(const a of list){const o=document.createElement('option');o.value=a.f;o.textContent=a.t+' — '+(a.n||'');sel.appendChild(o)}
-  if(!list.length){const o=document.createElement('option');o.textContent='Eşleşen varlık yok';o.value='';sel.appendChild(o)}
-  if(list.some(a=>a.f===prev))sel.value=prev;
-  load();
+function seg(id,map,order,get,set){
+  for(const k of order){const b=document.createElement('button');b.type='button';b.textContent=map[k];b.dataset.k=k;b.onclick=()=>set(k);$(id).append(b)}
+  return()=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.k===String(get()))};
+}
+const marks=[
+  seg('y',YEARS,['1','3','5','10','0'],()=>st.y,k=>{st.y=+k;calc()}),
+  seg('c',CATS,Object.keys(CATS),()=>st.c,k=>{st.c=k;choose()}),
+  seg('q',FREQ,['d','w','m'],()=>st.q,k=>{st.q=k;calc()})];
+const mark=()=>marks.forEach(f=>f());
+
+/* seçili türde geçerli bir varlık seç ve yükle */
+function choose(f){
+  if(f){const a=IDX.find(x=>x.f===f);if(a){st.c=a.c;st.f=f}}
+  else{const ok=k=>IDX.some(a=>a.f===k&&a.c===st.c);st.f=ok(st.f)?st.f:ok(st.l[st.c])?st.l[st.c]:(IDX.find(a=>a.c===st.c)||{}).f||''}
+  st.l[st.c]=st.f;mark();load();bnOpen();
 }
 async function base(f){ /* temel geçmiş + sonraki günler, son fiyat hariç */
   if(cache[f])return cache[f];
@@ -224,28 +176,16 @@ function applyLive(f){
   series={d,p};
 }
 async function load(quiet){
-  const f=$('asset').value;if(!f){series=null;meta=null;show(null);stamp();return}
-  meta=IDX.find(a=>a.f===f);
+  const f=st.f;meta=IDX.find(a=>a.f===f);if(!meta)return;
+  $('tk').textContent=meta.t;$('nm').textContent=meta.n&&meta.n!==meta.t?meta.n:'';
   if(!cache[f]){
-    if(!quiet){$('val').textContent='…';$('hk').textContent='Veri yükleniyor'}
-    try{await base(f)}catch(e){$('hk').textContent='Veri yüklenemedi, birazdan yeniden dene';return}
-    if($('asset').value!==f)return;
+    if(!quiet){$('val').textContent='…';$('pl').textContent=$('inv').textContent=''}
+    try{await base(f)}catch(e){if(st.f===f)say('Veri yüklenemedi, birazdan yeniden dene.');return}
+    if(st.f!==f)return;
   }
   applyLive(f);
-  const s=series,first=s.d[0],lastd=s.d[s.d.length-1];
-  $('start').min=iso(first);$('start').max=iso(lastd);
-  if(!$('start').value)setPreset(5);
-  const lv=LIVE[f]&&LIVE[f][2],parts=[['Kaynak',meta.src],['Veri başlangıcı',trd(first)],[lv?'Son fiyat zamanı':'Son veri',lv?when(lv):trd(lastd)]];
-  $('ainfo').replaceChildren();
-  for(const [k,v] of parts){const b=document.createElement('b');b.textContent=k+': ';$('ainfo').append(b,document.createTextNode(v),document.createElement('br'))}
+  $('start').min=iso(series.d[0]);$('start').max=iso(series.d[series.d.length-1]);
   stamp();calc();
-}
-function setPreset(y){
-  if(!series)return;
-  const first=series.d[0],lastd=series.d[series.d.length-1];
-  let dn=first;
-  if(y>0){const L=new Date(lastd*DAY);dn=Math.max(first,Date.UTC(L.getUTCFullYear()-y,L.getUTCMonth(),L.getUTCDate())/DAY)}
-  $('start').value=iso(dn);calc();
 }
 function run(s,start,fq,amt){
   const d=s.d,p=s.p,E=d[d.length-1];
@@ -265,76 +205,64 @@ function run(s,start,fq,amt){
   }
   return {units,inv,n,val:units*p[p.length-1],firstBuy:d[idx[0]],lastBuy:d[idx[idx.length-1]],lastP:p[p.length-1],lastD:E,pts};
 }
+const say=t=>{$('note').hidden=!t;$('note').textContent=t||''};
 function calc(){
-  if(!series)return;
-  const amt=parseFloat(String($('amt').value).replace(',','.'));
-  const sv=$('start').value;
-  if(!(amt>0)||!sv){show(null,'Tutar ve başlangıç tarihi gir.');return}
-  let st=toDn(sv),first=series.d[0],note='';
-  if(st<first){note='Bu varlığın verisi '+trd(first)+' tarihinde başlıyor; hesap o günden başlatıldı.';st=first}
-  if(st>series.d[series.d.length-1]){show(null,'Başlangıç tarihi son veriden sonra.');return}
-  last=run(series,st,freq(),amt);
-  show(last,note);saveSel();
+  if(!series||!meta)return;
+  const first=series.d[0],end=series.d[series.d.length-1];let start,note='';
+  if(st.y!==null){
+    start=first;
+    if(st.y>0){const E=new Date(end*DAY),w=Date.UTC(E.getUTCFullYear()-st.y,E.getUTCMonth(),E.getUTCDate())/DAY;if(w<first)note=meta.t+' verisi '+trd(first)+' tarihinde başlıyor.';start=Math.max(first,w)}
+    st.s=iso(start);if(document.activeElement!==$('start'))$('start').value=st.s;
+  }else{
+    start=toDn(st.s||iso(first));if($('start').value!==st.s&&document.activeElement!==$('start'))$('start').value=st.s;
+    if(start<first){note=meta.t+' verisi '+trd(first)+' tarihinde başlıyor, hesap o günden başladı.';start=first}
+    if(start>end)start=end;
+  }
+  mark();
+  const amt=parseFloat(st.a);
+  if(!(amt>0)){say('Sıfırdan büyük bir tutar yaz.');return}
+  last=run(series,start,st.q,amt);if(!last)return;
+  say(note);show();save();
 }
-function show(r,note){
-  $('note').hidden=!note;$('note').textContent=note||'';
-  if(!r){for(const i of ['val','s-inv','s-n','s-u','s-avg','s-last','s-dates'])$(i).textContent='—';$('pl').textContent='';$('hk').textContent='Bugünkü değer';draw();return}
-  const pr=r.val-r.inv,pc=pr/r.inv*100;
-  $('hk').textContent=meta.t+' · '+trd(r.lastD)+' itibarıyla değer';
-  $('val').textContent=usd(r.val);
-  $('pl').textContent=(pr>=0?'+':'')+usd(pr)+'  ('+pct(pc)+')';
-  $('pl').className='pl '+(pr>=0?'up':'down');
-  $('s-inv').textContent=usd(r.inv);
-  $('s-n').textContent=nf({}).format(r.n);
-  $('s-u').textContent=qty(r.units)+' '+meta.t;
-  $('s-avg').textContent=usd(r.inv/r.units);
-  $('s-last').textContent=usd(r.lastP);
-  $('s-dates').textContent=trd(r.firstBuy)+' – '+trd(r.lastBuy);
+function show(){
+  const r=last,p=r.val-r.inv,v=usd(r.val);
+  $('val').textContent=v;$('val').className=v.length>17?'xl':v.length>12?'l':'';
+  $('pl').textContent=(p<0?'':'+')+usd(p)+' ('+(p<0?'-':'+')+'%'+N2.format(Math.abs(p/r.inv*100))+')';$('pl').className=p<0?'down':'up';
+  $('inv').textContent='yatırılan '+usd(r.inv);$('d0').textContent=trd(r.firstBuy);
+  const L=LIVE[meta.f],rows=[['Alım sayısı',N0.format(r.n)],['Biriken miktar',nf({maximumSignificantDigits:8}).format(r.units)+' '+meta.t],['Ortalama maliyet',usd(r.inv/r.units)],['Son fiyat',usd(r.lastP)],
+    ['Son fiyat zamanı',L&&L[2]?full(L[2]*1000).slice(0,16):trd(r.lastD)],['İlk / son alım',trd(r.firstBuy)+' – '+trd(r.lastBuy)],['Veri başlangıcı',trd(series.d[0])],['Kaynak',meta.src],['Son güncelleme',upd?full(upd):'—']];
+  $('info').replaceChildren(...rows.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;return[t,d]}));
   draw();
 }
+
+/* ---- grafik ---- */
 const svg=$('ch'),NS='http://www.w3.org/2000/svg';
-function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
-let geo=null,noDraw=false;
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+let geo=null,noDraw=false,ptr=false;
 function draw(){
   if(noDraw)return;
-  svg.textContent='';geo=null;
-  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!last)return;
-  const pts=last.pts,step=Math.max(1,Math.floor(pts.length/700)),S=[];
-  for(let i=0;i<pts.length;i+=step)S.push(pts[i]);if(S[S.length-1]!==pts[pts.length-1])S.push(pts[pts.length-1]);
-  const L=58,R=10,T=10,B=26,x0=S[0][0],x1=Math.max(S[S.length-1][0],x0+1);
-  let ymax=0;for(const q of S)ymax=Math.max(ymax,q[1],q[2]);ymax=ymax*1.06||1;
-  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-v/ymax*(H-T-B);
-  for(let k=0;k<=4;k++){const v=ymax/4*k,y=Y(v);svg.append(el('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'rgba(255,255,255,.09)'}));svg.append(el('text',{x:L-6,y:y+4,'text-anchor':'end','font-size':11,fill:'#9c8aab'},usd0(v)))}
-  const span=(x1-x0)/365,yrs=span>2;const nt=Math.min(5,Math.max(2,Math.floor((W-L)/90)));
-  for(let k=0;k<=nt;k++){const v=x0+(x1-x0)*k/nt,d=new Date(v*DAY);const lab=yrs?String(d.getUTCFullYear()):String(d.getUTCMonth()+1).padStart(2,'0')+'.'+String(d.getUTCFullYear()).slice(2);svg.append(el('text',{x:X(v),y:H-6,'text-anchor':k===0?'start':k===nt?'end':'middle','font-size':11,fill:'#9c8aab'},lab))}
-  const path=(j)=>S.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+','+Y(q[j]).toFixed(1)).join('');
-  svg.append(el('path',{d:path(1),fill:'none',stroke:'#8f7aa8','stroke-width':2}));
-  svg.append(el('path',{d:path(2),fill:'none',stroke:'#ff9f45','stroke-width':2.2,'stroke-linejoin':'round'}));
-  const g=el('g',{visibility:'hidden'});g.append(el('line',{y1:T,y2:H-B,stroke:'rgba(255,255,255,.35)','stroke-dasharray':'3 3',id:'cx'}),el('circle',{r:4,fill:'#ff9f45',id:'cd'}));svg.append(g);
-  geo={S,X,Y,x0,x1,L,R,W,g};
+  svg.textContent='';geo=null;const W=svg.clientWidth,H=svg.clientHeight;if(!W||!last)return;
+  const P=last.pts,step=Math.max(1,Math.floor(P.length/600)),S=P.filter((_,i)=>i%step===0||i===P.length-1);
+  const x0=S[0][0],x1=Math.max(S[S.length-1][0],x0+1),top=Math.max(...S.map(q=>Math.max(q[1],q[2])))||1;
+  const X=v=>(v-x0)/(x1-x0)*W,Y=v=>H-3-v/top*(H-10);
+  const path=j=>S.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[j]).toFixed(1)).join('');
+  const g=el('g',{visibility:'hidden'});g.append(el('line',{y1:0,y2:H,stroke:'#cdbfd8','stroke-dasharray':'3 3'}),el('circle',{r:5,fill:'#ff9f45',stroke:'#1a0f1f','stroke-width':2}));
+  svg.append(el('path',{d:path(2)+`L${W} ${H}L0 ${H}Z`,fill:'#33201f'}),el('path',{d:path(1),fill:'none',stroke:'#a892c0','stroke-width':1.5,'stroke-dasharray':'5 5'}),el('path',{d:path(2),fill:'none',stroke:'#ff9f45','stroke-width':2.5,'stroke-linejoin':'round'}),g);
+  geo={S,X,Y,x0,x1,W,g};
 }
 function hover(e){
-  if(!geo)return;const r=svg.getBoundingClientRect(),mx=e.clientX-r.left;
-  const v=geo.x0+(mx-geo.L)/(geo.W-geo.L-geo.R)*(geo.x1-geo.x0);
-  const S=geo.S;let lo=0,hi=S.length-1;while(lo<hi){const m=(lo+hi)>>1;S[m][0]<v?lo=m+1:hi=m}
-  const q=S[lo],x=geo.X(q[0]);
-  geo.g.setAttribute('visibility','visible');const cx=geo.g.firstChild,cd=geo.g.lastChild;cx.setAttribute('x1',x);cx.setAttribute('x2',x);cd.setAttribute('cx',x);cd.setAttribute('cy',geo.Y(q[2]));
-  const tip=$('tip');tip.style.display='block';tip.textContent='';
-  for(const s of [trd(q[0]),'Değer: '+usd(q[2]),'Yatırılan: '+usd(q[1])]){const dv=document.createElement('div');dv.textContent=s;tip.append(dv)}
-  const bw=svg.parentNode.clientWidth,tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(6,x-tw/2+6),bw-tw-6)+'px';tip.style.top='34px';
+  if(!geo)return;ptr=true;
+  const S=geo.S,x=e.clientX-svg.getBoundingClientRect().left,v=geo.x0+x/geo.W*(geo.x1-geo.x0);
+  const q=S[Math.min(lb(S.map(s=>s[0]),v),S.length-1)],px=geo.X(q[0]),[ln,dot]=geo.g.children;
+  geo.g.setAttribute('visibility','visible');ln.setAttribute('x1',px);ln.setAttribute('x2',px);dot.setAttribute('cx',px);dot.setAttribute('cy',geo.Y(q[2]));
+  const t=$('tip');t.style.display='block';t.replaceChildren(...[trd(q[0]),'Değer '+usd(q[2]),'Yatırılan '+usd(q[1])].map(s=>{const d=document.createElement('div');d.textContent=s;return d}));
+  t.style.left=Math.max(0,Math.min(px<geo.W/2?px+12:px-t.offsetWidth-12,geo.W-t.offsetWidth))+'px';
 }
+const unhover=()=>{ptr=false;$('tip').style.display='none';if(geo)geo.g.setAttribute('visibility','hidden')};
 svg.addEventListener('pointermove',hover);svg.addEventListener('pointerdown',hover);
-svg.addEventListener('pointerleave',()=>{$('tip').style.display='none';geo&&geo.g.setAttribute('visibility','hidden')});
+for(const n of ['pointerleave','pointercancel'])svg.addEventListener(n,unhover);
+svg.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(unhover,1500)});
 const ro=new ResizeObserver(draw);ro.observe(svg);
-
-document.querySelectorAll('input[name=cat]').forEach(r=>r.addEventListener('change',()=>{$('q').value='';fillAssets();bnOpen()}));
-document.querySelectorAll('input[name=freq]').forEach(r=>r.addEventListener('change',calc));
-$('q').addEventListener('input',()=>fillAssets());
-$('asset').addEventListener('change',()=>{load();bnOpen()});
-$('amt').addEventListener('input',calc);
-$('start').addEventListener('change',calc);
-$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPreset(+b.dataset.y)});
-$('form').addEventListener('submit',e=>e.preventDefault());
 
 /* ---- Veri: GitHub'daki dca-data dalı. Dosyaları .github/workflows/dca.yml günceller. ---- */
 const REPO='kerekayte-del/kerekayte-del.github.io',BR='dca-data';
@@ -365,10 +293,10 @@ async function pollCmc(){
 /* ---- Seçili coin: Binance'in resmi açık canlı yayını (USDT paritesi), saniyede bir ---- */
 const BN=['wss://data-stream.binance.vision/ws/','wss://stream.binance.com:9443/ws/'],NOBN=new Set();
 let ws=null,wsF=null,wsAt=0,wsN=0,wsT=0,lastTick=0,lastDraw=0;
-const bnLive=()=>wsF&&wsF===$('asset').value&&Date.now()-wsAt<2e4;
+const bnLive=()=>wsF&&wsF===st.f&&Date.now()-wsAt<2e4;
 function bnClose(){clearTimeout(wsT);const w=ws;ws=null;wsF=null;wsAt=0;if(w){w.onmessage=w.onclose=w.onerror=null;try{w.close()}catch(e){}}}
 function bnOpen(){
-  const f=$('asset').value,a=IDX.find(x=>x.f===f);
+  const f=st.f,a=IDX.find(x=>x.f===f);
   if(document.hidden||!a||a.c!=='crypto'||NOBN.has(f)||!/^[A-Za-z0-9]{1,15}$/.test(a.t)){bnClose();return}
   if(ws&&wsF===f)return;
   bnClose();wsF=f;const opened=Date.now();
@@ -386,20 +314,17 @@ function bnOpen(){
   w.onclose=w.onerror=again;
   wsT=setTimeout(()=>{if(ws===w&&!wsAt){NOBN.add(f);bnClose()}},2e4); /* bu coin Binance'te yok */
 }
-const hm=ms=>new Date(ms).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+let upd=0;
 function stamp(){
   if(!NOW)return;
-  const cr=cat()==='crypto',bn=cr&&bnLive(),at=bn?wsAt:cr?Math.max(cmcAt,NOW.t*1000):NOW.t*1000,age=Date.now()-at;
-  const b=document.createElement('b');b.textContent=hm(at);
-  $('fresh').querySelector('span').replaceChildren('Son güncelleme: ',b);
+  const cr=st.c==='crypto',bn=cr&&bnLive();upd=bn?wsAt:cr?Math.max(cmcAt,NOW.t*1000):NOW.t*1000;
+  const age=Date.now()-upd,s=full(upd);
+  $('fresh').querySelector('span').textContent=bn?'canlı '+s.slice(11):s.slice(0,5)+' '+s.slice(11,16);
   $('fresh').className=age<(cr?3:20)*6e4?'on':age>36e5?'bad':'';
-  $('how').textContent=bn?'Canlı: '+meta.t+' fiyatı Binance’ten anlık geliyor.':cr?'Bu coinin fiyatı CoinMarketCap’ten birkaç dakikada bir kendiliğinden yenilenir.':'Hisse ve emtia fiyatları birkaç dakikada bir kendiliğinden yenilenir. Piyasa kapalıysa son kapanış görünür.';
+  $('fresh').title='Son güncelleme: '+s;
 }
-let ptr=false;
-svg.addEventListener('pointerenter',()=>ptr=true);svg.addEventListener('pointerleave',()=>ptr=false);
-function tick(light){ /* yeni fiyat geldi: seçili varlığı yeniden hesapla (light: grafiği çizmeden) */
-  stamp();
-  const f=$('asset').value;if(!f||!cache[f]||document.activeElement===$('start')||ptr)return;
+function tick(light){ /* yeni fiyat geldi (light: grafiği çizmeden) */
+  stamp();if(!st.f||!cache[st.f]||ptr||document.activeElement===$('start')||document.activeElement===$('amt')&&!(parseFloat(st.a)>0))return;
   noDraw=!!light;if(!light)lastDraw=Date.now();
   load(true).finally(()=>{noDraw=false});
 }
@@ -415,17 +340,31 @@ async function pull(first){
 const T={cmc:0,gh:0};let cmcWait=6e4;
 async function loop(){
   if(document.hidden)return;
-  const t=Date.now();
-  bnOpen();
+  const t=Date.now();bnOpen();
   if(t-T.cmc>=(bnLive()?Math.max(cmcWait,3e5):cmcWait)){T.cmc=t;try{await pollCmc();cmcWait=9e4;if(!bnLive())tick()}catch(e){cmcWait=Math.min(Math.max(cmcWait,6e4)*2,6e5)}}
-  if(t-T.gh>=12e4){T.gh=t;try{const full=await pull();if(full)fillAssets();else if(full===false)tick()}catch(e){}}
+  if(t-T.gh>=12e4){T.gh=t;try{const f=await pull();if(f)choose(st.f);else if(f===false)tick()}catch(e){}}
   stamp();
 }
+
+/* ---- varlık listesi ---- */
+const low=s=>(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i');
+function list(){
+  const q=low($('s').value.trim()),R=IDX.filter(a=>q?low(a.t).includes(q)||low(a.n).includes(q):a.c===st.c).sort((a,b)=>q?(low(b.t).startsWith(q)-low(a.t).startsWith(q)):0);
+  $('list').replaceChildren(...R.map(a=>{const b=document.createElement('button'),t=document.createElement('b'),n=document.createElement('span');b.type='button';t.textContent=a.t;n.textContent=(q?CATS[a.c]+' · ':'')+(a.n||'');b.append(t,n);b.setAttribute('aria-current',a.f===st.f);b.onclick=()=>{$('dlg').close();choose(a.f)};return b}));
+  if(!R.length){const p=document.createElement('p');p.textContent='Eşleşen varlık yok.';$('list').append(p)}
+}
+$('pick').onclick=()=>{if(!IDX.length)return;$('s').value='';list();$('dlg').showModal();$('dlg').scrollTop=0};
+$('close').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('s').addEventListener('input',()=>{list();$('dlg').scrollTop=0});
+const fit=()=>{$('amt').style.width=Math.max(2,$('amt').value.length)+.6+'ch'};
+$('amt').addEventListener('input',()=>{st.a=$('amt').value;fit();calc()});
+$('start').addEventListener('change',()=>{if(!$('start').value)return;st.s=$('start').value;st.y=null;calc()});
+
 (async()=>{
-  let sel=null;try{sel=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  const f=restore(sel);
-  try{await pull(true)}catch(e){$('fresh').className='bad';$('fresh').querySelector('span').textContent='Veriler yüklenemedi. İnternetini kontrol edip sayfayı yenile.';return}
-  T.gh=Date.now();fillAssets(f);
+  restore();$('amt').value=st.a;fit();mark();
+  try{await pull(true)}catch(e){$('fresh').className='bad';$('fresh').querySelector('span').textContent='bağlantı yok';$('val').textContent='—';say('Veriler yüklenemedi. İnternetini kontrol edip sayfayı yenile.');return}
+  T.gh=Date.now();choose();
   loop();setInterval(loop,5e3);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)bnClose();else{T.cmc=Math.min(T.cmc,Date.now()-5e4);loop()}});
 })();
