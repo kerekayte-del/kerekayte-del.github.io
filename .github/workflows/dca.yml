@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: '2-59/5 * * * *'   # GitHub'ın izin verdiği en kısa aralık: 5 dakika
   workflow_dispatch:
+    inputs:
+      mod:
+        description: 'auto, quick ya da refresh (tam güncelleme)'
+        default: auto
   push:
     branches: [main]
     paths: ['dca/guncelle.py', '.github/workflows/dca.yml']
@@ -31,7 +35,9 @@ jobs:
           git sparse-checkout set --no-cone '/*.json' '/README.md'
           git checkout -q dca-data
       - name: Guncelle
-        run: timeout 800 python3 -W ignore dca/guncelle.py auto
+        env:
+          MOD: ${{ inputs.mod || 'auto' }}
+        run: timeout 800 python3 -W ignore dca/guncelle.py "$MOD"
       - name: Kaydet
         run: |
           cd site
