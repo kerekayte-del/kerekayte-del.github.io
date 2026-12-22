@@ -10,12 +10,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24152b;--ink:#fff;--mute:#cdbfd8;--dim:#9c8aab;--rose:#ff8fa3;--dusk:#8f7aa8;--line:rgba(255,255,255,.13);--bad:#ff8f8f;--good:#9fe3b8}
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24152b;--ink:#fff;--mute:#cdbfd8;--dim:#9c8aab;--accent:#ff9f45;--dusk:#8f7aa8;--line:rgba(255,255,255,.13);--bad:#ff8f8f;--good:#9fe3b8}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;line-height:1.05;margin:0}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -45,8 +45,8 @@ header h1{font-size:clamp(32px,6vw,48px)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips input{position:absolute;opacity:0;pointer-events:none}
 .chips label{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:22px;border:1px solid var(--line);cursor:pointer;font-size:15px;color:var(--mute)}
-.chips input:checked+label{background:var(--rose);border-color:var(--rose);color:#1a0f1f;font-weight:600}
-.chips input:focus-visible+label{outline:2px solid var(--rose);outline-offset:2px}
+.chips input:checked+label{background:var(--accent);border-color:var(--accent);color:#1a0f1f;font-weight:600}
+.chips input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
 .field{width:100%;min-height:46px;font-size:16px;background:#12091a;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 select.field{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px}
 .row{display:flex;gap:8px}
@@ -55,7 +55,7 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 .money input{padding-left:28px}
 .presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .presets button{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;font-size:14px}
-.presets button:hover{border-color:var(--rose);color:var(--ink)}
+.presets button:hover{border-color:var(--accent);color:var(--ink)}
 .info{margin-top:14px;font-size:13px;color:var(--dim);line-height:1.5}
 .info b{color:var(--mute);font-weight:500}
 </style>
@@ -106,7 +106,7 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 svg#ch{display:block;width:100%;height:300px;touch-action:pan-y}
 @media(max-width:600px){svg#ch{height:240px}}
 .tip{position:absolute;pointer-events:none;background:#0f0713;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px;line-height:1.4;display:none;white-space:nowrap}
-.note{font-size:14px;color:var(--rose);margin:0}
+.note{font-size:14px;color:var(--accent);margin:0}
 .status{color:var(--mute)}
 </style>
   <section class="out" aria-live="polite">
@@ -125,7 +125,7 @@ svg#ch{display:block;width:100%;height:300px;touch-action:pan-y}
       <div class="stat"><div class="k">İlk / son alım</div><div class="v" id="s-dates">—</div></div>
     </div>
     <div class="chartbox">
-      <div class="legend"><span><i style="background:var(--rose)"></i>Portföy değeri</span><span><i style="background:var(--dusk)"></i>Yatırılan para</span></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>Portföy değeri</span><span><i style="background:var(--dusk)"></i>Yatırılan para</span></div>
       <svg id="ch" role="img" aria-label="Yatırılan para ve portföy değeri grafiği"></svg>
       <div class="tip" id="tip"></div>
     </div>
@@ -136,7 +136,7 @@ svg#ch{display:block;width:100%;height:300px;touch-action:pan-y}
 .method{padding-bottom:40px}
 .method details{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:4px 16px}
 .method summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:500}
-.method h3{font-size:15px;margin:16px 0 4px;color:var(--rose);font-weight:600}
+.method h3{font-size:15px;margin:16px 0 4px;color:var(--accent);font-weight:600}
 .method p,.method li{font-size:15px;color:var(--mute);max-width:70ch}
 .method ul{padding-left:20px;margin:4px 0 12px}
 </style>
@@ -306,8 +306,8 @@ function draw(){
   for(let k=0;k<=nt;k++){const v=x0+(x1-x0)*k/nt,d=new Date(v*DAY);const lab=yrs?String(d.getUTCFullYear()):String(d.getUTCMonth()+1).padStart(2,'0')+'.'+String(d.getUTCFullYear()).slice(2);svg.append(el('text',{x:X(v),y:H-6,'text-anchor':k===0?'start':k===nt?'end':'middle','font-size':11,fill:'#9c8aab'},lab))}
   const path=(j)=>S.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+','+Y(q[j]).toFixed(1)).join('');
   svg.append(el('path',{d:path(1),fill:'none',stroke:'#8f7aa8','stroke-width':2}));
-  svg.append(el('path',{d:path(2),fill:'none',stroke:'#ff8fa3','stroke-width':2.2,'stroke-linejoin':'round'}));
-  const g=el('g',{visibility:'hidden'});g.append(el('line',{y1:T,y2:H-B,stroke:'rgba(255,255,255,.35)','stroke-dasharray':'3 3',id:'cx'}),el('circle',{r:4,fill:'#ff8fa3',id:'cd'}));svg.append(g);
+  svg.append(el('path',{d:path(2),fill:'none',stroke:'#ff9f45','stroke-width':2.2,'stroke-linejoin':'round'}));
+  const g=el('g',{visibility:'hidden'});g.append(el('line',{y1:T,y2:H-B,stroke:'rgba(255,255,255,.35)','stroke-dasharray':'3 3',id:'cx'}),el('circle',{r:4,fill:'#ff9f45',id:'cd'}));svg.append(g);
   geo={S,X,Y,x0,x1,L,R,W,g};
 }
 function hover(e){
