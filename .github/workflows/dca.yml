@@ -1,0 +1,50 @@
+# DCA hesaplayıcı (/dca) verilerini günceller. Veriler "dca-data" dalında durur; bu dala (main) hiçbir şey yazılmaz.
+name: DCA verileri
+on:
+  schedule:
+    - cron: '2-59/5 * * * *'   # GitHub'ın izin verdiği en kısa aralık: 5 dakika
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['dca/guncelle.py', '.github/workflows/dca.yml']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: dca-verileri
+  cancel-in-progress: false
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: dca
+      - name: Verileri al
+        run: |
+          git clone -q --depth 1 --filter=blob:none --no-checkout --branch dca-data \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" site
+          cd site
+          git sparse-checkout set --no-cone '/*.json' '/README.md'
+          git checkout -q dca-data
+      - name: Guncelle
+        run: timeout 800 python3 -W ignore dca/guncelle.py auto
+      - name: Kaydet
+        run: |
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse -A -- '*.json'
+          if git diff --cached --quiet; then echo "degisiklik yok"; exit 0; fi
+          git diff --cached --stat | tail -3
+          c=$(git commit-tree "$(git write-tree)" -m "DCA verileri $(TZ=Europe/Istanbul date '+%d.%m.%Y %H:%M')")
+          git push -q --force origin "$c:refs/heads/dca-data"
+      - name: Zamanlamayi acik tut   # GitHub, 60 gün hareketsiz depolarda zamanlamayı kapatıyor
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%H)" = "03" ]; then
+            gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/dca.yml/enable" || true
+          fi

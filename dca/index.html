@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCA hesaplayıcı</title>
+<meta name="description" content="Kripto, ABD ve BIST hisseleri ile emtialarda düzenli alım (DCA) yapsaydın bugün ne kadar olurdu?">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24152b;--ink:#fff;--mute:#cdbfd8;--dim:#9c8aab;--rose:#ff8fa3;--dusk:#8f7aa8;--line:rgba(255,255,255,.13);--bad:#ff8f8f;--good:#9fe3b8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:22px 0 8px}
+header h1{font-size:clamp(32px,6vw,48px)}
+#fresh b{color:var(--ink);font-weight:500}
+#fresh i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--dim);margin-right:8px;vertical-align:1px}
+#fresh.on i{background:var(--good)}#fresh.bad i{background:var(--bad)}
+#how{font-size:13px;color:var(--dim)}
+</style>
+<header class="wrap">
+  <h1>DCA hesaplayıcı</h1>
+  <p id="fresh" role="status"><i></i><span>Veriler yükleniyor…</span></p>
+  <p id="how"></p>
+</header>
+
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-top:10px;padding-bottom:28px}
+@media(min-width:900px){.app{grid-template-columns:360px minmax(0,1fr)}}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.lbl{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:22px;border:1px solid var(--line);cursor:pointer;font-size:15px;color:var(--mute)}
+.chips input:checked+label{background:var(--rose);border-color:var(--rose);color:#1a0f1f;font-weight:600}
+.chips input:focus-visible+label{outline:2px solid var(--rose);outline-offset:2px}
+.field{width:100%;min-height:46px;font-size:16px;background:#12091a;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+select.field{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px}
+.row{display:flex;gap:8px}
+.money{position:relative}
+.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--dim)}
+.money input{padding-left:28px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.presets button{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;font-size:14px}
+.presets button:hover{border-color:var(--rose);color:var(--ink)}
+.info{margin-top:14px;font-size:13px;color:var(--dim);line-height:1.5}
+.info b{color:var(--mute);font-weight:500}
+</style>
+<main class="wrap app">
+  <form class="panel" id="form" autocomplete="off">
+    <span class="lbl">Varlık türü</span>
+    <div class="chips" role="radiogroup" aria-label="Varlık türü">
+      <input type="radio" name="cat" id="c-crypto" value="crypto" checked><label for="c-crypto">Kripto</label>
+      <input type="radio" name="cat" id="c-us" value="us"><label for="c-us">ABD</label>
+      <input type="radio" name="cat" id="c-bist" value="bist"><label for="c-bist">BIST</label>
+      <input type="radio" name="cat" id="c-commodity" value="commodity"><label for="c-commodity">Emtia</label>
+    </div>
+    <label class="lbl" for="q">Ara</label>
+    <input class="field" id="q" type="search" placeholder="Kod veya ad: BTC, AAPL, THYAO…">
+    <label class="lbl" for="asset">Varlık</label>
+    <select class="field" id="asset"></select>
+    <label class="lbl" for="amt">Her alımda yatırılan tutar</label>
+    <div class="money"><span>$</span><input class="field" id="amt" type="number" inputmode="decimal" min="0.01" step="any" value="100"></div>
+    <span class="lbl">Sıklık</span>
+    <div class="chips" role="radiogroup" aria-label="Sıklık">
+      <input type="radio" name="freq" id="f-d" value="d"><label for="f-d">Günlük</label>
+      <input type="radio" name="freq" id="f-w" value="w" checked><label for="f-w">Haftalık</label>
+      <input type="radio" name="freq" id="f-m" value="m"><label for="f-m">Aylık</label>
+    </div>
+    <label class="lbl" for="start">Başlangıç tarihi</label>
+    <input class="field" id="start" type="date">
+    <div class="presets" id="presets">
+      <button type="button" data-y="1">1 yıl</button><button type="button" data-y="3">3 yıl</button><button type="button" data-y="5">5 yıl</button><button type="button" data-y="10">10 yıl</button><button type="button" data-y="0">İlk işlem günü</button>
+    </div>
+    <p class="info" id="ainfo"></p>
+  </form>
+
+<style>
+.out{display:flex;flex-direction:column;gap:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.hero .k{font-size:14px;color:var(--mute)}
+.hero .big{font-size:clamp(40px,9vw,72px);letter-spacing:-.01em;overflow-wrap:anywhere}
+.pl{font-size:20px;font-family:"Inter Tight",Inter,sans-serif}
+.pl.up{color:var(--good)}.pl.down{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stat{border-top:1px solid var(--line);padding-top:8px}
+.stat .k{font-size:13px;color:var(--dim)}
+.stat .v{font-size:18px;font-family:"Inter Tight",Inter,sans-serif;overflow-wrap:anywhere}
+.chartbox{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 6px 6px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);padding:0 8px 6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+svg#ch{display:block;width:100%;height:300px;touch-action:pan-y}
+@media(max-width:600px){svg#ch{height:240px}}
+.tip{position:absolute;pointer-events:none;background:#0f0713;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px;line-height:1.4;display:none;white-space:nowrap}
+.note{font-size:14px;color:var(--rose);margin:0}
+.status{color:var(--mute)}
+</style>
+  <section class="out" aria-live="polite">
+    <div class="hero">
+      <span class="k" id="hk">Bugünkü değer</span>
+      <span class="big" id="val">—</span>
+      <span class="pl" id="pl"></span>
+    </div>
+    <p class="note" id="note" hidden></p>
+    <div class="stats">
+      <div class="stat"><div class="k">Toplam yatırılan</div><div class="v" id="s-inv">—</div></div>
+      <div class="stat"><div class="k">Alım sayısı</div><div class="v" id="s-n">—</div></div>
+      <div class="stat"><div class="k">Biriken miktar</div><div class="v" id="s-u">—</div></div>
+      <div class="stat"><div class="k">Ortalama maliyet</div><div class="v" id="s-avg">—</div></div>
+      <div class="stat"><div class="k">Son fiyat</div><div class="v" id="s-last">—</div></div>
+      <div class="stat"><div class="k">İlk / son alım</div><div class="v" id="s-dates">—</div></div>
+    </div>
+    <div class="chartbox">
+      <div class="legend"><span><i style="background:var(--rose)"></i>Portföy değeri</span><span><i style="background:var(--dusk)"></i>Yatırılan para</span></div>
+      <svg id="ch" role="img" aria-label="Yatırılan para ve portföy değeri grafiği"></svg>
+      <div class="tip" id="tip"></div>
+    </div>
+  </section>
+</main>
+
+<style>
+.method{padding-bottom:40px}
+.method details{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:4px 16px}
+.method summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:500}
+.method h3{font-size:15px;margin:16px 0 4px;color:var(--rose);font-weight:600}
+.method p,.method li{font-size:15px;color:var(--mute);max-width:70ch}
+.method ul{padding-left:20px;margin:4px 0 12px}
+</style>
+<section class="wrap method">
+  <details>
+    <summary>Hesap kuralları ve veri kaynakları</summary>
+    <h3>Nasıl hesaplanıyor</h3>
+    <ul>
+      <li>Her alım o günün kapanış fiyatından yapılır. Son gün için en son gelen fiyat kullanılır.</li>
+      <li>Günlük: verinin olduğu her gün alım yapılır. Hisse ve emtialarda bu her işlem günü, kriptoda takvimin her günüdür.</li>
+      <li>Haftalık: başlangıç gününden itibaren 7 günde bir alım yapılır. Aylık: her ay başlangıç günüyle aynı günde alım yapılır (ay o kadar uzun değilse ayın son günü).</li>
+      <li>Alım günü piyasanın kapalı olduğu bir güne denk gelirse, alım bir sonraki işlem gününün kapanış fiyatından yapılır.</li>
+      <li>Hisselerde fiyatlar temettü ve bölünmelere göre düzeltilmiştir. Temettüler aynı hisseye yeniden yatırılmış kabul edilir. "Biriken miktar" bu yüzden bugünkü adet karşılığıdır.</li>
+      <li>Komisyon, vergi ve kur makası hesaba katılmaz.</li>
+    </ul>
+    <h3>Kaynaklar</h3>
+    <ul>
+      <li>Kripto: CoinMarketCap günlük kapanışları (UTC 23:59) ve son fiyatı. Liste CoinMarketCap'in stablecoinler hariç ilk 100'üdür.</li>
+      <li>ABD hisseleri: Yahoo Finance, temettü ve bölünme düzeltmeli kapanış. Liste, ABD borsalarında (NYSE, Nasdaq) işlem gören en büyük 50 şirkettir; yabancı şirketler dahil, şirket başına tek hisse sınıfı.</li>
+      <li>BIST: İş Yatırım'ın sermaye artırımı ve temettüye göre düzeltilmiş TL kapanışı. Her günün fiyatı, o gün geçerli TCMB ABD doları döviz satış kuruna bölünerek dolara çevrilir (kur İş Yatırım verisinde birebir yer alır). TCMB kur yayımlamadığı günlerde ve 15:30'dan önce son yayımlanan kur kullanılır. Gün içi fiyat Yahoo Finance'ten alınır. Liste, İş Yatırım'daki piyasa değerine göre en büyük 50 hissedir.</li>
+      <li>Emtia: Yahoo Finance, en yakın vadeli işlem sözleşmesinin fiyatı (altın, gümüş, Brent, doğalgaz, bakır). Vade değişim günlerinde fiyat sıçrayabilir; örneğin doğalgazda 28–29 Ocak 2026.</li>
+    </ul>
+    <h3>Veri düzeltmeleri ve sınırlar</h3>
+    <ul>
+      <li>İş Yatırım bir bölünmeyi hak kullanım gününden sonra işlemişse (örneğin QNBFK'nin 2 Aralık 2024 bedelsizi 11 Aralık'ta işlenmiş), aradaki günler kaynağın kendi düzeltme oranıyla yeniden hesaplanır.</li>
+      <li>TAO: CoinMarketCap'teki ilk gün kaydı (5 Mart 2023, 0,126 $; ertesi gün 87,78 $) açıkça hatalı olduğu için çıkarıldı.</li>
+      <li>SHEL: Yahoo'daki 18 Ocak 1989 öncesi veri tutarsız (tek günde iki katına çıkma, sık %30 düşüşler) olduğu için Shell verisi bu tarihten başlatıldı.</li>
+      <li>Her varlığın verisi, kaynağın sahip olduğu ilk günden başlar; bu tarih varlık seçilince gösterilir.</li>
+      <li>Güncelleme: kripto fiyatları sayfa açıkken dakikada bir doğrudan CoinMarketCap'ten gelir. Hisse, emtia ve dolar kuru GitHub üzerinde en sık 5 dakikada bir güncellenir; GitHub yoğunsa gecikebilir. Kaynaklar borsa fiyatlarını gecikmeli verebilir. Günlük kapanışlar, temettü ve bölünme düzeltmeleri ile listeler günde birkaç kez yenilenir. Bir kaynağa ulaşılamazsa önceki veri kalır.</li>
+    </ul>
+  </details>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const DAY=864e5;
+let IDX=[],LIVE={},REC={},cache={},series=null,meta=null,last=null;
+const nf=(o)=>new Intl.NumberFormat('tr-TR',o);
+const usd=v=>{if(!isFinite(v))return'—';const a=Math.abs(v);return nf({style:'currency',currency:'USD',...(a>=1||a===0?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumSignificantDigits:6})}).format(v)};
+const usd0=v=>nf({style:'currency',currency:'USD',notation:Math.abs(v)>=1e6?'compact':'standard',maximumFractionDigits:Math.abs(v)>=1e6?2:0}).format(v);
+const qty=v=>nf({maximumSignificantDigits:8}).format(v);
+const pct=v=>(v>=0?'+':'')+nf({maximumFractionDigits:2,minimumFractionDigits:2}).format(v)+'%';
+const iso=dn=>new Date(dn*DAY).toISOString().slice(0,10);
+const trd=dn=>{const d=new Date(dn*DAY);return nf({}).format(d.getUTCDate()).padStart(2,'0')+'.'+String(d.getUTCMonth()+1).padStart(2,'0')+'.'+d.getUTCFullYear()};
+const toDn=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/DAY};
+const lb=(a,x)=>{let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;a[m]<x?lo=m+1:hi=m}return lo};
+const when=ts=>ts?new Date(ts*1000).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+const cat=()=>document.querySelector('input[name=cat]:checked').value;
+const freq=()=>document.querySelector('input[name=freq]:checked').value;
+
+const KEY='dca-secim';
+const pick=()=>({c:cat(),f:$('asset').value,a:$('amt').value,q:freq(),s:$('start').value});
+const saveSel=()=>{try{localStorage.setItem(KEY,JSON.stringify(pick()))}catch(e){}};
+function restore(o){
+  if(!o||!document.getElementById('c-'+o.c))return null;
+  $('c-'+o.c).checked=true;if($('f-'+o.q))$('f-'+o.q).checked=true;
+  if(+o.a>0)$('amt').value=o.a;if(/^\d{4}-\d\d-\d\d$/.test(o.s||''))$('start').value=o.s;
+  return o.f;
+}
+function fillAssets(keep){
+  const q=$('q').value.trim().toLocaleLowerCase('tr');
+  const list=IDX.filter(a=>a.c===cat()&&(!q||a.t.toLocaleLowerCase('tr').includes(q)||(a.n||'').toLocaleLowerCase('tr').includes(q)));
+  const sel=$('asset'),prev=keep||sel.value;
+  sel.textContent='';
+  for(const a of list){const o=document.createElement('option');o.value=a.f;o.textContent=a.t+' — '+(a.n||'');sel.appendChild(o)}
+  if(!list.length){const o=document.createElement('option');o.textContent='Eşleşen varlık yok';o.value='';sel.appendChild(o)}
+  if(list.some(a=>a.f===prev))sel.value=prev;
+  load();
+}
+async function base(f){ /* temel geçmiş + sonraki günler, son fiyat hariç */
+  if(cache[f])return cache[f];
+  const j=await get('d/'+f+'.json'),d=[];let s=0;for(const g of j.g){s+=g;d.push(s)}
+  let p=j.p;const R=REC[f];
+  if(R){const rd=[];let q=0;for(const g of R.g){q+=g;rd.push(q)}const cut=lb(d,rd[0]);d.length=cut;p.length=cut;if(R.k!==1)p=p.map(v=>v*R.k);for(let i=0;i<rd.length;i++){d.push(rd[i]);p.push(R.p[i])}}
+  return cache[f]={d,p};
+}
+function applyLive(f){
+  const c=cache[f];if(!c)return;
+  const L=LIVE[f],d=c.d.slice(),p=c.p.slice(),n=d.length;
+  if(L){if(L[0]>d[n-1]){d.push(L[0]);p.push(L[1])}else if(L[0]===d[n-1])p[n-1]=L[1]}
+  series={d,p};
+}
+async function load(quiet){
+  const f=$('asset').value;if(!f){series=null;meta=null;show(null);stamp();return}
+  meta=IDX.find(a=>a.f===f);
+  if(!cache[f]){
+    if(!quiet){$('val').textContent='…';$('hk').textContent='Veri yükleniyor'}
+    try{await base(f)}catch(e){$('hk').textContent='Veri yüklenemedi, birazdan yeniden dene';return}
+    if($('asset').value!==f)return;
+  }
+  applyLive(f);
+  const s=series,first=s.d[0],lastd=s.d[s.d.length-1];
+  $('start').min=iso(first);$('start').max=iso(lastd);
+  if(!$('start').value)setPreset(5);
+  const lv=LIVE[f]&&LIVE[f][2],parts=[['Kaynak',meta.src],['Veri başlangıcı',trd(first)],[lv?'Son fiyat zamanı':'Son veri',lv?when(lv):trd(lastd)]];
+  $('ainfo').replaceChildren();
+  for(const [k,v] of parts){const b=document.createElement('b');b.textContent=k+': ';$('ainfo').append(b,document.createTextNode(v),document.createElement('br'))}
+  stamp();calc();
+}
+function setPreset(y){
+  if(!series)return;
+  const first=series.d[0],lastd=series.d[series.d.length-1];
+  let dn=first;
+  if(y>0){const L=new Date(lastd*DAY);dn=Math.max(first,Date.UTC(L.getUTCFullYear()-y,L.getUTCMonth(),L.getUTCDate())/DAY)}
+  $('start').value=iso(dn);calc();
+}
+function run(s,start,fq,amt){
+  const d=s.d,p=s.p,E=d[d.length-1];
+  const buys=new Map();
+  if(fq==='d'){for(let i=lb(d,start);i<d.length;i++)buys.set(i,1)}
+  else{
+    const sd=new Date(start*DAY),dom=sd.getUTCDate();let t=start,k=0;
+    while(t<=E){const i=lb(d,t);if(i>=d.length)break;buys.set(i,(buys.get(i)||0)+1);
+      if(fq==='w')t+=7;else{k++;const y=sd.getUTCFullYear(),m=sd.getUTCMonth()+k,ld=new Date(Date.UTC(y,m+1,0)).getUTCDate();t=Date.UTC(y,m,Math.min(dom,ld))/DAY}}
+  }
+  const idx=[...buys.keys()].sort((a,b)=>a-b);
+  if(!idx.length)return null;
+  let units=0,inv=0,n=0;const pts=[];let bi=0;
+  for(let i=idx[0];i<d.length;i++){
+    if(bi<idx.length&&idx[bi]===i){const c=buys.get(i);units+=c*amt/p[i];inv+=c*amt;n+=c;bi++}
+    pts.push([d[i],inv,units*p[i]]);
+  }
+  return {units,inv,n,val:units*p[p.length-1],firstBuy:d[idx[0]],lastBuy:d[idx[idx.length-1]],lastP:p[p.length-1],lastD:E,pts};
+}
+function calc(){
+  if(!series)return;
+  const amt=parseFloat(String($('amt').value).replace(',','.'));
+  const sv=$('start').value;
+  if(!(amt>0)||!sv){show(null,'Tutar ve başlangıç tarihi gir.');return}
+  let st=toDn(sv),first=series.d[0],note='';
+  if(st<first){note='Bu varlığın verisi '+trd(first)+' tarihinde başlıyor; hesap o günden başlatıldı.';st=first}
+  if(st>series.d[series.d.length-1]){show(null,'Başlangıç tarihi son veriden sonra.');return}
+  last=run(series,st,freq(),amt);
+  show(last,note);saveSel();
+}
+function show(r,note){
+  $('note').hidden=!note;$('note').textContent=note||'';
+  if(!r){for(const i of ['val','s-inv','s-n','s-u','s-avg','s-last','s-dates'])$(i).textContent='—';$('pl').textContent='';$('hk').textContent='Bugünkü değer';draw();return}
+  const pr=r.val-r.inv,pc=pr/r.inv*100;
+  $('hk').textContent=meta.t+' · '+trd(r.lastD)+' itibarıyla değer';
+  $('val').textContent=usd(r.val);
+  $('pl').textContent=(pr>=0?'+':'')+usd(pr)+'  ('+pct(pc)+')';
+  $('pl').className='pl '+(pr>=0?'up':'down');
+  $('s-inv').textContent=usd(r.inv);
+  $('s-n').textContent=nf({}).format(r.n);
+  $('s-u').textContent=qty(r.units)+' '+meta.t;
+  $('s-avg').textContent=usd(r.inv/r.units);
+  $('s-last').textContent=usd(r.lastP);
+  $('s-dates').textContent=trd(r.firstBuy)+' – '+trd(r.lastBuy);
+  draw();
+}
+const svg=$('ch'),NS='http://www.w3.org/2000/svg';
+function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+let geo=null;
+function draw(){
+  svg.textContent='';geo=null;
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!last)return;
+  const pts=last.pts,step=Math.max(1,Math.floor(pts.length/700)),S=[];
+  for(let i=0;i<pts.length;i+=step)S.push(pts[i]);if(S[S.length-1]!==pts[pts.length-1])S.push(pts[pts.length-1]);
+  const L=58,R=10,T=10,B=26,x0=S[0][0],x1=Math.max(S[S.length-1][0],x0+1);
+  let ymax=0;for(const q of S)ymax=Math.max(ymax,q[1],q[2]);ymax=ymax*1.06||1;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-v/ymax*(H-T-B);
+  for(let k=0;k<=4;k++){const v=ymax/4*k,y=Y(v);svg.append(el('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'rgba(255,255,255,.09)'}));svg.append(el('text',{x:L-6,y:y+4,'text-anchor':'end','font-size':11,fill:'#9c8aab'},usd0(v)))}
+  const span=(x1-x0)/365,yrs=span>2;const nt=Math.min(5,Math.max(2,Math.floor((W-L)/90)));
+  for(let k=0;k<=nt;k++){const v=x0+(x1-x0)*k/nt,d=new Date(v*DAY);const lab=yrs?String(d.getUTCFullYear()):String(d.getUTCMonth()+1).padStart(2,'0')+'.'+String(d.getUTCFullYear()).slice(2);svg.append(el('text',{x:X(v),y:H-6,'text-anchor':k===0?'start':k===nt?'end':'middle','font-size':11,fill:'#9c8aab'},lab))}
+  const path=(j)=>S.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+','+Y(q[j]).toFixed(1)).join('');
+  svg.append(el('path',{d:path(1),fill:'none',stroke:'#8f7aa8','stroke-width':2}));
+  svg.append(el('path',{d:path(2),fill:'none',stroke:'#ff8fa3','stroke-width':2.2,'stroke-linejoin':'round'}));
+  const g=el('g',{visibility:'hidden'});g.append(el('line',{y1:T,y2:H-B,stroke:'rgba(255,255,255,.35)','stroke-dasharray':'3 3',id:'cx'}),el('circle',{r:4,fill:'#ff8fa3',id:'cd'}));svg.append(g);
+  geo={S,X,Y,x0,x1,L,R,W,g};
+}
+function hover(e){
+  if(!geo)return;const r=svg.getBoundingClientRect(),mx=e.clientX-r.left;
+  const v=geo.x0+(mx-geo.L)/(geo.W-geo.L-geo.R)*(geo.x1-geo.x0);
+  const S=geo.S;let lo=0,hi=S.length-1;while(lo<hi){const m=(lo+hi)>>1;S[m][0]<v?lo=m+1:hi=m}
+  const q=S[lo],x=geo.X(q[0]);
+  geo.g.setAttribute('visibility','visible');const cx=geo.g.firstChild,cd=geo.g.lastChild;cx.setAttribute('x1',x);cx.setAttribute('x2',x);cd.setAttribute('cx',x);cd.setAttribute('cy',geo.Y(q[2]));
+  const tip=$('tip');tip.style.display='block';tip.textContent='';
+  for(const s of [trd(q[0]),'Değer: '+usd(q[2]),'Yatırılan: '+usd(q[1])]){const dv=document.createElement('div');dv.textContent=s;tip.append(dv)}
+  const bw=svg.parentNode.clientWidth,tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(6,x-tw/2+6),bw-tw-6)+'px';tip.style.top='34px';
+}
+svg.addEventListener('pointermove',hover);svg.addEventListener('pointerdown',hover);
+svg.addEventListener('pointerleave',()=>{$('tip').style.display='none';geo&&geo.g.setAttribute('visibility','hidden')});
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+document.querySelectorAll('input[name=cat]').forEach(r=>r.addEventListener('change',()=>{$('q').value='';fillAssets()}));
+document.querySelectorAll('input[name=freq]').forEach(r=>r.addEventListener('change',calc));
+$('q').addEventListener('input',()=>fillAssets());
+$('asset').addEventListener('change',load);
+$('amt').addEventListener('input',calc);
+$('start').addEventListener('change',calc);
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPreset(+b.dataset.y)});
+$('form').addEventListener('submit',e=>e.preventDefault());
+
+/* ---- Veri: GitHub'daki dca-data dalı. Dosyaları .github/workflows/dca.yml günceller. ---- */
+const REPO='kerekayte-del/kerekayte-del.github.io',BR='dca-data';
+let ref=BR,NOW=null,cmcAt=0,cmcBad=false;
+const jget=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
+async function get(path){
+  try{return await jget('https://raw.githubusercontent.com/'+REPO+'/'+ref+'/'+path)}
+  catch(e){return jget('https://cdn.jsdelivr.net/gh/'+REPO+'@'+ref+'/'+path)}
+}
+async function newRef(){ /* dalın son kaydı: önbelleğe takılmadan en yeni veriyi almak için */
+  try{const j=await jget('https://api.github.com/repos/'+REPO+'/git/ref/heads/'+BR,{cache:'no-cache'});if(/^[0-9a-f]{40}$/.test(j.object.sha))return j.object.sha}catch(e){}
+  return BR;
+}
+/* ---- Kripto: CoinMarketCap'in anahtarsız resmi servisi, doğrudan tarayıcıdan ---- */
+const CMC='https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/listings/latest?start=1&limit=200&convert=USD&aux=tags';
+async function pollCmc(){
+  const j=await jget(CMC);let n=0;
+  for(const c of Array.isArray(j&&j.data)?j.data:[]){
+    const q=Array.isArray(c.quote)?(c.quote.find(x=>x&&x.symbol==='USD')||c.quote[0]):c.quote&&c.quote.USD,f='cmc_'+c.id;
+    const price=+(q&&q.price),ts=Math.floor(Date.parse(q&&q.last_updated||c.last_updated)/1000);
+    if(!(price>0)||!(ts>0))continue;n++;
+    if(!LIVE[f]||ts>=(LIVE[f][2]||0))LIVE[f]=[Math.floor(ts/86400),price,ts];
+  }
+  if(n<50)throw new Error('eksik liste');
+  cmcAt=Date.now();
+}
+const hm=ms=>new Date(ms).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+function stamp(){
+  if(!NOW)return;
+  const cr=cat()==='crypto',at=cr?Math.max(cmcAt,NOW.t*1000):NOW.t*1000,age=Date.now()-at;
+  const b=document.createElement('b');b.textContent=hm(at);
+  $('fresh').querySelector('span').replaceChildren('Son güncelleme: ',b);
+  $('fresh').className=age<(cr?3:20)*6e4?'on':age>36e5?'bad':'';
+  $('how').textContent=cr?'Kripto fiyatları sayfa açıkken dakikada bir kendiliğinden yenilenir.':'Hisse ve emtia fiyatları birkaç dakikada bir kendiliğinden yenilenir. Piyasa kapalıysa son kapanış görünür.';
+}
+let ptr=false;
+svg.addEventListener('pointerenter',()=>ptr=true);svg.addEventListener('pointerleave',()=>ptr=false);
+function tick(){ /* yeni fiyat geldi: seçili varlığı yeniden hesapla */
+  stamp();
+  const f=$('asset').value;if(!f||!cache[f]||document.activeElement===$('start')||ptr)return;
+  load(true);
+}
+async function pull(first){
+  const r=await newRef();if(!first&&r===ref&&r!==BR)return;
+  ref=r;const n=await get('now.json');if(NOW&&n.t<=NOW.t)return;
+  const full=!NOW||n.tf!==NOW.tf;let idx,rec;
+  if(full)[idx,rec]=await Promise.all([get('index.json'),get('live.json')]);
+  NOW=n;for(const f in n.a)if(!LIVE[f]||(n.a[f][2]||0)>=(LIVE[f][2]||0)||n.a[f][0]>LIVE[f][0])LIVE[f]=n.a[f];
+  if(full){IDX=idx.assets;REC=rec.r||{};cache={}}
+  return full;
+}
+const T={cmc:0,gh:0};let cmcWait=6e4;
+async function loop(){
+  if(document.hidden)return;
+  const t=Date.now();
+  if(t-T.cmc>=cmcWait){T.cmc=t;try{await pollCmc();cmcWait=6e4;tick()}catch(e){cmcWait=Math.min(cmcWait*2,6e5)}}
+  if(t-T.gh>=12e4){T.gh=t;try{const full=await pull();if(full)fillAssets();else if(full===false)tick()}catch(e){}}
+  stamp();
+}
+(async()=>{
+  let sel=null;try{sel=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  const f=restore(sel);
+  try{await pull(true)}catch(e){$('fresh').className='bad';$('fresh').querySelector('span').textContent='Veriler yüklenemedi. İnternetini kontrol edip sayfayı yenile.';return}
+  T.gh=Date.now();fillAssets(f);
+  loop();setInterval(loop,5e3);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){T.cmc=Math.min(T.cmc,Date.now()-5e4);loop()}});
+})();
+}
+</script>
+</body>
+</html>
