@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117">
 <meta name="description" content="Binance canlı fiyatlarıyla portföy değeri ve hedef hesabı">
-<meta name="app-version" content="2026.12.23-214734">
+<meta name="app-version" content="2026.12.23-215729">
 <title>Kripto</title>
 <script>
 /* Görünüm: renk, sayfa çizilmeden önce seçilir (açılışta yanlış renk parlamasın). koyu | acik | sistem */
@@ -1351,6 +1351,8 @@ document.addEventListener('visibilitychange', () => {
 const SURUM = document.querySelector('meta[name="app-version"]').content;
 const GKEY = 'portfoy.guncelleme.v1';
 let gAt = 0;
+// Tarayıcı ana sayfayı 10 dk saklıyor: saklanan kopya da yenilenmezse kapatıp açınca eski sürüm geri gelir
+const tazele = () => Promise.race([fetch(location.pathname, {cache: 'reload'}).then(r => r.text()), new Promise(r => setTimeout(r, 4000))]).catch(() => {});
 async function guncelle(){
   if (!/^https?:$/.test(location.protocol) || Date.now() - gAt < 60000) return;
   const ae = document.activeElement;
@@ -1363,8 +1365,10 @@ async function guncelle(){
     const v = ((await r.text()).match(/app-version" content="([\w.\-]+)"/) || [])[1];
     if (!v || v === SURUM) return;
     const g = load(GKEY) || {};
-    if (g.v === v && Date.now() - (g.t || 0) < 600000) return; // aynı sürümü üst üste deneme
-    localStorage.setItem(GKEY, JSON.stringify({v, t: Date.now()}));
+    const n = g.v === v && Date.now() - (g.t || 0) < 600000 ? g.n || 1 : 0;
+    if (n >= 4) return;                                        // aynı sürümü durmadan deneme
+    localStorage.setItem(GKEY, JSON.stringify({v, t: Date.now(), n: n + 1}));
+    await tazele();
     location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   } catch(_){}
 }
@@ -1373,6 +1377,7 @@ async function guncelle(){
   if (q !== null){
     history.replaceState(null, '', location.pathname + location.hash);
     if (q === SURUM) setTimeout(() => toast('Uygulama güncellendi ✓'), 600);
+    tazele();
   }
 }
 
