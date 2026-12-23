@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117">
 <meta name="description" content="Binance canlı fiyatlarıyla portföy değeri ve hedef hesabı">
-<meta name="app-version" content="2026.12.23-215729">
+<meta name="app-version" content="2026.12.23-231025">
 <title>Kripto</title>
 <script>
 /* Görünüm: renk, sayfa çizilmeden önce seçilir (açılışta yanlış renk parlamasın). koyu | acik | sistem */
@@ -622,14 +622,18 @@ function fp(p){
   if (p >= 1000) return loc(p, 2, 2);
   return fx(p.toFixed(Math.min(12, Math.max(2, 3 - Math.floor(Math.log10(p))))), 2);
 }
+// hedef fiyat: 1000 ve üstü küsuratsız, altı 4 anlamlı rakam (0,3598 · 16,06 · 0,00001743)
 function f8(p){
   if (!(p > 0) || !isFinite(p)) return '—';
-  return fx(p.toFixed(p < 1e-4 ? Math.min(14, Math.ceil(-Math.log10(p)) + 5) : 8), 0);
+  return p >= 999.995 ? loc(p, 0, 0) : fp(p);
 }
+// coin adedi: 1000 ve üstü küsuratsız, 10-1000 arası 2 hane, altı 4 anlamlı rakam (BTC'de en az 4 hane)
 function fa(v, s){
   if (!(v >= 0) || !isFinite(v)) return '—';
-  if (s === 'BTC') return loc(v, 2, 8);
-  return v < 10 ? loc(v, 2, 6) : loc(v, 2, 2);
+  if (v >= 999.995) return loc(v, 0, 0);
+  if (v >= 10) return loc(v, 2, s === 'BTC' ? 4 : 2);
+  if (v === 0) return '0,00';
+  return loc(v, 2, Math.min(10, Math.max(s === 'BTC' ? 4 : 2, 3 - Math.floor(Math.log10(v)))));
 }
 const pct = m => (m >= 1 ? '+' : '') + loc((m - 1) * 100, 2, 2) + ' %';
 function hue(s){ if (s in HUE) return HUE[s]; let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h; }
@@ -1377,6 +1381,7 @@ async function guncelle(){
   if (q !== null){
     history.replaceState(null, '', location.pathname + location.hash);
     if (q === SURUM) setTimeout(() => toast('Uygulama güncellendi ✓'), 600);
+    else gAt = Date.now() + 60000;                             // yeni sürüm henüz yayılmamış: hemen üst üste yenileme, sonraki açılışta dene
     tazele();
   }
 }
