@@ -5,15 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117">
 <meta name="description" content="Binance canlı fiyatlarıyla portföy değeri ve hedef hesabı">
-<meta name="app-version" content="2026.12.23-200639">
+<meta name="app-version" content="2026.12.23-203647">
 <title>Kripto</title>
 <script>
 /* Görünüm: renk, sayfa çizilmeden önce seçilir (açılışta yanlış renk parlamasın). koyu | acik | sistem */
 window.temaCiz = t => {
   const acik = t === 'acik' || (t === 'sistem' && matchMedia('(prefers-color-scheme: light)').matches);
   document.documentElement.dataset.tema = acik ? 'acik' : 'koyu';
-  document.querySelector('meta[name="theme-color"]').content = acik ? '#ffffff' : '#0d1117';
+  document.querySelector('meta[name="theme-color"]').content = !acik ? '#0d1117' : document.documentElement.dataset.tasarim === 'eski' ? '#eef1f5' : '#ffffff';
 };
+/* Tasarım: yeni = mavi başlıklı kasalar, eski = tek beyaz kart */
+try { document.documentElement.dataset.tasarim = JSON.parse(localStorage.getItem('portfoy.tasarim.v1')) === 'eski' ? 'eski' : 'yeni'; } catch(e){}
 try { temaCiz(JSON.parse(localStorage.getItem('portfoy.tema.v1'))); } catch(e){ temaCiz(); }
 </script>
 <link rel="manifest" id="mf">
@@ -47,26 +49,37 @@ try { temaCiz(JSON.parse(localStorage.getItem('portfoy.tema.v1'))); } catch(e){ 
 <style>
 :root{color-scheme:dark;--bg:#0d1117;--box:#161b22;--line:#21262d;--line2:#30363d;--ink:#e6edf3;--soft:#c9d1d9;--mut:#7d8590;--green:#3fb950;--amber:#d29922;--red:#f85149;
 --focus:#388bfd;--on-l:#1f6feb;--on-b:#0c1d33;--on-i:#79c0ff;--ph:#484f58;--scrim:rgba(1,4,9,.72);--toast:#161b22;--sh:rgba(0,0,0,.5);--drag:#1c2330;--del-i:#ff7b72;--del-l:#6e2b2b;--del-b:#2a1215;
---bdg-b:40% 15%;--bdg-l:35% 28%;--bdg-i:75% 75%;--kasa:#1c4f94}
-:root[data-tema=acik]{color-scheme:light;--bg:#fff;--box:#f6f8fa;--line:#e1e6eb;--line2:#cfd6dd;--ink:#000;--soft:#000;--mut:#000;--green:#1a7f37;--amber:#8a5a00;--red:#c9222d;
+--bdg-b:40% 15%;--bdg-l:35% 28%;--bdg-i:75% 75%}
+:root[data-tema=acik]{color-scheme:light;--bg:#fff;--box:#f6f8fa;--line:#e1e6eb;--line2:#cfd6dd;--ink:#1f2328;--soft:#3b434b;--mut:#59636e;--green:#1a7f37;--amber:#8a5a00;--red:#c9222d;
 --focus:#0969da;--on-l:#0969da;--on-b:#e6f1fd;--on-i:#0550ae;--ph:#8c959f;--scrim:rgba(31,35,40,.45);--toast:#fff;--sh:rgba(31,35,40,.2);--drag:#e3edf9;--del-i:#b3202b;--del-l:#efb9bc;--del-b:#fff1f1;
---bdg-b:70% 94%;--bdg-l:45% 80%;--bdg-i:65% 27%;--kasa:#1f6fd6}
+--bdg-b:70% 94%;--bdg-l:45% 80%;--bdg-i:65% 27%}
+:root[data-tema=acik] body{background:#eef1f5}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{min-height:100vh;background:var(--bg);color:var(--ink);font:14px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:600px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:14px}
-.card{background:var(--bg);box-shadow:inset 0 0 0 3px var(--kasa);border-radius:14px;padding:0 15px 17px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 16px}
 h2{margin:26px 0 10px;font-size:15.5px;font-weight:700;line-height:1.3;color:var(--ink)}
 .box{background:var(--box);border:1px solid var(--line);border-radius:10px}
 .lab{font-size:11.5px;color:var(--mut)}
 .val{font-size:14.5px;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
-.card>.top,.card>.hrow,.card>h2,.card>.hpan{background:var(--kasa);margin:0 -15px 14px;padding:12px 15px 10px;border:0;border-radius:14px 14px 0 0}
-.card>h2{padding-block:14px 12px}.card h2{font-weight:800}
-.card>h2,.card>.hrow h2,.card>.hpan h2,.card>.hpan .hsub,.card>.top .eye{color:#fff}
-.card>.top .st{color:#ffe39a}.card>.top .st.live{color:#b9f6cc}.card>.top .st.err,.card>.top .kotu{color:#ffd0cc!important}
-.card .ekle,.card .pfb{background:var(--bg);border-color:transparent}.card>div>.sw:focus-visible,.card>.top .sw:focus-visible{outline-color:#fff}
 .hint{margin:-3px 0 12px;font-size:11.5px;color:var(--mut)}
 b{font-weight:600;color:var(--ink)}
+/* yeni tasarım: her bölüm mavi başlıklı kasada */
+:root:not([data-tasarim=eski]){--kasa:#1c4f94}
+:root:not([data-tasarim=eski])[data-tema=acik]{--kasa:#1f6fd6;--ink:#000;--soft:#000;--mut:#000}
+:root:not([data-tasarim=eski])[data-tema=acik] body{background:var(--bg)}
+:root:not([data-tasarim=eski]) .card{border:0;box-shadow:inset 0 0 0 3px var(--kasa);border-radius:14px;padding:0 15px 17px}
+:root:not([data-tasarim=eski]) .card>.top,:root:not([data-tasarim=eski]) .card>.hrow,:root:not([data-tasarim=eski]) .card>h2,:root:not([data-tasarim=eski]) .card>.hpan{background:var(--kasa);margin:0 -15px 14px;padding:12px 15px 10px;border:0;border-radius:14px 14px 0 0}
+:root:not([data-tasarim=eski]) .card>h2{padding-block:14px 12px}:root:not([data-tasarim=eski]) .card h2{font-weight:800}
+:root:not([data-tasarim=eski]) .card>h2,:root:not([data-tasarim=eski]) .card>.hrow h2,:root:not([data-tasarim=eski]) .card>.hpan h2,:root:not([data-tasarim=eski]) .card>.hpan .hsub,:root:not([data-tasarim=eski]) .card>.top .eye{color:#fff}
+:root:not([data-tasarim=eski]) .card>.top .st{color:#ffe39a}:root:not([data-tasarim=eski]) .card>.top .st.live{color:#b9f6cc}:root:not([data-tasarim=eski]) .card>.top .st.err,:root:not([data-tasarim=eski]) .card>.top .kotu{color:#ffd0cc!important}
+:root:not([data-tasarim=eski]) .card .ekle,:root:not([data-tasarim=eski]) .card .pfb{background:var(--bg);border-color:transparent}:root:not([data-tasarim=eski]) .card>div>.sw:focus-visible,:root:not([data-tasarim=eski]) .card>.top .sw:focus-visible{outline-color:#fff}
+:root:not([data-tasarim=eski]) .hero{margin:0 0 16px}
+/* eski tasarım: ilk 4 bölüm tek kart gibi birleşir */
+:root[data-tasarim=eski] .wrap{gap:0}:root[data-tasarim=eski] .card:nth-of-type(-n+4){border-block-width:0;border-radius:0;padding-block:0}
+:root[data-tasarim=eski] .card:nth-of-type(1){border-top-width:1px;border-radius:12px 12px 0 0;padding-top:18px}:root[data-tasarim=eski] .card:nth-of-type(4){border-bottom-width:1px;border-radius:0 0 12px 12px;padding-bottom:18px}
+:root[data-tasarim=eski] .card:nth-of-type(5){margin-top:14px}:root[data-tasarim=eski] .card:nth-of-type(5)>h2{margin-top:4px}:root[data-tasarim=eski] .units:empty{margin-top:-12px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -87,7 +100,7 @@ b{font-weight:600;color:var(--ink)}
 .sw:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .ob{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;margin-top:14px;padding:9px 12px;border:1px solid var(--on-l);background:var(--on-b);border-radius:10px;font-size:12.5px;color:var(--on-i)}
 .ob .up{color:var(--green)}.ob .dn{color:var(--red)}
-.hero{margin:0 0 16px}
+.hero{margin:18px 0 16px}
 .hero .lab{font-size:12.5px}
 .big{font-size:clamp(26px,8vw,34px);font-weight:600;letter-spacing:-.01em;line-height:1.15;margin-top:4px;color:var(--ink);overflow-wrap:anywhere}
 .big span{font-size:.55em;font-weight:500;color:var(--mut)}
@@ -98,7 +111,7 @@ b{font-weight:600;color:var(--ink)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .stats .box,.units .box{padding:10px 11px}
 .stats .val{white-space:nowrap;overflow-wrap:normal;font-size:clamp(12.5px,3.5vw,14px)}
-@media (max-width:420px){.wrap{padding:12px 10px 32px}.stats .box{padding:9px 8px}}
+@media (max-width:420px){.wrap{padding:12px 10px 32px}.card{padding:18px 13px}.stats .box{padding:9px 8px}}
 @media (max-width:340px){.stats{grid-template-columns:1fr 1fr}.stats .box:last-child{grid-column:span 2}}
 .hdf{font:inherit;color:inherit;text-align:left;cursor:pointer;display:block;width:100%}.hdf .lab,.hdf .val{display:block}.hdf .lab{line-height:1.5}.hdf .val{line-height:1.5}.hdf i{font-style:normal;color:var(--on-i)}
 .hdf:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -228,6 +241,7 @@ td small{display:block;color:var(--amber);font-size:11px;margin-top:2px}
 .msg{font-size:12.5px;margin:8px 0 0;color:var(--mut)}.msg.ok{color:var(--green)}.msg.err{color:var(--red)}
 #bkBox,#rsBox{margin-top:12px}
 .lnk{display:block;background:none;border:0;color:var(--mut);font:inherit;font-size:12.5px;text-decoration:underline;margin-top:10px;padding:8px 0;cursor:pointer;text-align:left}
+#tasBtn{color:#7d8590;font-size:11.5px;text-decoration:none;margin-top:2px;min-height:40px}
 .acts{display:grid;gap:8px;margin-top:4px}.acts .sw{padding:12px;font-size:14px}.acts .del{color:var(--del-i);border-color:var(--del-l);background:var(--del-b)}.acts .sw:disabled{opacity:.5;cursor:default}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;max-width:90vw;background:var(--toast);border:1px solid var(--line2);color:var(--ink);padding:10px 16px;border-radius:999px;font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
 #bkBox .hint,#rsBox .hint{margin:0 0 8px}
@@ -270,6 +284,7 @@ td small{display:block;color:var(--amber);font-size:11px;margin-top:2px}
 <div class="tema" id="tema" role="radiogroup" aria-label="Görünüm"><button type="button" role="radio" data-t="acik">Gündüz</button><button type="button" role="radio" data-t="koyu">Karanlık</button><button type="button" role="radio" data-t="sistem">Sistem</button></div>
 <button class="lnk" id="rstL" type="button">Birim ve hedef listelerini varsayılana döndür</button>
 <p class="msg" id="surum"></p>
+<button class="lnk" id="tasBtn" type="button">Eski tasarıma dön</button>
 <div id="bkBox" hidden>
 <p class="hint">Bu kod 5 portföyünün hepsini içerir. Kopyala ya da paylaş, kendine WhatsApp'tan veya not olarak gönder.</p>
 <textarea id="bkCode" rows="3" readonly aria-label="Yedek kodu"></textarea>
@@ -352,6 +367,11 @@ const TKEY = 'portfoy.tema.v1', TEMALAR = ['acik', 'koyu', 'sistem'], temaOku = 
 let TEMA = temaOku(load(TKEY)) || 'koyu';
 function temaGoster(){ temaCiz(TEMA); for (const b of $('tema').children){ const on = b.dataset.t === TEMA; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; } }
 function temaAyarla(t){ TEMA = temaOku(t) || 'koyu'; store(TKEY, TEMA); temaGoster(); mirror(); }
+// ---- tasarım: yeni (mavi kasalar) / eski (tek kart) ----
+const TASKEY = 'portfoy.tasarim.v1', tasOku = t => t === 'eski' || t === 'yeni' ? t : null;
+let TASARIM = tasOku(load(TASKEY)) || 'yeni';
+function tasGoster(){ document.documentElement.dataset.tasarim = TASARIM; temaCiz(TEMA); $('tasBtn').textContent = TASARIM === 'eski' ? 'Yeni tasarıma dön' : 'Eski tasarıma dön'; }
+function tasarimAyarla(t){ TASARIM = tasOku(t) || 'yeni'; store(TASKEY, TASARIM); tasGoster(); mirror(); }
 try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => temaCiz(TEMA)); } catch(e){}
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') temaCiz(TEMA); });
 $('tema').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b || b.dataset.t === TEMA) return; temaAyarla(b.dataset.t); degisti(); });
@@ -427,7 +447,7 @@ function mirrorNow(){
   clearTimeout(mirrorT); mirrorT = null;
   if (!mirrorOn) return;
   try { cerezYaz(backupCode().slice(8)); } catch(e){}
-  try { idbSet('veri', {t: Date.now(), pf: pfData(), lst: {u: LST.u, w: LST.w, ids: LST.ids, e: 1}, tm: TEMA, hd: HEDEF}).then(() => { if (!idbOk){ idbOk = true; durum(); } }, () => {}); } catch(e){}
+  try { idbSet('veri', {t: Date.now(), pf: pfData(), lst: {u: LST.u, w: LST.w, ids: LST.ids, e: 1}, tm: TEMA, gr: TASARIM, hd: HEDEF}).then(() => { if (!idbOk){ idbOk = true; durum(); } }, () => {}); } catch(e){}
 }
 function mirror(){ if (mirrorOn){ clearTimeout(mirrorT); mirrorT = setTimeout(mirrorNow, 250); } }
 
@@ -998,7 +1018,7 @@ function fromB64(t){
 function backupCode(){
   return 'KRIPTO1:' + toB64(JSON.stringify({v: 1, a: PF.a,
     p: PF.p.map(x => ({n: x.n, h: x.h.filter(h => num(h.q) > 0).map(h => h.id ? [h.s, h.q, h.id] : [h.s, h.q])})),
-    u: LST.u, w: LST.w, i: LST.ids, e: 1, ...(TEMA === 'koyu' ? {} : {tm: TEMA}), ...(hOzel() ? {hd: [HEDEF.m, HEDEF.b]} : {})}));
+    u: LST.u, w: LST.w, i: LST.ids, e: 1, ...(TEMA === 'koyu' ? {} : {tm: TEMA}), ...(TASARIM === 'eski' ? {gr: 'eski'} : {}), ...(hOzel() ? {hd: [HEDEF.m, HEDEF.b]} : {})}));
 }
 function readBackup(text){
   const m = String(text).match(/KRIPTO1:([A-Za-z0-9_-]+)/);
@@ -1009,7 +1029,7 @@ function readBackup(text){
     const pf = makePF({a: o.a, p: o.p.map(x => ({n: x && x.n,
       h: x && Array.isArray(x.h) ? x.h.map(r => Array.isArray(r) ? {s: r[0], q: r[1], id: r[2]} : r) : []}))});
     const lists = Array.isArray(o.u) && Array.isArray(o.w) ? {u: o.e ? cleanSyms(o.u) : [], w: cleanSyms(o.w), ids: cleanIds(o.i), e: 1} : null;
-    return {pf, lists, tema: temaOku(o.tm), hedef: hedefOku(o.hd)};
+    return {pf, lists, tema: temaOku(o.tm), tasarim: tasOku(o.gr), hedef: hedefOku(o.hd)};
   } catch(e){ return null; }
 }
 let pending = null;
@@ -1059,7 +1079,7 @@ $('rsGo').addEventListener('click', () => {
     msg.textContent = `Yedekte ${full} dolu portföy ve toplam ${coins} coin var. Şu anki 5 portföyünün yerine geçecek.`;
     $('rsGo').textContent = 'Evet, yükle'; return;
   }
-  PF = pending.pf; if (pending.lists){ LST = pending.lists; saveLists(); } if (pending.tema) temaAyarla(pending.tema); if (pending.hedef) hedefAyarla(pending.hedef);
+  PF = pending.pf; if (pending.lists){ LST = pending.lists; saveLists(); } if (pending.tema) temaAyarla(pending.tema); if (pending.tasarim) tasarimAyarla(pending.tasarim); if (pending.hedef) hedefAyarla(pending.hedef);
   pending = null; holds = PF.p[PF.a].h;
   setActive(PF.a); buildList();
   $('rsCode').value = ''; $('rsGo').textContent = 'Yedeği yükle';
@@ -1266,6 +1286,10 @@ $('secOk').addEventListener('click', () => {
 // ---- listeleri varsayılana döndür ----
 let rstArm = false;
 const RST_TXT = 'Birim ve hedef listelerini varsayılana döndür';
+$('tasBtn').addEventListener('click', () => {
+  tasarimAyarla(TASARIM === 'eski' ? 'yeni' : 'eski'); degisti(); closeSheet(); window.scrollTo(0, 0);
+  toast(TASARIM === 'eski' ? 'Eski tasarım açıldı ✓' : 'Yeni tasarım açıldı ✓');
+});
 $('rstL').addEventListener('click', () => {
   if (!rstArm){ rstArm = true; $('rstL').textContent = 'Eklediğin ve sildiğin birim ve hedef listesi ayarları sıfırlanacak. Onaylamak için tekrar dokun.'; return; }
   rstArm = false; $('rstL').textContent = RST_TXT;
@@ -1406,10 +1430,10 @@ function bulutUygula(veri){
 function bulutAl(veri, yeni){
   const y = readBackup(veri);
   if (y && !(yeni && !y.hedef)) hedefAyarla(y.hedef);
-  bulutUygula(veri); if (y && !(yeni && !y.tema)) temaAyarla(y.tema);
+  bulutUygula(veri); if (y && !(yeni && !y.tema)) temaAyarla(y.tema); if (y && !(yeni && !y.tasarim)) tasarimAyarla(y.tasarim);
   bulutHazir = true; store(BKEY, 0); bulutGoster('ok'); if (y && backupCode() !== veri) degisti();   // korunan ayar ya da eski düzen → buluta yeni hali yazılır
 }
-const temasiz = veri => { try { const o = JSON.parse(fromB64(String(veri).slice(8))); delete o.tm; delete o.hd; return JSON.stringify(o); } catch(e){ return veri; } };
+const temasiz = veri => { try { const o = JSON.parse(fromB64(String(veri).slice(8))); delete o.tm; delete o.gr; delete o.hd; return JSON.stringify(o); } catch(e){ return veri; } };
 const coinSay = veri => { const y = readBackup(veri); return y ? y.pf.p.reduce((n, x) => n + x.h.length, 0) : 0; };
 const zaman = t => t ? new Date(t).toLocaleString('tr-TR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : '';
 // Açılışta (oturum varsa) ya da giriş yapınca: bulut ile telefonu eşitle
@@ -1575,7 +1599,7 @@ document.addEventListener('pointerdown', () => { if (!kalici) kaliciIste(); }, {
 // 2) Açılışta: telefondaki kayıt silinmiş ama ikinci kopya duruyorsa portföyü oradan geri getir
 const pfHas = p => !!(p && Array.isArray(p.p) && p.p.some(x => x && Array.isArray(x.h) && x.h.some(h => h && num(h.q) > 0)));
 async function kayitKontrol(){
-  let m = null, pfGeldi = '', lstGeldi = false; const temaYok = load(TKEY) === null, hedefYok = load(HEKEY) === null;
+  let m = null, pfGeldi = '', lstGeldi = false; const temaYok = load(TKEY) === null, tasYok = load(TASKEY) === null, hedefYok = load(HEKEY) === null;
   try { m = await idbGet('veri'); } catch(e){}
   try {
     if (m && migrated && pfHas(m.pf)){ PF = makePF(m.pf); pfGeldi = '2. kopya'; }
@@ -1588,6 +1612,7 @@ async function kayitKontrol(){
       if (y && y.lists && listFresh && !lstGeldi){ LST = y.lists; lstGeldi = true; }
     }
     if (temaYok){ let t = m && temaOku(m.tm); if (!t){ const c = cerezOku(), y = c ? readBackup('KRIPTO1:' + c) : null; t = y && y.tema; } if (t && t !== 'koyu') temaAyarla(t); }
+    if (tasYok){ let t = m && tasOku(m.gr); if (!t){ const c = cerezOku(), y = c ? readBackup('KRIPTO1:' + c) : null; t = y && y.tasarim; } if (t === 'eski') tasarimAyarla(t); }
     if (hedefYok){ let h = m && hedefOku(m.hd); if (!h){ const c = cerezOku(), y = c ? readBackup('KRIPTO1:' + c) : null; h = y && y.hedef; } if (h && (h.m !== HEDEF0.m || h.b !== HEDEF0.b)){ hedefAyarla(h); render(); } }
     if (pfGeldi){ holds = PF.p[PF.a].h; store(PFKEY, pfData()); }
     if (lstGeldi) store(LISTKEY, LST);
@@ -1607,7 +1632,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 // ---- başlat ----
 const cached = load(TOPKEY);
 if (cached && Array.isArray(cached.top)){ useTop(cached.top); topAt = cached.at || 0; }
-temaGoster(); labels(); buildHolds(); render();
+temaGoster(); tasGoster(); labels(); buildHolds(); render();
 kayitKontrol(); kaliciIste();
 connect();
 restAll().then(ok => { if (!ok) onB = new Set(); else restSome(); resub(); req(); cgPrices(); });
