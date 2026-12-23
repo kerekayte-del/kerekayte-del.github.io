@@ -3,7 +3,7 @@ name: DCA deneme
 on:
   push:
     branches: [dca-deneme]
-    paths: ['.github/workflows/dca-deneme.yml', 'dca-deneme/update.py']
+    paths: ['.github/workflows/dca-deneme.yml', 'dca-deneme/logo.py', 'dca-deneme/alan.json']
 permissions:
   contents: write
 jobs:
@@ -12,33 +12,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Kaynaklara ulas
-        run: |
-          cd dca-deneme
-          {
-            date -u
-            p() { curl -s -m 40 -A "Mozilla/5.0" -o /tmp/o -w "$1 -> %{http_code} %{size_download}b %{time_total}s\n" "$2" || echo "$1 -> baglanti hatasi $?"; }
-            p cmc-liste "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/listing?start=1&limit=5&sortBy=market_cap&sortType=desc&convert=USD"
-            p cmc-gecmis "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=1&convertId=2781&timeStart=1797000000&timeEnd=1797900000"
-            p yahoo "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?range=5d&interval=1d"
-            p yahoo-bist "https://query1.finance.yahoo.com/v8/finance/chart/THYAO.IS?range=5d&interval=1d"
-            p yahoo-liste "https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=largest_market_cap&count=250"
-            p isyatirim "https://www.isyatirim.com.tr/_layouts/15/Isyatirim.Website/Common/Data.aspx/HisseTekil?hisse=THYAO&startdate=08-12-2026&enddate=22-12-2026"
-            p isyatirim-tablo "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/Temel-Degerler-Ve-Oranlar.aspx"
-            p tcmb "https://www.tcmb.gov.tr/kurlar/today.xml"
-          } 2>&1 | tee sonuc.txt
-      - name: Tam guncellemeyi dene
-        run: |
-          cd dca-deneme
-          s=$(date +%s)
-          (timeout 900 python3 -W ignore update.py refresh; echo "cikis kodu $?") 2>&1 | tee -a sonuc.txt
-          echo "sure $(( $(date +%s) - s )) sn" | tee -a sonuc.txt
-          head -c 3000 report.txt >> sonuc.txt || true
+      - name: Logolari dene
+        run: cd dca-deneme && python3 logo.py
       - name: Sonucu yaz
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dca-deneme/sonuc.txt
-          git commit -m "DCA deneme sonucu"
-          git push
+          git add dca-deneme && git commit -q -m "DCA logo denemesi sonucu" && git push -q
