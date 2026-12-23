@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117">
 <meta name="description" content="Binance canlı fiyatlarıyla portföy değeri ve hedef hesabı">
-<meta name="app-version" content="2026.12.23-144900">
+<meta name="app-version" content="2026.12.23-200639">
 <title>Kripto</title>
 <script>
 /* Görünüm: renk, sayfa çizilmeden önce seçilir (açılışta yanlış renk parlamasın). koyu | acik | sistem */
 window.temaCiz = t => {
   const acik = t === 'acik' || (t === 'sistem' && matchMedia('(prefers-color-scheme: light)').matches);
   document.documentElement.dataset.tema = acik ? 'acik' : 'koyu';
-  document.querySelector('meta[name="theme-color"]').content = acik ? '#eef1f5' : '#0d1117';
+  document.querySelector('meta[name="theme-color"]').content = acik ? '#ffffff' : '#0d1117';
 };
 try { temaCiz(JSON.parse(localStorage.getItem('portfoy.tema.v1'))); } catch(e){ temaCiz(); }
 </script>
@@ -43,24 +43,28 @@ try { temaCiz(JSON.parse(localStorage.getItem('portfoy.tema.v1'))); } catch(e){ 
 <meta name="apple-mobile-web-app-title" content="Kripto">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d1117;--box:#161b22;--line:#21262d;--line2:#30363d;--ink:#e6edf3;--soft:#c9d1d9;--mut:#7d8590;--green:#3fb950;--amber:#d29922;--red:#f85149;
 --focus:#388bfd;--on-l:#1f6feb;--on-b:#0c1d33;--on-i:#79c0ff;--ph:#484f58;--scrim:rgba(1,4,9,.72);--toast:#161b22;--sh:rgba(0,0,0,.5);--drag:#1c2330;--del-i:#ff7b72;--del-l:#6e2b2b;--del-b:#2a1215;
---bdg-b:40% 15%;--bdg-l:35% 28%;--bdg-i:75% 75%}
-:root[data-tema=acik]{color-scheme:light;--bg:#fff;--box:#f6f8fa;--line:#e1e6eb;--line2:#cfd6dd;--ink:#1f2328;--soft:#3b434b;--mut:#59636e;--green:#1a7f37;--amber:#8a5a00;--red:#c9222d;
+--bdg-b:40% 15%;--bdg-l:35% 28%;--bdg-i:75% 75%;--kasa:#1c4f94}
+:root[data-tema=acik]{color-scheme:light;--bg:#fff;--box:#f6f8fa;--line:#e1e6eb;--line2:#cfd6dd;--ink:#000;--soft:#000;--mut:#000;--green:#1a7f37;--amber:#8a5a00;--red:#c9222d;
 --focus:#0969da;--on-l:#0969da;--on-b:#e6f1fd;--on-i:#0550ae;--ph:#8c959f;--scrim:rgba(31,35,40,.45);--toast:#fff;--sh:rgba(31,35,40,.2);--drag:#e3edf9;--del-i:#b3202b;--del-l:#efb9bc;--del-b:#fff1f1;
---bdg-b:70% 94%;--bdg-l:45% 80%;--bdg-i:65% 27%}
-:root[data-tema=acik] body{background:#eef1f5}
+--bdg-b:70% 94%;--bdg-l:45% 80%;--bdg-i:65% 27%;--kasa:#1f6fd6}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{min-height:100vh;background:var(--bg);color:var(--ink);font:14px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:600px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:14px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 16px}
+.card{background:var(--bg);box-shadow:inset 0 0 0 3px var(--kasa);border-radius:14px;padding:0 15px 17px}
 h2{margin:26px 0 10px;font-size:15.5px;font-weight:700;line-height:1.3;color:var(--ink)}
 .box{background:var(--box);border:1px solid var(--line);border-radius:10px}
 .lab{font-size:11.5px;color:var(--mut)}
 .val{font-size:14.5px;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+.card>.top,.card>.hrow,.card>h2,.card>.hpan{background:var(--kasa);margin:0 -15px 14px;padding:12px 15px 10px;border:0;border-radius:14px 14px 0 0}
+.card>h2{padding-block:14px 12px}.card h2{font-weight:800}
+.card>h2,.card>.hrow h2,.card>.hpan h2,.card>.hpan .hsub,.card>.top .eye{color:#fff}
+.card>.top .st{color:#ffe39a}.card>.top .st.live{color:#b9f6cc}.card>.top .st.err,.card>.top .kotu{color:#ffd0cc!important}
+.card .ekle,.card .pfb{background:var(--bg);border-color:transparent}.card>div>.sw:focus-visible,.card>.top .sw:focus-visible{outline-color:#fff}
 .hint{margin:-3px 0 12px;font-size:11.5px;color:var(--mut)}
 b{font-weight:600;color:var(--ink)}
 [hidden]{display:none!important}
@@ -83,7 +87,7 @@ b{font-weight:600;color:var(--ink)}
 .sw:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .ob{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;margin-top:14px;padding:9px 12px;border:1px solid var(--on-l);background:var(--on-b);border-radius:10px;font-size:12.5px;color:var(--on-i)}
 .ob .up{color:var(--green)}.ob .dn{color:var(--red)}
-.hero{margin:18px 0 16px}
+.hero{margin:0 0 16px}
 .hero .lab{font-size:12.5px}
 .big{font-size:clamp(26px,8vw,34px);font-weight:600;letter-spacing:-.01em;line-height:1.15;margin-top:4px;color:var(--ink);overflow-wrap:anywhere}
 .big span{font-size:.55em;font-weight:500;color:var(--mut)}
@@ -94,7 +98,7 @@ b{font-weight:600;color:var(--ink)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .stats .box,.units .box{padding:10px 11px}
 .stats .val{white-space:nowrap;overflow-wrap:normal;font-size:clamp(12.5px,3.5vw,14px)}
-@media (max-width:420px){.wrap{padding:12px 10px 32px}.card{padding:18px 13px}.stats .box{padding:9px 8px}}
+@media (max-width:420px){.wrap{padding:12px 10px 32px}.stats .box{padding:9px 8px}}
 @media (max-width:340px){.stats{grid-template-columns:1fr 1fr}.stats .box:last-child{grid-column:span 2}}
 .hdf{font:inherit;color:inherit;text-align:left;cursor:pointer;display:block;width:100%}.hdf .lab,.hdf .val{display:block}.hdf .lab{line-height:1.5}.hdf .val{line-height:1.5}.hdf i{font-style:normal;color:var(--on-i)}
 .hdf:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -121,6 +125,9 @@ b{font-weight:600;color:var(--ink)}
 <div class="box"><div class="lab">gereken çarpan</div><div class="val" id="mult">—</div></div>
 </div>
 
+</section>
+
+<section class="card">
 <div class="hrow"><h2>Portföy diğer birimlerde</h2><button class="sw ekle" id="ubEkle" type="button" aria-haspopup="dialog">+ Ekle</button></div>
 <p class="hint" id="ubNot">Basılı tutup sürükle → yerini değiştir · basılı tut, bırak → sil</p>
 <div class="units" id="units"></div>
@@ -139,6 +146,9 @@ b{font-weight:600;color:var(--ink)}
 .empty{padding:18px 14px;text-align:center;color:var(--mut);font-size:13px;border:1px dashed var(--line2);border-radius:14px}
 .empty .sw{display:block;margin:12px auto 0}
 </style>
+</section>
+
+<section class="card">
 <h2 id="holdTitle">Mevcut adetler</h2>
 <p class="hint">Aşağıdaki coin’e bas → mevcut adete eklenir. Karta basılı tutup sürükle → yerini değiştir · basılı tut, bırak → sil</p>
 <div id="holds"></div>
@@ -163,6 +173,7 @@ tr.drag td{background:var(--drag)}
 :root[data-tema=acik] .lg.ak{background:#24292f;padding:2px;box-sizing:border-box}
 :root[data-tema=acik] .lg.pr{box-shadow:0 0 0 1px var(--line2)}
 :root[data-tema=acik] .gbtn{border-color:var(--line2)}
+#holds .hold:last-child{margin-bottom:0}
 #holds .hold input{-webkit-user-select:text;user-select:text}
 .lg{pointer-events:none}
 td small{display:block;color:var(--amber);font-size:11px;margin-top:2px}
@@ -170,6 +181,9 @@ td small{display:block;color:var(--amber);font-size:11px;margin-top:2px}
 .foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:11.5px;color:var(--mut)}
 @media (max-width:420px){td,th{padding-inline:4px}td{font-size:12px}}
 </style>
+</section>
+
+<section class="card">
 <div class="hpan"><span class="hlg" id="hLogo"></span><h2><span data-hk>100k</span> <span class="hsub">için gereken fiyat</span></h2><button class="sw ekle" id="hdfBtn2" type="button" aria-haspopup="dialog">Hedef ✎</button></div>
 <p class="hint">Basılı tutup sürükle → yerini değiştir · basılı tut, bırak → sil</p>
 <div class="tw"><table>
@@ -181,7 +195,7 @@ td small{display:block;color:var(--amber);font-size:11px;margin-top:2px}
 
 <section class="card">
 <style>.boxed{border:1px solid var(--line);border-radius:12px}.boxed tbody tr:last-child td{border-bottom:0}</style>
-<h2 style="margin-top:4px">İlk 100 coin karşılığı</h2>
+<h2>İlk 100 coin karşılığı</h2>
 <p class="hint" id="topMsg">CoinMarketCap sırası, stabil coinler hariç · coin’e bas → adetlere eklenir · basılı tut → hedef listesine ya da birimlere ekle</p>
 <div class="tw boxed"><table>
 <thead><tr><th>#</th><th>Coin</th><th>Fiyat $</th><th>Portföy = adet</th><th><span data-hf>100k</span> fiyat</th></tr></thead>
