@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117">
 <meta name="description" content="Binance canlı fiyatlarıyla portföy değeri ve hedef hesabı">
-<meta name="app-version" content="2026.12.23-231025">
+<meta name="app-version" content="2026.12.23-232440">
 <title>Kripto</title>
 <script>
 /* Görünüm: renk, sayfa çizilmeden önce seçilir (açılışta yanlış renk parlamasın). koyu | acik | sistem */
@@ -118,11 +118,10 @@ b{font-weight:600;color:var(--ink)}
 .chg{font-size:13px;font-weight:500;margin-top:4px}.chg.up{color:var(--green)}.chg.dn{color:var(--red)}.chg span{color:var(--mut);font-weight:400}
 .lg{width:20px;height:20px;border-radius:50%;flex:none;vertical-align:-5px;margin-right:8px;object-fit:cover;background:var(--bg)}
 .units .lab{display:flex;align-items:center}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .stats .box,.units .box{padding:10px 11px}
 .stats .val{white-space:nowrap;overflow-wrap:normal;font-size:clamp(12.5px,3.5vw,14px)}
 @media (max-width:420px){.wrap{padding:12px 10px 32px}.card{padding:18px 13px}.stats .box{padding:9px 8px}}
-@media (max-width:340px){.stats{grid-template-columns:1fr 1fr}.stats .box:last-child{grid-column:span 2}}
 .hdf{font:inherit;color:inherit;text-align:left;cursor:pointer;display:block;width:100%}.hdf .lab,.hdf .val{display:block}.hdf .lab{line-height:1.5}.hdf .val{line-height:1.5}.hdf i{font-style:normal;color:var(--on-i)}
 .hdf:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .stats .val{overflow:hidden;text-overflow:ellipsis}
@@ -144,7 +143,6 @@ b{font-weight:600;color:var(--ink)}
 </div>
 <div class="stats">
 <button class="box hdf" id="hdfBtn" type="button" aria-haspopup="dialog"><span class="lab">hedef <i aria-hidden="true">✎</i></span><span class="val" id="hdf">100.000 $</span><small id="hdfAlt" hidden></small></button>
-<div class="box"><div class="lab">kalan</div><div class="val" id="left">—</div><small id="leftAlt" hidden></small></div>
 <div class="box"><div class="lab">gereken çarpan</div><div class="val" id="mult">—</div></div>
 </div>
 
@@ -739,14 +737,12 @@ function render(){
   const t = sum(holds);
   const have = holds.some(h => num(h.q) > 0);
   if (!$('sheet').hidden) updateList();
-  const hu = hUsd(), m = t > 0 && hu ? hu / t : null, hc = HEDEF.b !== 'USD', hp = hc ? price(HEDEF.b) : 1;
+  const hu = hUsd(), m = t > 0 && hu ? hu / t : null, hc = HEDEF.b !== 'USD';
 
   $('total').innerHTML = have && t === 0 ? '—' : loc(t, 2, 2) + ' <span>USDT</span>';
   $('totalTry').textContent = tryR && !(have && t === 0) ? loc(t * tryR, 2, 2) + ' TRY' : '— TRY';
   setT('hdf', (HEDEF.m >= 1e7 ? hDar(HEDEF.m) : hSayi(HEDEF.m)) + (hc ? ' ' + HEDEF.b : ' $'));
-  const kal = hu == null || (have && t === 0) ? null : Math.max(0, hu - t);
-  setT('left', kal == null ? '—' : hc ? hDar(kal / hp) + ' ' + HEDEF.b : (kal >= 1e7 ? hDar(kal) : loc(kal, 2, 2)) + ' $');
-  $('hdfAlt').hidden = $('leftAlt').hidden = !hc; if (hc){ setT('hdfAlt', hu == null ? '—' : '≈ ' + loc(hu, 0, 0) + ' $'); setT('leftAlt', kal == null ? '—' : '≈ ' + loc(kal, 0, 0) + ' $'); }
+  $('hdfAlt').hidden = !hc; if (hc) setT('hdfAlt', hu == null ? '—' : '≈ ' + loc(hu, 0, 0) + ' $');
   const kisa = hKisa(); for (const x of document.querySelectorAll('[data-hk]')) if (x.textContent !== kisa) x.textContent = kisa;
   for (const x of document.querySelectorAll('[data-hf]')){ const f = hc ? 'Hedef' : kisa; if (x.textContent !== f) x.textContent = f; }
   const hl = HEDEF.b === 'USD' ? 'USDT' : HEDEF.b, hs = hl + logoSrcs(hl).join(); if ($('hLogo').dataset.k !== hs){ $('hLogo').dataset.k = hs; $('hLogo').innerHTML = logoImg(hl); }
@@ -835,7 +831,7 @@ async function restSome(){
 let ws = null, wsi = 0, subs = new Set(), retry = 0, wsTimer = null, lastMsg = 0;
 function status(k){
   $('st').className = 'st ' + k;
-  $('stText').textContent = k === 'live' ? 'canlı' : k === 'err' ? 'yeniden bağlanıyor…' : 'bağlanıyor…';
+  $('stText').textContent = k === 'live' ? 'canlı' : 'bağlanıyor…';
 }
 function wsNeed(){
   const s = new Set(['USDTTRY']);
