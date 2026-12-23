@@ -1,16 +1,231 @@
-Tue Dec 22 21:33:36 UTC 2026
-cmc-liste -> 200 9171b 0.140582s
-cmc-gecmis -> 200 4718b 0.148818s
-yahoo -> 200 1735b 0.180468s
-yahoo-bist -> 200 1493b 0.124838s
-yahoo-liste -> 200 651601b 0.326110s
-isyatirim -> 200 7894b 1.282726s
-isyatirim-tablo -> 200 1693151b 3.962573s
-tcmb -> 200 9096b 3.638504s
-listeler hazır 9 sn
-veriler hazır 69 sn; tür başına toplam: {'crypto': 10, 'us': 7, 'bist': 277, 'commodity': 0} en yavaşlar: [(23.0, 'TTKOM', 'bist'), (22.9, 'TCELL', 'bist'), (22.8, 'MGROS', 'bist'), (22.8, 'KCHOL', 'bist')]
-Tamam: 3 dosya yayımlanacak. Rapor:
-Sorun yok.
-cikis kodu 0
-sure 68 sn
-Sorun yok.
+AAPL|apple.com|200 image/png 2834
+GOOGL|google.com|200 image/png 10492
+GOOGL|abc.xyz|200 image/png 10060
+MSFT|microsoft.com|200 image/png 2877
+NVDA|nvidia.com|200 image/png 12994
+AMZN|amazon.com|200 image/png 5860
+SPCX|spacex.com|200 image/png 4093
+ANT|anthropic.com|200 image/png 4561
+AVGO|broadcom.com|200 image/png 13688
+META|meta.com|200 image/png 11316
+TSM|tsmc.com|200 image/png 20636
+TSLA|tesla.com|200 image/png 7321
+BRK-B|berkshirehathaway.com|200 image/png 4070
+LLY|lilly.com|200 image/png 9536
+WMT|walmart.com|404 application/json; charset=utf-8 21
+SKHY|skhynix.com|200 image/png 6264
+MU|micron.com|200 image/png 5266
+V|visa.com|200 image/png 9386
+JPM|jpmorganchase.com|200 image/png 12196
+JPM|jpmorgan.com|200 image/png 7101
+AMD|amd.com|200 image/png 12147
+XOM|exxonmobil.com|404 application/json; charset=utf-8 21
+JNJ|jnj.com|200 image/png 16035
+MA|mastercard.com|200 image/png 8618
+CSCO|cisco.com|200 image/png 7592
+ASML|asml.com|200 image/png 8694
+ABBV|abbvie.com|200 image/png 8307
+PLTR|palantir.com|200 image/png 3048
+COST|costco.com|200 image/png 10528
+CVX|chevron.com|200 image/png 12307
+PANW|paloaltonetworks.com|200 image/png 15986
+PG|pg.com|404 application/json; charset=utf-8 21
+KO|coca-colacompany.com|200 image/png 11134
+KO|coca-cola.com|404 application/json; charset=utf-8 21
+ORCL|oracle.com|200 image/png 8861
+GE|geaerospace.com|200 image/png 27916
+GE|ge.com|200 image/png 32348
+MRK|merck.com|200 image/png 14244
+HD|homedepot.com|200 image/png 12685
+BAC|bankofamerica.com|200 image/png 9128
+UNH|unitedhealthgroup.com|200 image/png 8345
+INTC|intel.com|200 image/png 6796
+ANET|arista.com|200 image/png 5067
+PM|pmi.com|200 image/png 13877
+NVS|novartis.com|200 image/png 7297
+RTX|rtx.com|200 image/png 13758
+AZN|astrazeneca.com|200 image/png 10222
+SHEL|shell.com|200 image/png 10495
+HSBC|hsbc.com|200 image/png 7299
+TMO|thermofisher.com|200 image/png 6132
+NFLX|netflix.com|200 image/png 6706
+TXN|ti.com|200 image/png 12383
+CRWD|crowdstrike.com|200 image/png 9059
+IBM|ibm.com|200 image/png 4748
+MS|morganstanley.com|200 image/png 14240
+CAT|caterpillar.com|200 image/png 5115
+CAT|cat.com|404 application/json; charset=utf-8 21
+AMAT|appliedmaterials.com|200 image/png 12697
+AMGN|amgen.com|200 image/png 6578
+LRCX|lamresearch.com|200 image/png 9250
+GS|goldmansachs.com|200 image/png 13408
+WFC|wellsfargo.com|200 image/png 13488
+SAP|sap.com|200 image/png 10377
+TM|toyota.com|404 application/json; charset=utf-8 21
+TM|global.toyota|200 image/png 6905
+BABA|alibabagroup.com|200 image/png 6576
+BABA|alibaba.com|404 application/json; charset=utf-8 21
+NVO|novonordisk.com|200 image/png 11865
+RY|rbc.com|200 image/png 17304
+LIN|linde.com|200 image/png 17983
+CRM|salesforce.com|200 image/png 12967
+ABT|abbott.com|200 image/png 3639
+MCD|mcdonalds.com|200 image/png 7091
+PEP|pepsico.com|200 image/png 8085
+DIS|thewaltdisneycompany.com|200 image/png 14423
+DIS|disney.com|404 application/json; charset=utf-8 21
+C|citigroup.com|200 image/png 7999
+C|citi.com|404 application/json; charset=utf-8 21
+AXP|americanexpress.com|200 image/png 5530
+KLAC|kla.com|200 image/png 13922
+ARM|arm.com|200 image/png 12869
+QCOM|qualcomm.com|200 image/png 7800
+SCHW|schwab.com|200 image/png 15459
+TTE|totalenergies.com|200 image/png 12478
+ISRG|intuitive.com|200 image/png 8474
+NOW|servicenow.com|200 image/png 7152
+APP|applovin.com|200 image/png 3787
+GEV|gevernova.com|200 image/png 26414
+BHP|bhp.com|200 image/png 7601
+UBER|uber.com|200 image/png 5527
+SHOP|shopify.com|200 image/png 9074
+MUFG|mufg.jp|200 image/png 7655
+SAN|santander.com|200 image/png 7658
+T|att.com|200 image/png 14861
+VZ|verizon.com|200 image/png 9445
+BA|boeing.com|200 image/png 20868
+BLK|blackrock.com|200 image/png 4172
+SNDK|sandisk.com|200 image/png 9471
+STX|seagate.com|200 image/png 13375
+WDC|westerndigital.com|200 image/png 7120
+DELL|dell.com|200 image/png 14843
+ASELS|aselsan.com|404 application/json; charset=utf-8 21
+ASELS|aselsan.com.tr|200 image/png 8082
+QNBTR|qnb.com.tr|200 image/png 13913
+QNBTR|qnbfinansbank.com|404 application/json; charset=utf-8 21
+QNBTR|qnb.com|200 image/png 24507
+TUPRS|tupras.com.tr|200 image/png 4805
+GARAN|garantibbva.com.tr|200 image/png 11669
+ENKAI|enka.com|200 image/png 10391
+BIMAS|bim.com.tr|200 image/png 4651
+THYAO|turkishairlines.com|200 image/png 17155
+THYAO|thy.com|404 application/json; charset=utf-8 21
+KCHOL|koc.com.tr|200 image/png 8963
+ENPRA|enpara.com|404 application/json; charset=utf-8 21
+ENPRA|qnbfinansbank.enpara.com|404 application/json; charset=utf-8 21
+ISCTR|isbank.com.tr|200 image/png 4696
+AKBNK|akbank.com|200 image/png 6207
+YKBNK|yapikredi.com.tr|200 image/png 13928
+HALKB|halkbank.com.tr|200 image/png 8425
+VAKBN|vakifbank.com.tr|200 image/png 5059
+EREGL|erdemir.com.tr|200 image/png 16623
+EREGL|oyakmadenmetalurji.com.tr|404 application/json; charset=utf-8 21
+CCOLA|cci.com.tr|200 image/png 4615
+FROTO|fordotosan.com.tr|200 image/png 4837
+FROTO|ford.com.tr|404 application/json; charset=utf-8 21
+TCELL|turkcell.com.tr|200 image/png 17228
+SAHOL|sabanci.com|200 image/png 5971
+ENERY|enerya.com.tr|200 image/png 4560
+DOCO|doco.com|200 image/png 13118
+ISDMR|isdemir.com.tr|200 image/png 17209
+TOASO|tofas.com.tr|200 image/png 9308
+TTKOM|turktelekom.com.tr|200 image/png 9446
+AHGAZ|ahlatcidogalgaz.com.tr|200 image/png 8753
+AHGAZ|ahlatci.com.tr|404 application/json; charset=utf-8 21
+AHGAZ|ahlatciholding.com|404 application/json; charset=utf-8 21
+ASTOR|astorenerji.com.tr|404 application/json; charset=utf-8 21
+ASTOR|astoras.com.tr|200 image/png 7910
+INVES|investcoholding.com|404 application/json; charset=utf-8 21
+INVES|investco.com.tr|200 image/png 10011
+ENJSA|enerjisa.com.tr|200 image/png 13586
+TRALT|turkaltin.com|404 application/json; charset=utf-8 21
+TRALT|kozaaltin.com.tr|200 image/png 15499
+TRALT|turkaltinisletmeleri.com.tr|404 application/json; charset=utf-8 21
+TAVHL|tavhavalimanlari.com.tr|200 image/png 11618
+TAVHL|tavairports.com|404 application/json; charset=utf-8 21
+BRSAN|borusanboru.com|404 application/json; charset=utf-8 21
+BRSAN|borusanmannesmann.com|200 image/png 25114
+BRSAN|borusan.com|404 application/json; charset=utf-8 21
+SISE|sisecam.com|404 application/json; charset=utf-8 21
+SISE|sisecam.com.tr|200 image/png 12444
+GUBRF|gubretas.com.tr|200 image/png 21025
+MPARK|medicalpark.com.tr|404 application/json; charset=utf-8 21
+MPARK|mlpcare.com|200 image/png 4138
+PGSUS|flypgs.com|200 image/png 23741
+AEFES|anadoluefes.com|200 image/png 12900
+AEFES|anadoluefes.com.tr|404 application/json; charset=utf-8 21
+OYAKC|oyakcimento.com|200 image/png 8259
+RYGYO|reysasgyo.com.tr|200 image/png 6388
+RYGYO|reysas.com|200 image/png 2690
+TRGYO|torunlargyo.com.tr|200 image/png 7898
+TRGYO|torunlar.com.tr|404 application/json; charset=utf-8 21
+QNBFK|qnbfl.com|200 image/png 4604
+QNBFK|qnbleasing.com|404 application/json; charset=utf-8 21
+QNBFK|qnb.com.tr|200 image/png 13913
+AKSEN|aksaenerji.com.tr|200 image/png 7662
+ZRGYO|ziraatgyo.com.tr|200 image/png 13714
+ZRGYO|ziraatbank.com.tr|404 application/json; charset=utf-8 21
+KTLEV|katilimevim.com.tr|200 image/png 20133
+MGROS|migros.com.tr|404 application/json; charset=utf-8 21
+MGROS|migroskurumsal.com|200 image/png 3844
+KENT|kent.com.tr|404 application/json; charset=utf-8 21
+KENT|kentgida.com.tr|404 application/json; charset=utf-8 21
+KENT|mondelezinternational.com|200 image/png 9814
+SASA|sasa.com.tr|200 image/png 4399
+SELEC|selcukecza.com.tr|200 image/png 19941
+TKFEN|tekfen.com.tr|200 image/png 7463
+KLNMA|kalkinma.com.tr|200 image/png 12881
+AGHOL|anadolugrubu.com.tr|200 image/png 6559
+EKGYO|emlakkonut.com.tr|200 image/png 11242
+AKFIS|akfen.com.tr|404 application/json; charset=utf-8 21
+AKFIS|akfeninsaat.com.tr|200 image/png 10296
+SARKY|sarkuysan.com|200 image/png 14730
+ARCLK|arcelikglobal.com|404 application/json; charset=utf-8 21
+ARCLK|arcelik.com.tr|404 application/json; charset=utf-8 21
+PETKM|petkim.com.tr|200 image/png 5771
+ULKER|ulker.com.tr|404 application/json; charset=utf-8 21
+OTKAR|otokar.com.tr|200 image/png 4036
+TSKB|tskb.com.tr|200 image/png 7691
+ALARK|alarko.com.tr|200 image/png 5152
+DOHOL|doganholding.com.tr|200 image/png 7031
+TTRAK|turktraktor.com.tr|200 image/png 3007
+CIMSA|cimsa.com.tr|200 image/png 7090
+HEKTS|hektas.com.tr|200 image/png 10314
+KRDMD|kardemir.com|200 image/png 16358
+SOKM|sokmarket.com.tr|200 image/png 19123
+VESTL|vestel.com.tr|200 image/png 15652
+KOZAL|kozaaltin.com.tr|200 image/png 15499
+TRMET|kozametal.com.tr|200 image/png 34126
+ANSGR|anadolusigorta.com.tr|200 image/png 9064
+TURSG|turkiyesigorta.com.tr|200 image/png 5597
+ALBRK|albaraka.com.tr|200 image/png 9106
+SKBNK|sekerbank.com.tr|200 image/png 4124
+DSTKF|destekfinansfaktoring.com|404 application/json; charset=utf-8 21
+DSTKF|destekfaktoring.com|200 image/png 6778
+GENIL|genilac.com.tr|200 image/png 6258
+RALYH|ralyatirimholding.com.tr|404 application/json; charset=utf-8 21
+ZOREN|zorluenerji.com.tr|200 image/png 4971
+AYGAZ|aygaz.com.tr|200 image/png 6058
+BRYAT|borusanyatirim.com|200 image/png 21849
+GRSEL|gurselturizm.com.tr|404 application/json; charset=utf-8 21
+LYDHO|lydiaholding.com|200 image/png 19178
+PASEU|pasifik.com.tr|404 application/json; charset=utf-8 21
+CLEBI|celebiaviation.com|404 application/json; charset=utf-8 21
+ECILC|eis.com.tr|404 application/json; charset=utf-8 21
+ECILC|eczacibasi.com.tr|200 image/png 8707
+NUHCM|nuhcimento.com.tr|200 image/png 14638
+AKCNS|akcansa.com.tr|200 image/png 4372
+DOAS|dogusotomotiv.com.tr|200 image/png 6230
+TABGD|tabgida.com.tr|200 image/png 6240
+BINHO|1000yatirimlar.com|404 application/json; charset=utf-8 21
+EFOR|eforcay.com.tr|404 application/json; charset=utf-8 21
+GLRMK|gulermak.com|404 application/json; charset=utf-8 21
+KCAER|kocaerhaddecilik.com.tr|404 application/json; charset=utf-8 21
+KCAER|kocaercelik.com|404 application/json; charset=utf-8 21
+MAGEN|margunenerji.com.tr|200 image/png 11402
+BTCIM|baticim.com.tr|200 image/png 5632
+SMRTG|smartsolar.com.tr|200 image/png 9027
+ODINE|odine.com|200 image/png 13537
+MAVI|mavi.com|404 application/json; charset=utf-8 21
+LOGO|logo.com.tr|200 image/png 6881
+CANTE|canteknoloji.com.tr|404 application/json; charset=utf-8 21
