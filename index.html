@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117">
 <meta name="description" content="Binance canlı fiyatlarıyla portföy değeri ve hedef hesabı">
-<meta name="app-version" content="2026.12.23-233615">
+<meta name="app-version" content="2026.12.23-234551">
 <title>Kripto</title>
 <script>
 /* Görünüm: renk, sayfa çizilmeden önce seçilir (açılışta yanlış renk parlamasın). koyu | acik | sistem */
@@ -151,7 +151,7 @@ b{font-weight:600;color:var(--ink)}
 <section class="card" data-b="u" id="bol-u">
 <div class="ach" role="heading" aria-level="2"><button class="ac" id="ac-u" type="button" aria-expanded="false" aria-controls="bol-u"><span><strong>Diğer birimlerde</strong></span><b id="acn-u"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
 <div class="hrow"><h2>Portföy diğer birimlerde</h2><button class="sw ekle" id="ubEkle" type="button" aria-haspopup="dialog">+ Ekle</button></div>
-<p class="hint" id="ubNot">Basılı tutup sürükle → yerini değiştir · basılı tut, bırak → sil</p>
+<p class="hint ky" id="ubNot">Basılı tutup sürükle → yerini değiştir · basılı tut, bırak → sil</p>
 <div class="units" id="units"></div>
 <button class="sw yeni" id="ubEkle2" type="button" aria-haspopup="dialog">+ Birim ekle</button>
 
@@ -174,7 +174,6 @@ b{font-weight:600;color:var(--ink)}
 <section class="card" data-b="h" id="bol-h">
 <div class="ach" role="heading" aria-level="2"><button class="ac" id="ac-h" type="button" aria-expanded="false" aria-controls="bol-h"><span><strong>Mevcut adetler</strong></span><b id="acn-h"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
 <h2 id="holdTitle">Mevcut adetler</h2>
-<p class="hint cy" id="hNot">Basılı tutup sürükle → yerini değiştir · basılı tut, bırak → sil</p>
 <p class="hint ky">Aşağıdaki coin’e bas → mevcut adete eklenir. Karta basılı tutup sürükle → yerini değiştir · basılı tut, bırak → sil</p>
 <div id="holds"></div>
 <button class="sw yeni" id="coEkle" type="button" aria-haspopup="dialog">+ Coin ekle</button>
@@ -212,7 +211,7 @@ td small{display:block;color:var(--amber);font-size:11px;margin-top:2px}
 <section class="card" data-b="w" id="bol-w">
 <div class="ach" role="heading" aria-level="2"><button class="ac" id="ac-w" type="button" aria-expanded="false" aria-controls="bol-w"><span><strong><span data-hk>100k</span> için gereken fiyat</strong></span><b id="acn-w"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
 <div class="hpan"><span class="hlg" id="hLogo"></span><h2><span data-hk>100k</span> <span class="hsub">için gereken fiyat</span></h2><button class="sw ekle" id="hdfBtn2" type="button" aria-haspopup="dialog">Hedef ✎</button></div>
-<p class="hint">Basılı tutup sürükle → yerini değiştir · basılı tut, bırak → sil</p>
+<p class="hint ky">Basılı tutup sürükle → yerini değiştir · basılı tut, bırak → sil</p>
 <div class="tw"><table>
 <thead><tr><th>Coin</th><th>Şimdi $</th><th>Portföy = adet</th><th><span data-hf>100k</span> fiyat</th></tr></thead>
 <tbody id="tb100"></tbody>
@@ -646,7 +645,6 @@ function acCiz(){
   setT('acn-u', LST.u.length ? LST.u.length + ' birim' : 'boş');
   setT('acn-w', LST.w.length ? LST.w.length + ' coin' : 'boş');
   setT('acn-t', top.length ? top.length + ' coin' : '');
-  $('hNot').hidden = !holds.length;
 }
 function acAyarla(k, on){
   ACIK = BOL.filter(x => x === k ? on : ACIK.includes(x)); if (k === 'h' && !holds.length) bosAc = on;
