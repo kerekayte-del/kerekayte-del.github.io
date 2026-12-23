@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117">
 <meta name="description" content="Binance canlı fiyatlarıyla portföy değeri ve hedef hesabı">
-<meta name="app-version" content="2026.12.23-203647">
+<meta name="app-version" content="2026.12.23-214734">
 <title>Kripto</title>
 <script>
 /* Görünüm: renk, sayfa çizilmeden önce seçilir (açılışta yanlış renk parlamasın). koyu | acik | sistem */
 window.temaCiz = t => {
   const acik = t === 'acik' || (t === 'sistem' && matchMedia('(prefers-color-scheme: light)').matches);
   document.documentElement.dataset.tema = acik ? 'acik' : 'koyu';
-  document.querySelector('meta[name="theme-color"]').content = !acik ? '#0d1117' : document.documentElement.dataset.tasarim === 'eski' ? '#eef1f5' : '#ffffff';
+  document.querySelector('meta[name="theme-color"]').content = acik ? '#ffffff' : document.documentElement.dataset.tasarim === 'kasa' ? '#0d1117' : '#0c0f13';
 };
-/* Tasarım: yeni = mavi başlıklı kasalar, eski = tek beyaz kart */
-try { document.documentElement.dataset.tasarim = JSON.parse(localStorage.getItem('portfoy.tasarim.v1')) === 'eski' ? 'eski' : 'yeni'; } catch(e){}
+/* Tasarım: centik = mavi çerçeveli, bölümler basınca açılır · kasa = önceki, mavi başlıklı kasalar */
+try { document.documentElement.dataset.tasarim = JSON.parse(localStorage.getItem('portfoy.tasarim.v2')) === 'kasa' ? 'kasa' : 'centik'; } catch(e){}
 try { temaCiz(JSON.parse(localStorage.getItem('portfoy.tema.v1'))); } catch(e){ temaCiz(); }
 </script>
 <link rel="manifest" id="mf">
@@ -65,21 +65,31 @@ h2{margin:26px 0 10px;font-size:15.5px;font-weight:700;line-height:1.3;color:var
 .val{font-size:14.5px;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
 .hint{margin:-3px 0 12px;font-size:11.5px;color:var(--mut)}
 b{font-weight:600;color:var(--ink)}
-/* yeni tasarım: her bölüm mavi başlıklı kasada */
-:root:not([data-tasarim=eski]){--kasa:#1c4f94}
-:root:not([data-tasarim=eski])[data-tema=acik]{--kasa:#1f6fd6;--ink:#000;--soft:#000;--mut:#000}
-:root:not([data-tasarim=eski])[data-tema=acik] body{background:var(--bg)}
-:root:not([data-tasarim=eski]) .card{border:0;box-shadow:inset 0 0 0 3px var(--kasa);border-radius:14px;padding:0 15px 17px}
-:root:not([data-tasarim=eski]) .card>.top,:root:not([data-tasarim=eski]) .card>.hrow,:root:not([data-tasarim=eski]) .card>h2,:root:not([data-tasarim=eski]) .card>.hpan{background:var(--kasa);margin:0 -15px 14px;padding:12px 15px 10px;border:0;border-radius:14px 14px 0 0}
-:root:not([data-tasarim=eski]) .card>h2{padding-block:14px 12px}:root:not([data-tasarim=eski]) .card h2{font-weight:800}
-:root:not([data-tasarim=eski]) .card>h2,:root:not([data-tasarim=eski]) .card>.hrow h2,:root:not([data-tasarim=eski]) .card>.hpan h2,:root:not([data-tasarim=eski]) .card>.hpan .hsub,:root:not([data-tasarim=eski]) .card>.top .eye{color:#fff}
-:root:not([data-tasarim=eski]) .card>.top .st{color:#ffe39a}:root:not([data-tasarim=eski]) .card>.top .st.live{color:#b9f6cc}:root:not([data-tasarim=eski]) .card>.top .st.err,:root:not([data-tasarim=eski]) .card>.top .kotu{color:#ffd0cc!important}
-:root:not([data-tasarim=eski]) .card .ekle,:root:not([data-tasarim=eski]) .card .pfb{background:var(--bg);border-color:transparent}:root:not([data-tasarim=eski]) .card>div>.sw:focus-visible,:root:not([data-tasarim=eski]) .card>.top .sw:focus-visible{outline-color:#fff}
-:root:not([data-tasarim=eski]) .hero{margin:0 0 16px}
-/* eski tasarım: ilk 4 bölüm tek kart gibi birleşir */
-:root[data-tasarim=eski] .wrap{gap:0}:root[data-tasarim=eski] .card:nth-of-type(-n+4){border-block-width:0;border-radius:0;padding-block:0}
-:root[data-tasarim=eski] .card:nth-of-type(1){border-top-width:1px;border-radius:12px 12px 0 0;padding-top:18px}:root[data-tasarim=eski] .card:nth-of-type(4){border-bottom-width:1px;border-radius:0 0 12px 12px;padding-bottom:18px}
-:root[data-tasarim=eski] .card:nth-of-type(5){margin-top:14px}:root[data-tasarim=eski] .card:nth-of-type(5)>h2{margin-top:4px}:root[data-tasarim=eski] .units:empty{margin-top:-12px}
+/* önceki tasarım (kasa): her bölüm mavi başlıklı kasada */
+:root[data-tasarim=kasa]{--kasa:#1c4f94}
+:root[data-tasarim=kasa][data-tema=acik]{--kasa:#1f6fd6;--ink:#000;--soft:#000;--mut:#000}
+:root[data-tasarim=kasa][data-tema=acik] body{background:var(--bg)}
+:root[data-tasarim=kasa] .card{border:0;box-shadow:inset 0 0 0 3px var(--kasa);border-radius:14px;padding:0 15px 17px}
+:root[data-tasarim=kasa] .card>.top,:root[data-tasarim=kasa] .card>.hrow,:root[data-tasarim=kasa] .card>h2,:root[data-tasarim=kasa] .card>.hpan{background:var(--kasa);margin:0 -15px 14px;padding:12px 15px 10px;border:0;border-radius:14px 14px 0 0}
+:root[data-tasarim=kasa] .card>h2{padding-block:14px 12px}:root[data-tasarim=kasa] .card h2{font-weight:800}
+:root[data-tasarim=kasa] .card>h2,:root[data-tasarim=kasa] .card>.hrow h2,:root[data-tasarim=kasa] .card>.hpan h2,:root[data-tasarim=kasa] .card>.hpan .hsub,:root[data-tasarim=kasa] .card>.top .eye{color:#fff}
+:root[data-tasarim=kasa] .card>.top .st{color:#ffe39a}:root[data-tasarim=kasa] .card>.top .st.live{color:#b9f6cc}:root[data-tasarim=kasa] .card>.top .st.err,:root[data-tasarim=kasa] .card>.top .kotu{color:#ffd0cc!important}
+:root[data-tasarim=kasa] .card .ekle,:root[data-tasarim=kasa] .card .pfb{background:var(--bg);border-color:transparent}:root[data-tasarim=kasa] .card>div>.sw:focus-visible,:root[data-tasarim=kasa] .card>.top .sw:focus-visible{outline-color:#fff}
+:root[data-tasarim=kasa] .hero{margin:0 0 16px}
+/* şimdiki tasarım (centik): mavi çerçeveli kasalar, bölümler çentiğe basınca açılır */
+:root:not([data-tasarim=kasa]){--cer:#3f78c2;--cen:#7fb2f2;--bg:#12161c;--box:#1a2029;--line:#27303b;--line2:#36414f;--ink:#eef2f7;--soft:#d6dde6;--mut:#b4bfcc;--green:#7fd69a;--amber:#e0bd78;--on-i:#9cc6fb}
+:root:not([data-tasarim=kasa])[data-tema=acik]{--cer:#5c9ded;--cen:#2f74cf;--bg:#fff;--box:#f6f8fa;--line:#e1e6eb;--line2:#cfd6dd;--ink:#000;--soft:#000;--mut:#000;--green:#1a7f37;--amber:#8a5a00;--on-i:#0b55b0}
+:root:not([data-tasarim=kasa]) body{background:#0c0f13}:root:not([data-tasarim=kasa])[data-tema=acik] body{background:#fff}
+:root:not([data-tasarim=kasa]) .card{border:2.5px solid var(--cer);border-radius:16px;padding:16px 12px}:root:not([data-tasarim=kasa]) .card[data-b]{padding-block:0}
+:root:not([data-tasarim=kasa]) .card[data-b=h]{order:1}:root:not([data-tasarim=kasa]) .card[data-b=u]{order:2}:root:not([data-tasarim=kasa]) .card[data-b=w]{order:3}:root:not([data-tasarim=kasa]) .card[data-b=t]{order:4}
+:root:not([data-tasarim=kasa]) .card[data-b]:not(.ac-on)>:not(.ach),:root:not([data-tasarim=kasa]) .card>.hrow,:root:not([data-tasarim=kasa]) .card>h2,:root:not([data-tasarim=kasa]) .card>.hpan,:root:not([data-tasarim=kasa]) .ky{display:none!important}
+:root:not([data-tasarim=kasa]) .card[data-b]>.hint{margin:0 0 12px}:root:not([data-tasarim=kasa]) .card[data-b=t].ac-on{padding-bottom:14px}:root:not([data-tasarim=kasa]) .foot{margin:12px 0 0}
+:root[data-tasarim=kasa] .ach,:root[data-tasarim=kasa] .yeni,:root[data-tasarim=kasa] .cy{display:none!important}
+.ac{display:flex;align-items:center;gap:12px;width:100%;min-height:70px;padding:0;background:none;border:0;border-radius:10px;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.ac>span{flex:1;padding:9px 0}.ac strong{display:block;font-size:17px;font-weight:700;line-height:1.3}.ac small{display:block;margin-top:1px;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ac>b{flex:none;font-size:14px;font-weight:500;white-space:nowrap}
+.ac svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--cen);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}.ac[aria-expanded=true] svg{transform:rotate(180deg)}
+.ac:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.sw.yeni{display:block;width:100%;min-height:46px;margin:10px 0 14px;border-radius:10px;font-size:15px;font-weight:600;color:var(--on-i)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -140,10 +150,12 @@ b{font-weight:600;color:var(--ink)}
 
 </section>
 
-<section class="card">
+<section class="card" data-b="u" id="bol-u">
+<div class="ach" role="heading" aria-level="2"><button class="ac" id="ac-u" type="button" aria-expanded="false" aria-controls="bol-u"><span><strong>Diğer birimlerde</strong><small id="acs-u"></small></span><b id="acn-u"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
 <div class="hrow"><h2>Portföy diğer birimlerde</h2><button class="sw ekle" id="ubEkle" type="button" aria-haspopup="dialog">+ Ekle</button></div>
 <p class="hint" id="ubNot">Basılı tutup sürükle → yerini değiştir · basılı tut, bırak → sil</p>
 <div class="units" id="units"></div>
+<button class="sw yeni" id="ubEkle2" type="button" aria-haspopup="dialog">+ Birim ekle</button>
 
 <style>
 .hold{padding:12px 12px 10px;margin-bottom:8px;transition:border-color .2s}
@@ -161,10 +173,13 @@ b{font-weight:600;color:var(--ink)}
 </style>
 </section>
 
-<section class="card">
+<section class="card" data-b="h" id="bol-h">
+<div class="ach" role="heading" aria-level="2"><button class="ac" id="ac-h" type="button" aria-expanded="false" aria-controls="bol-h"><span><strong>Mevcut adetler</strong><small id="acs-h"></small></span><b id="acn-h"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
 <h2 id="holdTitle">Mevcut adetler</h2>
-<p class="hint">Aşağıdaki coin’e bas → mevcut adete eklenir. Karta basılı tutup sürükle → yerini değiştir · basılı tut, bırak → sil</p>
+<p class="hint cy" id="hNot">Basılı tutup sürükle → yerini değiştir · basılı tut, bırak → sil</p>
+<p class="hint ky">Aşağıdaki coin’e bas → mevcut adete eklenir. Karta basılı tutup sürükle → yerini değiştir · basılı tut, bırak → sil</p>
 <div id="holds"></div>
+<button class="sw yeni" id="coEkle" type="button" aria-haspopup="dialog">+ Coin ekle</button>
 
 <style>
 .tw{overflow-x:auto}
@@ -196,7 +211,8 @@ td small{display:block;color:var(--amber);font-size:11px;margin-top:2px}
 </style>
 </section>
 
-<section class="card">
+<section class="card" data-b="w" id="bol-w">
+<div class="ach" role="heading" aria-level="2"><button class="ac" id="ac-w" type="button" aria-expanded="false" aria-controls="bol-w"><span><strong><span data-hk>100k</span> için gereken fiyat</strong><small id="acs-w"></small></span><b id="acn-w"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
 <div class="hpan"><span class="hlg" id="hLogo"></span><h2><span data-hk>100k</span> <span class="hsub">için gereken fiyat</span></h2><button class="sw ekle" id="hdfBtn2" type="button" aria-haspopup="dialog">Hedef ✎</button></div>
 <p class="hint">Basılı tutup sürükle → yerini değiştir · basılı tut, bırak → sil</p>
 <div class="tw"><table>
@@ -204,9 +220,11 @@ td small{display:block;color:var(--amber);font-size:11px;margin-top:2px}
 <tbody id="tb100"></tbody>
 </table></div>
 <div class="foot"><span>Binance · CoinMarketCap · CoinGecko</span><span id="upd" style="white-space:nowrap">—</span></div>
+<button class="sw yeni" id="hdfBtn3" type="button" aria-haspopup="dialog">Hedefi değiştir ✎</button>
 </section>
 
-<section class="card">
+<section class="card" data-b="t" id="bol-t">
+<div class="ach" role="heading" aria-level="2"><button class="ac" id="ac-t" type="button" aria-expanded="false" aria-controls="bol-t"><span><strong>İlk 100 coin karşılığı</strong><small id="acs-t">CoinMarketCap sırası</small></span><b id="acn-t"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
 <style>.boxed{border:1px solid var(--line);border-radius:12px}.boxed tbody tr:last-child td{border-bottom:0}</style>
 <h2>İlk 100 coin karşılığı</h2>
 <p class="hint" id="topMsg">CoinMarketCap sırası, stabil coinler hariç · coin’e bas → adetlere eklenir · basılı tut → hedef listesine ya da birimlere ekle</p>
@@ -367,11 +385,11 @@ const TKEY = 'portfoy.tema.v1', TEMALAR = ['acik', 'koyu', 'sistem'], temaOku = 
 let TEMA = temaOku(load(TKEY)) || 'koyu';
 function temaGoster(){ temaCiz(TEMA); for (const b of $('tema').children){ const on = b.dataset.t === TEMA; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; } }
 function temaAyarla(t){ TEMA = temaOku(t) || 'koyu'; store(TKEY, TEMA); temaGoster(); mirror(); }
-// ---- tasarım: yeni (mavi kasalar) / eski (tek kart) ----
-const TASKEY = 'portfoy.tasarim.v1', tasOku = t => t === 'eski' || t === 'yeni' ? t : null;
-let TASARIM = tasOku(load(TASKEY)) || 'yeni';
-function tasGoster(){ document.documentElement.dataset.tasarim = TASARIM; temaCiz(TEMA); $('tasBtn').textContent = TASARIM === 'eski' ? 'Yeni tasarıma dön' : 'Eski tasarıma dön'; }
-function tasarimAyarla(t){ TASARIM = tasOku(t) || 'yeni'; store(TASKEY, TASARIM); tasGoster(); mirror(); }
+// ---- tasarım: centik (mavi çerçeve, açılır bölümler) / kasa (önceki, mavi başlıklar) ----
+const TASKEY = 'portfoy.tasarim.v2', tasOku = t => t === 'centik' || t === 'kasa' ? t : null;
+let TASARIM = tasOku(load(TASKEY)) || 'centik';
+function tasGoster(){ document.documentElement.dataset.tasarim = TASARIM; temaCiz(TEMA); $('tasBtn').textContent = TASARIM === 'kasa' ? 'Yeni tasarıma dön' : 'Eski tasarıma dön'; }
+function tasarimAyarla(t){ TASARIM = tasOku(t) || 'centik'; store(TASKEY, TASARIM); tasGoster(); mirror(); }
 try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => temaCiz(TEMA)); } catch(e){}
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') temaCiz(TEMA); });
 $('tema').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b || b.dataset.t === TEMA) return; temaAyarla(b.dataset.t); degisti(); });
@@ -616,6 +634,24 @@ function fa(v, s){
 const pct = m => (m >= 1 ? '+' : '') + loc((m - 1) * 100, 2, 2) + ' %';
 function hue(s){ if (s in HUE) return HUE[s]; let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h; }
 
+// ---- açılır bölümler (çentik): h adetler, u birimler, w hedef listesi, t ilk 100 ----
+const ACKEY = 'portfoy.acik.v1', BOL = ['h', 'u', 'w', 't'];
+let ACIK = (a => Array.isArray(a) ? BOL.filter(k => a.includes(k)) : [])(load(ACKEY)), bosAc = true;   // adet yokken ilk bölüm kendiliğinden açık durur
+const acikMi = k => ACIK.includes(k) || (k === 'h' && bosAc && !holds.length);
+function acCiz(){
+  for (const k of BOL){ const on = acikMi(k); $('bol-' + k).classList.toggle('ac-on', on); if ($('ac-' + k).getAttribute('aria-expanded') !== String(on)) $('ac-' + k).setAttribute('aria-expanded', on); }
+  setT('acs-h', holds.length ? holds.map(h => h.s).join(', ') : 'Henüz adet yok'); setT('acn-h', holds.length ? holds.length + ' coin' : '');
+  setT('acs-u', LST.u.length ? LST.u.join(', ') : 'Henüz birim yok'); setT('acn-u', LST.u.length ? LST.u.length + ' birim' : '');
+  setT('acs-w', LST.w.length ? LST.w.join(', ') : 'Liste boş'); setT('acn-w', LST.w.length ? LST.w.length + ' coin' : '');
+  setT('acn-t', top.length ? top.length + ' coin' : '');
+  $('hNot').hidden = !holds.length;
+}
+function acAyarla(k, on){
+  ACIK = BOL.filter(x => x === k ? on : ACIK.includes(x)); if (k === 'h' && !holds.length) bosAc = on;
+  store(ACKEY, ACIK); acCiz();
+}
+for (const k of BOL) $('ac-' + k).addEventListener('click', () => acAyarla(k, !acikMi(k)));
+
 // ---- mevcut adet kartları ----
 function card(h){
   return `<div class="box hold" data-s="${esc(h.s)}">
@@ -623,12 +659,13 @@ function card(h){
 <div class="r2"><span>fiyat <b data-k="p">—</b></span><span><b data-k="u">—</b> USDT</span></div></div>`;
 }
 const GSVG = '<svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
-const bosHtml = () => '<div class="empty">Henüz adet yok. Aşağıdaki tablodan bir coin’e bas, adedini yaz.'
+const bosHtml = () => '<div class="empty">Henüz adet yok. <span class="ky">Aşağıdaki tablodan bir coin’e bas, adedini yaz.</span><span class="cy">“+ Coin ekle”ye bas, coini seç, adedini yaz.</span>'
   + (FB.key && !hs ? '<button class="sw gbtn" type="button" data-giris>' + GSVG + 'Google ile giriş yap</button>' : '')
   + '<button class="sw" type="button" data-geri>Yedek kodundan geri yükle</button></div>';
 function buildHolds(){ $('holds').innerHTML = holds.length ? holds.map(card).join('') : bosHtml(); }
 
 function add(s, id){
+  if (!ACIK.includes('h')) acAyarla('h', true);           // eklenen coin görünsün
   let h = holds.find(x => x.s === s);
   if (!h){
     h = {s, q: '', id: id || cgId(s)};
@@ -726,7 +763,7 @@ function render(){
     ub.dataset.k = uk;
     ub.innerHTML = LST.u.length
       ? LST.u.map(u => `<div class="box" data-unit="${esc(u)}"><div class="lab">${logoImg(u)}${esc(u)}</div><div class="val" data-u="${esc(u)}">—</div></div>`).join('')
-      : '<p class="hint" style="grid-column:1/-1;margin:0">Burası boş. <b>+ Ekle</b>’ye bas, görmek istediğin birimi seç.</p>';
+      : '<p class="hint" style="grid-column:1/-1;margin:0">Burası boş. <b>+ <span class="cy">Birim ekle</span><span class="ky">Ekle</span></b>’ye bas, görmek istediğin birimi seç.</p>';
     $('ubNot').hidden = !LST.u.length;
   }
   for (const el of ub.querySelectorAll('[data-u]')){
@@ -749,6 +786,7 @@ function render(){
   rows($('tbTop'), top.map((c, i) => ({s: c.s, id: c.id,
     c: [`<span class="u">${c.r || i + 1}</span>`, `${logoImg(c.s, c.img)}<b>${esc(c.s)}</b>`, ...cells(c.s, bp[c.s] ?? c.p, t, m)]})));
 
+  acCiz();
   if (lastUpd) $('upd').textContent = 'güncelleme: ' + new Date(lastUpd).toLocaleTimeString('tr-TR');
 }
 
@@ -1018,7 +1056,7 @@ function fromB64(t){
 function backupCode(){
   return 'KRIPTO1:' + toB64(JSON.stringify({v: 1, a: PF.a,
     p: PF.p.map(x => ({n: x.n, h: x.h.filter(h => num(h.q) > 0).map(h => h.id ? [h.s, h.q, h.id] : [h.s, h.q])})),
-    u: LST.u, w: LST.w, i: LST.ids, e: 1, ...(TEMA === 'koyu' ? {} : {tm: TEMA}), ...(TASARIM === 'eski' ? {gr: 'eski'} : {}), ...(hOzel() ? {hd: [HEDEF.m, HEDEF.b]} : {})}));
+    u: LST.u, w: LST.w, i: LST.ids, e: 1, ...(TEMA === 'koyu' ? {} : {tm: TEMA}), ...(TASARIM === 'kasa' ? {gr: 'kasa'} : {}), ...(hOzel() ? {hd: [HEDEF.m, HEDEF.b]} : {})}));
 }
 function readBackup(text){
   const m = String(text).match(/KRIPTO1:([A-Za-z0-9_-]+)/);
@@ -1224,17 +1262,18 @@ $('act').addEventListener('click', e => {
   }
 });
 
-// ---- seçim penceresi: hedef (tek seçim) ya da birimler (çoklu seçim) ----
+// ---- seçim penceresi: hedef (tek seçim), birimler (çoklu seçim) ya da adetlere coin ekleme ----
 let secTur = null, secB = 'USD', secKim = null;             // secKim: pencereyi açan düğme
 // "100.000" → yüz bin (nokta binlik ayraç), "0,5" ve "0.5" → yarım
 const hYaz = v => { const x = String(v).trim().replace(/\s/g, ''); return /^[1-9]\d{0,2}(\.\d{3})+$/.test(x) ? +x.replace(/\./g, '') : num(x); };
+const secVar = x => secTur === 'hedef' ? x === secB : secTur === 'coin' ? holds.some(h => h.s === x) : LST.u.includes(x);
 function secListe(){
   const q = $('secAra').value.trim().toUpperCase(), hd = secTur === 'hedef';
-  const l = hd ? ['USD', ...top.slice(0, 50).map(c => c.s)] : ['USDT', 'TRY', ...top.map(c => c.s)];
+  const co = secTur === 'coin', l = hd ? ['USD', ...top.slice(0, 50).map(c => c.s)] : co ? top.map(c => c.s) : ['USDT', 'TRY', ...top.map(c => c.s)];
   if (hd && !l.includes(secB)) l.splice(1, 0, secB);
-  if (!hd) for (const u of LST.u) if (!l.includes(u)) l.push(u);
+  if (!hd) for (const u of co ? LST.w : LST.u) if (!l.includes(u)) l.push(u);
   const g = l.filter(x => !q || x.toUpperCase().includes(q) || (x === 'USD' && ('USDT'.includes(q) || 'DOLAR'.includes(q))) || (x === 'TRY' && 'TL LİRA'.includes(q)));
-  $('secL').innerHTML = g.map(x => `<button class="chip" type="button" data-c="${esc(x)}" aria-pressed="${hd ? x === secB : LST.u.includes(x)}">${logoImg(x === 'USD' ? 'USDT' : x)}<span>${x === 'USD' ? 'USDT' : esc(x)}</span></button>`).join('')
+  $('secL').innerHTML = g.map(x => `<button class="chip" type="button" data-c="${esc(x)}" aria-pressed="${secVar(x)}">${logoImg(x === 'USD' ? 'USDT' : x)}<span>${x === 'USD' ? 'USDT' : esc(x)}</span></button>`).join('')
     || '<p class="hint" style="grid-column:1/-1;margin:8px 0">' + (top.length ? 'Bulunamadı.' : 'Coin listesi yükleniyor…') + '</p>';
 }
 function secNot(){
@@ -1247,16 +1286,17 @@ function secNot(){
 }
 function secAc(tur, kim){
   secTur = tur; secKim = kim; const hd = tur === 'hedef';
-  $('secT').textContent = hd ? 'Hedefin' : 'Birim ekle'; $('secHd').hidden = !hd; $('secAra').value = '';
-  $('secS').textContent = hd ? 'Birimi seç: USDT ya da ilk 50 coin' : 'Bastığın eklenir, tekrar basınca çıkar.'; $('secS').style.margin = hd ? '14px 0 0' : '0';
-  $('secOk').textContent = hd ? 'Hedefi kaydet' : 'Tamam';
+  const co = tur === 'coin'; $('secT').textContent = hd ? 'Hedefin' : co ? 'Coin ekle' : 'Birim ekle'; $('secHd').hidden = !hd; $('secAra').value = '';
+  $('secS').textContent = hd ? 'Birimi seç: USDT ya da ilk 50 coin' : co ? 'Coine bas, sonra adedini yaz.' : 'Bastığın eklenir, tekrar basınca çıkar.'; $('secS').style.margin = hd ? '14px 0 0' : '0';
+  $('secOk').textContent = hd ? 'Hedefi kaydet' : co ? 'Kapat' : 'Tamam';
   if (hd){ secB = HEDEF.b; $('secM').value = hSayi(HEDEF.m); secNot(); }
   secListe(); $('secL').scrollTop = 0; clearTimeout(toastT); $('toast').hidden = true;
   $('sec').hidden = false; document.body.style.overflow = 'hidden';
 }
 function secKapat(){ $('sec').hidden = true; secTur = null; document.body.style.overflow = ''; if (secKim) $(secKim).focus({preventScroll: true}); }
-for (const k of ['hdfBtn', 'hdfBtn2']) $(k).addEventListener('click', () => secAc('hedef', k));
-$('ubEkle').addEventListener('click', () => secAc('birim', 'ubEkle'));
+for (const k of ['hdfBtn', 'hdfBtn2', 'hdfBtn3']) $(k).addEventListener('click', () => secAc('hedef', k));
+for (const k of ['ubEkle', 'ubEkle2']) $(k).addEventListener('click', () => secAc('birim', k));
+$('coEkle').addEventListener('click', () => secAc('coin', 'coEkle'));
 $('secAra').addEventListener('input', secListe);
 $('secAra').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); e.target.blur(); } });
 $('secM').addEventListener('input', secNot);
@@ -1267,13 +1307,14 @@ $('sec').addEventListener('click', e => {
   if (e.target.closest('[data-sclose]')) return secKapat();
   const c = e.target.closest('[data-c]'); if (!c) return;
   const x = c.dataset.c;
+  if (secTur === 'coin'){ secKapat(); add(x, (top.find(c => c.s === x) || {}).id || ''); return; }
   if (secTur === 'hedef'){ secB = x; secNot(); }
   else {
     if (LST.u.includes(x)) LST.u = LST.u.filter(u => u !== x);
     else { LST.u.push(x); const id = cgId(x); if (id && !LST.ids[x]) LST.ids[x] = id; }
     saveLists(); render(); resub(); cgPrices();
   }
-  for (const b of $('secL').querySelectorAll('[data-c]')) b.setAttribute('aria-pressed', secTur === 'hedef' ? b.dataset.c === secB : LST.u.includes(b.dataset.c));
+  for (const b of $('secL').querySelectorAll('[data-c]')) b.setAttribute('aria-pressed', secVar(b.dataset.c));
 });
 $('secOk').addEventListener('click', () => {
   if (secTur !== 'hedef') return secKapat();
@@ -1287,8 +1328,8 @@ $('secOk').addEventListener('click', () => {
 let rstArm = false;
 const RST_TXT = 'Birim ve hedef listelerini varsayılana döndür';
 $('tasBtn').addEventListener('click', () => {
-  tasarimAyarla(TASARIM === 'eski' ? 'yeni' : 'eski'); degisti(); closeSheet(); window.scrollTo(0, 0);
-  toast(TASARIM === 'eski' ? 'Eski tasarım açıldı ✓' : 'Yeni tasarım açıldı ✓');
+  tasarimAyarla(TASARIM === 'kasa' ? 'centik' : 'kasa'); degisti(); closeSheet(); window.scrollTo(0, 0);
+  toast(TASARIM === 'kasa' ? 'Eski tasarım açıldı ✓' : 'Yeni tasarım açıldı ✓');
 });
 $('rstL').addEventListener('click', () => {
   if (!rstArm){ rstArm = true; $('rstL').textContent = 'Eklediğin ve sildiğin birim ve hedef listesi ayarları sıfırlanacak. Onaylamak için tekrar dokun.'; return; }
@@ -1612,7 +1653,7 @@ async function kayitKontrol(){
       if (y && y.lists && listFresh && !lstGeldi){ LST = y.lists; lstGeldi = true; }
     }
     if (temaYok){ let t = m && temaOku(m.tm); if (!t){ const c = cerezOku(), y = c ? readBackup('KRIPTO1:' + c) : null; t = y && y.tema; } if (t && t !== 'koyu') temaAyarla(t); }
-    if (tasYok){ let t = m && tasOku(m.gr); if (!t){ const c = cerezOku(), y = c ? readBackup('KRIPTO1:' + c) : null; t = y && y.tasarim; } if (t === 'eski') tasarimAyarla(t); }
+    if (tasYok){ let t = m && tasOku(m.gr); if (!t){ const c = cerezOku(), y = c ? readBackup('KRIPTO1:' + c) : null; t = y && y.tasarim; } if (t === 'kasa') tasarimAyarla(t); }
     if (hedefYok){ let h = m && hedefOku(m.hd); if (!h){ const c = cerezOku(), y = c ? readBackup('KRIPTO1:' + c) : null; h = y && y.hedef; } if (h && (h.m !== HEDEF0.m || h.b !== HEDEF0.b)){ hedefAyarla(h); render(); } }
     if (pfGeldi){ holds = PF.p[PF.a].h; store(PFKEY, pfData()); }
     if (lstGeldi) store(LISTKEY, LST);
