@@ -177,7 +177,7 @@ function logo(a){
   if(cr)e.classList.add('r');
   if(!u){letters();return e}
   const i=document.createElement('img');i.alt='';i.width=i.height=30;i.loading='lazy';i.decoding='async';
-  i.onload=()=>{if(!cr)e.style.background=LBG[a.t]||'#fff'};i.onerror=letters;i.src=u;e.append(i);return e;
+  i.onload=()=>{e.style.background=!cr&&LBG[a.t]||'#fff'};i.onerror=letters;i.src=u;e.append(i);return e;
 }
 
 /* seçili türde geçerli bir varlık seç ve yükle */
