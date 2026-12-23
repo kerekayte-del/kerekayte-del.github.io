@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117">
 <meta name="description" content="Binance canlı fiyatlarıyla portföy değeri ve hedef hesabı">
-<meta name="app-version" content="2026.12.23-142527">
+<meta name="app-version" content="2026.12.23-144900">
 <title>Kripto</title>
 <script>
 /* Görünüm: renk, sayfa çizilmeden önce seçilir (açılışta yanlış renk parlamasın). koyu | acik | sistem */
@@ -57,11 +57,11 @@ html,body{margin:0}
 body{min-height:100vh;background:var(--bg);color:var(--ink);font:14px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:600px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:14px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 16px}
-h2{margin:24px 0 10px;font-size:13px;font-weight:600;color:var(--ink)}
+h2{margin:26px 0 10px;font-size:15.5px;font-weight:700;line-height:1.3;color:var(--ink)}
 .box{background:var(--box);border:1px solid var(--line);border-radius:10px}
 .lab{font-size:11.5px;color:var(--mut)}
 .val{font-size:14.5px;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
-.hint{margin:-4px 0 10px;font-size:11.5px;color:var(--mut)}
+.hint{margin:-3px 0 12px;font-size:11.5px;color:var(--mut)}
 b{font-weight:600;color:var(--ink)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -100,8 +100,9 @@ b{font-weight:600;color:var(--ink)}
 .hdf:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .stats .val{overflow:hidden;text-overflow:ellipsis}
 .stats small{overflow:hidden;text-overflow:ellipsis;display:block;font-size:11px;color:var(--mut);white-space:nowrap}
-.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 10px}.hrow h2{margin:0}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:26px 0 10px}.hrow h2{margin:0}
 .ekle{padding:7px 14px;min-height:34px;color:var(--on-i)}
+.hpan{display:flex;align-items:center;gap:10px;margin:26px 0 12px;padding:10px 11px;border-radius:10px;background:var(--box);border:1px solid var(--line)}.hpan h2{margin:0;flex:1}.hpan h2 span{display:block}.hpan [data-hk]{font-size:16px;line-height:1.25}.hpan h2 .hsub{font-size:12px;font-weight:500;color:var(--mut);margin-top:1px}.hlg{display:flex;flex:none}.hlg:empty{display:none}.hlg .lg{width:27px;height:27px;margin:0}.hpan .ekle{flex:none;background:var(--bg)}
 .units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 </style>
 <div class="top">
@@ -169,7 +170,7 @@ td small{display:block;color:var(--amber);font-size:11px;margin-top:2px}
 .foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:11.5px;color:var(--mut)}
 @media (max-width:420px){td,th{padding-inline:4px}td{font-size:12px}}
 </style>
-<div class="hrow"><h2><span data-hk>100k</span> için gereken fiyat</h2><button class="sw ekle" id="hdfBtn2" type="button" aria-haspopup="dialog">Hedef ✎</button></div>
+<div class="hpan"><span class="hlg" id="hLogo"></span><h2><span data-hk>100k</span> <span class="hsub">için gereken fiyat</span></h2><button class="sw ekle" id="hdfBtn2" type="button" aria-haspopup="dialog">Hedef ✎</button></div>
 <p class="hint">Basılı tutup sürükle → yerini değiştir · basılı tut, bırak → sil</p>
 <div class="tw"><table>
 <thead><tr><th>Coin</th><th>Şimdi $</th><th>Portföy = adet</th><th><span data-hf>100k</span> fiyat</th></tr></thead>
@@ -673,6 +674,7 @@ function render(){
   $('hdfAlt').hidden = $('leftAlt').hidden = !hc; if (hc){ setT('hdfAlt', hu == null ? '—' : '≈ ' + loc(hu, 0, 0) + ' $'); setT('leftAlt', kal == null ? '—' : '≈ ' + loc(kal, 0, 0) + ' $'); }
   const kisa = hKisa(); for (const x of document.querySelectorAll('[data-hk]')) if (x.textContent !== kisa) x.textContent = kisa;
   for (const x of document.querySelectorAll('[data-hf]')){ const f = hc ? 'Hedef' : kisa; if (x.textContent !== f) x.textContent = f; }
+  const hl = HEDEF.b === 'USD' ? 'USDT' : HEDEF.b, hs = hl + logoSrcs(hl).join(); if ($('hLogo').dataset.k !== hs){ $('hLogo').dataset.k = hs; $('hLogo').innerHTML = logoImg(hl); }
   $('mult').textContent = m ? loc(m, 2, 2) + '×' : '—';
 
   // son 24 saat: adetlerin bugünkü değeri ile 24 saat önceki değeri arasındaki fark
