@@ -178,7 +178,7 @@ def isy_fix_mistimed(t, R):
     return R
 
 def tcmb_today_selling():
-    s = http('https://www.tcmb.gov.tr/kurlar/today.xml')
+    s = http('https://www.tcmb.gov.tr/kurlar/today.xml', tries=3, timeout=12)
     blk = re.search(r'Kod="USD".*?</Currency>', s, re.S).group(0)
     return float(re.search(r'<ForexSelling>([^<]+)</ForexSelling>', blk).group(1))
 
@@ -333,7 +333,10 @@ def refresh():
     counts = {c: sum(a['c'] == c for a in assets) for c in SRC}
     if counts != {'crypto': 100, 'us': 50, 'bist': 50, 'commodity': 5}:
         raise RuntimeError(f'varlık sayıları hatalı: {counts}')
-    rate = tcmb_today_selling()
+    try:
+        rate = tcmb_today_selling()
+    except Exception:
+        rate = load('now.json')['fx']; report.append('Dolar kuru alınamadı, önceki kur kullanıldı')
     today = (dt.date.today() - EPOCH).days
     # temeli çok eskiyenler azar azar yeniden kurulur (120-360 gün arası, çalışma başına en çok 15)
     stale = [a['f'] for a in assets if a['f'] in state and today - state[a['f']][-1][0] > 120 + zlib.crc32(a['f'].encode()) % 240][:15]

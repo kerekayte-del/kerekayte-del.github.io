@@ -24,15 +24,18 @@ main{max-width:1040px;margin:0 auto;padding:14px 18px 32px;display:grid;grid-tem
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 #pick{display:flex;align-items:center;gap:8px;min-height:44px;font-size:17px;text-align:start}
-#pick b{flex:none;font-weight:600}#pick span{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#pick svg{flex:none}
+#pick b{flex:none;font-weight:600}#pick #nm{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pick>svg{flex:none}
+.lg{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;overflow:hidden;background:var(--box);color:#fff;font-size:12px;font-weight:600}
+.lg img,.lg svg{display:block;width:100%;height:100%;object-fit:contain}.lg.r{border-radius:50%}
 #fresh{flex:none;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 #fresh i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);margin-right:6px}
 #fresh.on i{background:var(--good)}#fresh.bad i{background:var(--bad)}
 #val{font:300 48px/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-1px;margin:2px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
 #val.none{color:var(--dim)}#val.l{font-size:36px}#val.xl{font-size:28px}
 #pl{font-size:17px;font-weight:500}#pl.up{color:var(--good)}#pl.down{color:var(--bad)}
-#inv{color:var(--mute);font-size:14px;margin-left:6px;white-space:nowrap}
+.sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+#inv{color:var(--mute);font-size:14px}#inv span{white-space:nowrap}
 #note{margin:6px 0 0;font-size:14px;color:var(--accent)}
 .chart{position:relative;margin-top:10px}
 #ch{display:block;width:100%;height:clamp(130px,21vh,190px);touch-action:pan-y}
@@ -60,10 +63,11 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .find input{flex:1;min-height:48px;border:0;border-radius:13px;background:var(--box);padding:0 14px;font-size:16px}
 .find button{min-height:44px;padding:0 6px;color:var(--accent)}
 #list{padding:0 8px 24px}
-#list button{display:flex;gap:12px;align-items:baseline;width:100%;min-height:50px;padding:12px 10px;border-radius:10px;text-align:start}
+#list button{display:flex;gap:12px;align-items:center;width:100%;min-height:50px;padding:9px 10px;border-radius:10px;text-align:start}
 #list button[aria-current=true]{background:var(--box)}
-#list b{flex:none;width:86px;font-weight:600;overflow:hidden;text-overflow:ellipsis}#list span{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#list b{flex:none;width:80px;font-weight:600;overflow:hidden;text-overflow:ellipsis}#list .n{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #list p{color:var(--mute);padding:12px 10px;margin:0}
+.by{margin:4px 0 0;text-align:center;font-size:13px}.by a{color:var(--mute);display:inline-block;padding:10px}
 </style>
 </head>
 <body>
@@ -71,11 +75,11 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <h1 class="sr">DCA hesaplayıcı</h1>
 <section aria-label="Sonuç">
   <div class="top">
-    <button type="button" id="pick" aria-haspopup="dialog"><b id="tk">DCA</b><span id="nm">hesaplayıcı</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="#ff9f45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></button>
+    <button type="button" id="pick" aria-haspopup="dialog"><span id="lg" hidden></span><b id="tk">DCA</b><span id="nm">hesaplayıcı</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="#ff9f45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></button>
     <span id="fresh"><i></i><span>yükleniyor</span></span>
   </div>
   <div id="val">…</div>
-  <div><span id="pl"></span><span id="inv"></span></div>
+  <div class="sum"><span id="pl"></span><span id="inv"></span></div>
   <p id="note" role="status" hidden></p>
   <div class="chart"><svg id="ch" role="img" aria-label="Turuncu çizgi portföy değeri, kesikli çizgi yatırılan para"></svg><div id="tip"></div></div>
   <div class="ends"><span id="d0"></span><span>bugün</span></div>
@@ -96,7 +100,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
       <li>Günlük: verinin olduğu her gün alım yapılır. Hisse ve emtialarda bu her işlem günü, kriptoda takvimin her günüdür.</li>
       <li>Haftalık: başlangıç gününden itibaren 7 günde bir alım yapılır. Aylık: her ay başlangıç günüyle aynı günde alım yapılır (ay o kadar uzun değilse ayın son günü).</li>
       <li>Alım günü piyasanın kapalı olduğu bir güne denk gelirse, alım bir sonraki işlem gününün kapanış fiyatından yapılır.</li>
-      <li>Hisselerde fiyatlar temettü ve bölünmelere göre düzeltilmiştir. Temettüler aynı hisseye yeniden yatırılmış kabul edilir. "Biriken miktar" bu yüzden bugünkü adet karşılığıdır.</li>
+      <li>Hisselerde fiyatlar temettü ve bölünmelere göre düzeltilmiştir. Temettüler aynı hisseye yeniden yatırılmış kabul edilir. Gösterilen adet bu yüzden bugünkü adet karşılığıdır.</li>
       <li>Komisyon, vergi ve kur makası hesaba katılmaz.</li>
     </ul>
     <h3>Kaynaklar</h3>
@@ -105,6 +109,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
       <li>ABD hisseleri: Yahoo Finance, temettü ve bölünme düzeltmeli kapanış. Liste, ABD borsalarında (NYSE, Nasdaq) işlem gören en büyük 50 şirkettir; yabancı şirketler dahil, şirket başına tek hisse sınıfı.</li>
       <li>BIST: İş Yatırım'ın sermaye artırımı ve temettüye göre düzeltilmiş TL kapanışı. Her günün fiyatı, o gün geçerli TCMB ABD doları döviz satış kuruna bölünerek dolara çevrilir (kur İş Yatırım verisinde birebir yer alır). TCMB kur yayımlamadığı günlerde ve 15:30'dan önce son yayımlanan kur kullanılır. Gün içi fiyat Yahoo Finance'ten alınır. Liste, İş Yatırım'daki piyasa değerine göre en büyük 50 hissedir.</li>
       <li>Emtia: Yahoo Finance, en yakın vadeli işlem sözleşmesinin fiyatı (altın, gümüş, Brent, doğalgaz, bakır). Vade değişim günlerinde fiyat sıçrayabilir; örneğin doğalgazda 28–29 Ocak 2026.</li>
+      <li>Logolar: kriptoda CoinMarketCap, hisselerde AllInvestView Ticker Logos. Doğru logosu bulunamayan şirkette baş harfler görünür.</li>
     </ul>
     <h3>Veri düzeltmeleri ve sınırlar</h3>
     <ul>
@@ -115,6 +120,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
       <li>Güncelleme: seçili coinin son fiyatı sayfa açıkken Binance'ten anlık, Binance'te yoksa CoinMarketCap'ten birkaç dakikada bir gelir. Hisse, emtia ve dolar kuru GitHub üzerinde en sık 5 dakikada bir güncellenir; GitHub yoğunsa gecikebilir. Kaynaklar borsa fiyatlarını gecikmeli verebilir. Günlük kapanışlar, temettü ve bölünme düzeltmeleri ile listeler günde birkaç kez yenilenir. Bir kaynağa ulaşılamazsa önceki veri kalır.</li>
     </ul>
   </details>
+  <p class="by" lang="en"><a href="https://www.allinvestview.com/tools/ticker-logos/" target="_blank" rel="noopener">Logos by AllInvestView</a></p>
 </section>
 </main>
 <dialog id="dlg" aria-label="Varlık seç">
@@ -132,6 +138,9 @@ let IDX=[],LIVE={},REC={},cache={},series=null,meta=null,last=null;
 const nf=o=>new Intl.NumberFormat('tr-TR',o);
 const N2=nf({minimumFractionDigits:2,maximumFractionDigits:2}),N6=nf({maximumSignificantDigits:6}),N0=nf({});
 const usd=v=>{if(!isFinite(v))return'—';const a=Math.abs(v);return(v<0?'-$':'$')+(a>=1||a===0?N2:N6).format(a)};
+/* biriken adet: s anlamlı basamak, büyük sayılarda yuvarlamadan */
+const UNIT={XAU:'ons',XAG:'ons',BRENT:'varil',NATGAS:'MMBtu',COPPER:'libre'};
+const qty=(v,s)=>nf(v>=10**(s-2)?{maximumFractionDigits:s>6?2:0}:{maximumSignificantDigits:s}).format(v)+' '+(meta.c==='crypto'?meta.t:meta.c==='commodity'?UNIT[meta.t]||'birim':'adet');
 const pad=n=>String(n).padStart(2,'0');
 const iso=dn=>new Date(dn*DAY).toISOString().slice(0,10);
 const trd=dn=>{const d=new Date(dn*DAY);return pad(d.getUTCDate())+'.'+pad(d.getUTCMonth()+1)+'.'+d.getUTCFullYear()};
@@ -151,6 +160,25 @@ const marks=[
   seg('c',CATS,Object.keys(CATS),()=>st.c,k=>{st.c=k;choose()}),
   seg('q',FREQ,['d','w','m'],()=>st.q,k=>{st.q=k;calc()})];
 const mark=()=>marks.forEach(f=>f());
+
+/* ---- logolar: kripto CoinMarketCap, hisse Ticker Logos (site adresiyle), emtia kendi çizimimiz ---- */
+const DOM=Object.fromEntries('AAPL:apple.com GOOGL:google.com MSFT:microsoft.com NVDA:nvidia.com AMZN:amazon.com SPCX:spacex.com ANT:anthropic.com AVGO:broadcom.com META:meta.com TSM:tsmc.com TSLA:tesla.com LLY:lilly.com SKHY:skhynix.com MU:micron.com V:visa.com JPM:jpmorganchase.com AMD:amd.com JNJ:jnj.com MA:mastercard.com CSCO:cisco.com ASML:asml.com ABBV:abbvie.com PLTR:palantir.com COST:costco.com CVX:chevron.com PANW:paloaltonetworks.com KO:coca-colacompany.com ORCL:oracle.com GE:geaerospace.com MRK:merck.com BAC:bankofamerica.com UNH:unitedhealthgroup.com INTC:intel.com ANET:arista.com NVS:novartis.com AZN:astrazeneca.com SHEL:shell.com HSBC:hsbc.com TMO:thermofisher.com NFLX:netflix.com TXN:ti.com CRWD:crowdstrike.com IBM:ibm.com MS:morganstanley.com CAT:caterpillar.com AMAT:appliedmaterials.com AMGN:amgen.com LRCX:lamresearch.com GS:goldmansachs.com WFC:wellsfargo.com SAP:sap.com TM:global.toyota BABA:alibabagroup.com NVO:novonordisk.com RY:rbc.com LIN:linde.com CRM:salesforce.com ABT:abbott.com MCD:mcdonalds.com PEP:pepsico.com DIS:thewaltdisneycompany.com C:citigroup.com AXP:americanexpress.com KLAC:kla.com ARM:arm.com QCOM:qualcomm.com SCHW:schwab.com TTE:totalenergies.com ISRG:intuitive.com NOW:servicenow.com APP:applovin.com GEV:gevernova.com BHP:bhp.com UBER:uber.com SHOP:shopify.com MUFG:mufg.jp SAN:santander.com T:att.com VZ:verizon.com BA:boeing.com BLK:blackrock.com SNDK:sandisk.com STX:seagate.com WDC:westerndigital.com DELL:dell.com ASELS:aselsan.com.tr QNBTR:qnb.com.tr TUPRS:tupras.com.tr GARAN:garantibbva.com.tr ENKAI:enka.com BIMAS:bim.com.tr THYAO:turkishairlines.com KCHOL:koc.com.tr ISCTR:isbank.com.tr AKBNK:akbank.com YKBNK:yapikredi.com.tr HALKB:halkbank.com.tr VAKBN:vakifbank.com.tr EREGL:erdemir.com.tr CCOLA:cci.com.tr FROTO:fordotosan.com.tr TCELL:turkcell.com.tr SAHOL:sabanci.com ENERY:enerya.com.tr DOCO:doco.com ISDMR:isdemir.com.tr TOASO:tofas.com.tr TTKOM:turktelekom.com.tr AHGAZ:ahlatcidogalgaz.com.tr ASTOR:astoras.com.tr ENJSA:enerjisa.com.tr TAVHL:tavhavalimanlari.com.tr BRSAN:borusanmannesmann.com SISE:sisecam.com.tr GUBRF:gubretas.com.tr MPARK:mlpcare.com PGSUS:flypgs.com OYAKC:oyakcimento.com RYGYO:reysasgyo.com.tr TRGYO:torunlargyo.com.tr QNBFK:qnbfl.com AKSEN:aksaenerji.com.tr ZRGYO:ziraatgyo.com.tr KTLEV:katilimevim.com.tr MGROS:migroskurumsal.com SASA:sasa.com.tr SELEC:selcukecza.com.tr TKFEN:tekfen.com.tr KLNMA:kalkinma.com.tr AGHOL:anadolugrubu.com.tr EKGYO:emlakkonut.com.tr AKFIS:akfeninsaat.com.tr SARKY:sarkuysan.com PETKM:petkim.com.tr OTKAR:otokar.com.tr TSKB:tskb.com.tr ALARK:alarko.com.tr DOHOL:doganholding.com.tr TTRAK:turktraktor.com.tr CIMSA:cimsa.com.tr HEKTS:hektas.com.tr KRDMD:kardemir.com SOKM:sokmarket.com.tr ANSGR:anadolusigorta.com.tr TURSG:turkiyesigorta.com.tr ALBRK:albaraka.com.tr SKBNK:sekerbank.com.tr DSTKF:destekfaktoring.com GENIL:genilac.com.tr ZOREN:zorluenerji.com.tr AYGAZ:aygaz.com.tr BRYAT:borusanyatirim.com LYDHO:lydiaholding.com ECILC:eczacibasi.com.tr NUHCM:nuhcimento.com.tr AKCNS:akcansa.com.tr DOAS:dogusotomotiv.com.tr TABGD:tabgida.com.tr MAGEN:margunenerji.com.tr BTCIM:baticim.com.tr SMRTG:smartsolar.com.tr ODINE:odine.com LOGO:logo.com.tr WMT:corporate.walmart.com XOM:corporate.exxonmobil.com PG:pginvestor.com'.split(' ').map(x=>x.split(':')));
+const LBG={ISCTR:'#1c2b4a',ABT:'#1c2b4a',WMT:'#0053e2'}; /* açık renkli saydam logolara koyu zemin */
+const ingot=(c,d,t)=>`<svg viewBox="0 0 32 32"><path d="M9.5 8h13L28 24H4z" fill="${c}"/><path d="M9.5 8h13l1 3h-15z" fill="#fff" opacity=".45"/><text x="16" y="21" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="700" fill="${d}">${t}</text></svg>`;
+const ICO={XAU:ingot('#f2c14e','#4a3200','Au'),XAG:ingot('#c9d1d9','#27313b','Ag'),COPPER:ingot('#d9814a','#3d1a06','Cu'),
+  BRENT:'<svg viewBox="0 0 32 32"><path d="M16 4c5 6.5 8 10.6 8 15a8 8 0 0 1-16 0c0-4.400 3-8.500 8-15z" fill="#0f0713" stroke="#ff9f45" stroke-width="2"/><path d="M12.500 19.500a3.700 3.700 0 0 0 3.500 3.700" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round"/></svg>',
+  NATGAS:'<svg viewBox="0 0 32 32"><path d="M17 3.500c1 5 7.500 8 7.500 15.500a8.500 8.500 0 0 1-17 0c0-3.500 1.700-5.700 3.500-7.500.3 2 1.200 3 2.300 3.500C13 11 14 6.500 17 3.500z" fill="#4aa8ff"/><path d="M16.300 16.500c.5 2.300 3.400 3.300 3.400 6a3.700 3.700 0 0 1-7.400 0c0-2.600 2.700-3.300 4-6z" fill="#d9efff"/></svg>'};
+const TINT=['#7a4b9e','#2f6f8f','#8f4a2f','#3b7a57','#8a3b62','#4a5aa8'];
+function logo(a){
+  const e=document.createElement('span'),id=a.f.slice(4);e.className='lg';e.setAttribute('aria-hidden','true');
+  const letters=()=>{let h=0;for(const x of a.t)h=h*31+x.charCodeAt(0)>>>0;e.textContent=a.t.slice(0,2);e.style.background=TINT[h%6]};
+  if(a.c==='commodity'){if(ICO[a.t])e.innerHTML=ICO[a.t];else letters();return e}
+  const cr=a.c==='crypto',u=cr?/^\d+$/.test(id)&&'https://s2.coinmarketcap.com/static/img/coins/64x64/'+id+'.png':Object.hasOwn(DOM,a.t)&&'https://cdn.tickerlogos.com/'+DOM[a.t];
+  if(cr)e.classList.add('r');
+  if(!u){letters();return e}
+  const i=document.createElement('img');i.alt='';i.width=i.height=30;i.loading='lazy';i.decoding='async';
+  i.onload=()=>{if(!cr)e.style.background=LBG[a.t]||'#fff'};i.onerror=letters;i.src=u;e.append(i);return e;
+}
 
 /* seçili türde geçerli bir varlık seç ve yükle */
 function choose(f){
@@ -174,6 +202,7 @@ function applyLive(f){
 async function load(quiet){
   const f=st.f;meta=IDX.find(a=>a.f===f);if(!meta)return;
   $('tk').textContent=meta.t;$('nm').textContent=meta.n&&meta.n!==meta.t?meta.n:'';
+  if($('lg').dataset.f!==f){const e=logo(meta);e.id='lg';e.dataset.f=f;$('lg').replaceWith(e)}
   if(!cache[f]){
     if(!quiet){$('val').textContent='…';$('pl').textContent=$('inv').textContent=''}
     try{await base(f)}catch(e){if(st.f===f)say('Veri yüklenemedi, birazdan yeniden dene.');return}
@@ -225,8 +254,8 @@ function show(start){
   $('val').textContent=v;$('val').className=!r?'none':v.length>17?'xl':v.length>12?'l':'';
   const p=r?r.val-r.inv:0;
   $('pl').textContent=r?(p<0?'':'+')+usd(p)+' ('+(p<0?'-':'+')+'%'+N2.format(Math.abs(p/r.inv*100))+')':'';$('pl').className=p<0?'down':'up';
-  $('inv').textContent=r?'yatırılan '+usd(r.inv):'';$('d0').textContent=trd(r?r.firstBuy:start);
-  const rows=[...(r?[['Alım sayısı',N0.format(r.n)],['Biriken miktar',nf({maximumSignificantDigits:8}).format(r.units)+' '+meta.t],['Ortalama maliyet',usd(r.inv/r.units)],['İlk / son alım',trd(r.firstBuy)+' – '+trd(r.lastBuy)]]:[]),
+  $('inv').replaceChildren(...(r?['yatırılan '+usd(r.inv)+' ·',qty(r.units,6)]:[]).flatMap((x,i)=>{const e=document.createElement('span');e.textContent=x;return i?[' ',e]:[e]}));$('d0').textContent=trd(r?r.firstBuy:start);
+  const rows=[...(r?[['Alım sayısı',N0.format(r.n)],['Biriken miktar',qty(r.units,8)],['Ortalama maliyet',usd(r.inv/r.units)],['İlk / son alım',trd(r.firstBuy)+' – '+trd(r.lastBuy)]]:[]),
     ['Son fiyat',usd(series.p[end])],['Son fiyat zamanı',L&&L[2]?full(L[2]*1000).slice(0,16):trd(series.d[end])],['Veri başlangıcı',trd(series.d[0])],['Kaynak',meta.src],['Son güncelleme',upd?full(upd):'—']];
   $('info').replaceChildren(...rows.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;return[t,d]}));
   draw();
@@ -348,7 +377,7 @@ async function loop(){
 const low=s=>(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i');
 function list(){
   const q=low($('s').value.trim()),R=IDX.filter(a=>q?low(a.t).includes(q)||low(a.n).includes(q):a.c===st.c).sort((a,b)=>q?(low(b.t).startsWith(q)-low(a.t).startsWith(q)):0);
-  $('list').replaceChildren(...R.map(a=>{const b=document.createElement('button'),t=document.createElement('b'),n=document.createElement('span');b.type='button';t.textContent=a.t;n.textContent=(q?CATS[a.c]+' · ':'')+(a.n||'');b.append(t,n);b.setAttribute('aria-current',a.f===st.f);b.onclick=()=>{$('dlg').close();choose(a.f)};return b}));
+  $('list').replaceChildren(...R.map(a=>{const b=document.createElement('button'),t=document.createElement('b'),n=document.createElement('span');b.type='button';t.textContent=a.t;n.className='n';n.textContent=(q?CATS[a.c]+' · ':'')+(a.n||'');b.append(logo(a),t,n);b.setAttribute('aria-current',a.f===st.f);b.onclick=()=>{$('dlg').close();choose(a.f)};return b}));
   if(!R.length){const p=document.createElement('p');p.textContent='Eşleşen varlık yok.';$('list').append(p)}
 }
 $('pick').onclick=()=>{if(!IDX.length)return;$('s').value='';list();$('dlg').showModal();$('dlg').scrollTop=0};
