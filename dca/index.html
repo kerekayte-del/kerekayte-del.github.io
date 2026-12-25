@@ -55,7 +55,7 @@ main{max-width:1040px;margin:0 auto;padding:14px 18px 32px;display:grid;grid-tem
 .chart{position:relative;margin-top:10px}
 #ch{display:block;width:100%;height:clamp(130px,21vh,190px);touch-action:pan-y}
 @media(min-width:860px){#ch{height:340px}}
-.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.ends{display:flex;justify-content:space-between;gap:8px;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);margin-top:4px}
 #tip{position:absolute;top:0;pointer-events:none;background:#0f0713;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45;display:none;white-space:nowrap}
 .set{display:grid;gap:10px;align-content:start}
 .seg{display:flex;gap:4px;background:var(--box);border-radius:13px;padding:4px}
@@ -98,7 +98,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <div class="sum"><span id="pl"></span><span id="inv"></span></div>
   <p id="note" role="status" hidden></p>
   <div class="chart"><svg id="ch" role="img" aria-label="Turuncu çizgi portföy değeri, kesikli çizgi yatırılan para"></svg><div id="tip"></div></div>
-  <div class="ends"><span id="d0"></span><span>bugün</span></div>
+  <div class="ends"><span id="d0"></span><span id="px"></span><span>bugün</span></div>
 </section>
 <section class="set" aria-label="Ayarlar">
   <div class="seg" id="y" role="group" aria-label="Süre"></div>
@@ -156,7 +156,8 @@ const N2=nf({minimumFractionDigits:2,maximumFractionDigits:2}),N6=nf({maximumSig
 const usd=v=>{if(!isFinite(v))return'—';const a=Math.abs(v);return(v<0?'-$':'$')+(a>=1||a===0?N2:N6).format(a)};
 /* biriken adet: s anlamlı basamak, büyük sayılarda yuvarlamadan */
 const UNIT={XAU:'ons',XAG:'ons',BRENT:'varil',NATGAS:'MMBtu',COPPER:'libre'};
-const qty=(v,s)=>nf(v>=10**(s-2)?{maximumFractionDigits:s>6?2:0}:{maximumSignificantDigits:s}).format(v)+' '+(meta.c==='crypto'?meta.t:meta.c==='commodity'?UNIT[meta.t]||'birim':'adet');
+const unit=()=>meta.c==='crypto'?meta.t:meta.c==='commodity'?UNIT[meta.t]||'birim':'adet';
+const qty=(v,s)=>nf(v>=10**(s-2)?{maximumFractionDigits:s>6?2:0}:{maximumSignificantDigits:s}).format(v)+' '+unit();
 const pad=n=>String(n).padStart(2,'0');
 const iso=dn=>new Date(dn*DAY).toISOString().slice(0,10);
 const trd=dn=>{const d=new Date(dn*DAY);return pad(d.getUTCDate())+'.'+pad(d.getUTCMonth()+1)+'.'+d.getUTCFullYear()};
@@ -220,7 +221,7 @@ async function load(quiet){
   $('tk').textContent=meta.t;$('nm').textContent=meta.n&&meta.n!==meta.t?meta.n:'';
   if($('lg').dataset.f!==f){const e=logo(meta);e.id='lg';e.dataset.f=f;$('lg').replaceWith(e)}
   if(!cache[f]){
-    if(!quiet){$('val').textContent='…';$('pl').textContent=$('inv').textContent=''}
+    if(!quiet){$('val').textContent='…';$('pl').textContent=$('inv').textContent=$('px').textContent=''}
     try{await base(f)}catch(e){if(st.f===f)say('Veri yüklenemedi, birazdan yeniden dene.');return}
     if(st.f!==f)return;
   }
@@ -271,6 +272,7 @@ function show(start){
   const p=r?r.val-r.inv:0;
   $('pl').textContent=r?(p<0?'':'+')+usd(p)+' ('+(p<0?'-':'+')+'%'+N2.format(Math.abs(p/r.inv*100))+')':'';$('pl').className=p<0?'down':'up';
   $('inv').replaceChildren(...(r?['yatırılan '+usd(r.inv)+' ·',qty(r.units,6)]:[]).flatMap((x,i)=>{const e=document.createElement('span');e.textContent=x;return i?[' ',e]:[e]}));$('d0').textContent=trd(r?r.firstBuy:start);
+  $('px').textContent='1 '+(meta.c==='commodity'?unit():meta.t)+' = '+usd(series.p[end]);
   const rows=[...(r?[['Alım sayısı',N0.format(r.n)],['Biriken miktar',qty(r.units,8)],['Ortalama maliyet',usd(r.inv/r.units)],['İlk / son alım',trd(r.firstBuy)+' – '+trd(r.lastBuy)]]:[]),
     ['Son fiyat',usd(series.p[end])],['Son fiyat zamanı',L&&L[2]?full(L[2]*1000).slice(0,16):trd(series.d[end])],['Veri başlangıcı',trd(series.d[0])],['Kaynak',meta.src],['Son güncelleme',upd?full(upd):'—']];
   $('info').replaceChildren(...rows.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;return[t,d]}));
