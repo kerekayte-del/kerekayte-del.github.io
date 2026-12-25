@@ -1,13 +1,19 @@
 # DCA hesaplayıcı (/dca) verilerini günceller. Veriler "dca-data" dalında durur; bu dala (main) hiçbir şey yazılmaz.
+# Her güncelleme bitince bir sonrakini başlatır; o da "dca-bekle" ortamındaki süre kadar (10 dk) bekler, bekleme makine harcamaz.
+# GitHub'ın kendi zamanlaması geciktiği için yalnız bekçidir: zincir kopmuşsa yeniden başlatır.
+# Durdurmak için: Actions > DCA verileri > ... > Disable workflow.
 name: DCA verileri
 on:
   schedule:
-    - cron: '2-59/5 * * * *'   # GitHub'ın izin verdiği en kısa aralık: 5 dakika
+    - cron: '7-59/15 * * * *'
   workflow_dispatch:
     inputs:
       mod:
         description: 'auto, quick ya da refresh (tam güncelleme)'
         default: auto
+      bekle:
+        description: 'evet: önce dca-bekle süresini bekle (zincir kullanır)'
+        default: 'hayir'
   push:
     branches: [main]
     paths: ['dca/guncelle.py', '.github/workflows/dca.yml']
@@ -15,12 +21,34 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  group: dca-verileri
+  group: ${{ github.event_name == 'schedule' && 'dca-bekci' || 'dca-verileri' }}
   cancel-in-progress: false
 jobs:
-  guncelle:
+  bekci:
+    if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      WF: repos/${{ github.repository }}/actions/workflows/dca.yml
+    steps:
+      - name: Zincir kopmussa yeniden baslat
+        run: |
+          sinir=$(date -u -d '90 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
+          gh api "$WF/runs?per_page=50" --jq '.workflow_runs[] | select(.event != "schedule" and .status != "completed") | [.id, .created_at] | @tsv' > acik.txt
+          canli=0
+          while read -r id t; do
+            if [[ "$t" > "$sinir" ]]; then canli=$((canli+1)); else echo "takilmis: $id $t"; gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/runs/$id/cancel" || true; fi
+          done < acik.txt
+          echo "calisan ya da bekleyen: $canli"
+          if [ "$canli" = 0 ]; then gh api -X POST "$WF/dispatches" -f ref=main -f 'inputs[mod]=auto' -f 'inputs[bekle]=hayir'; echo "zincir yeniden baslatildi"; fi
+  guncelle:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: ${{ inputs.bekle == 'evet' && 'dca-bekle' || '' }}
+      deployment: false
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -49,8 +77,16 @@ jobs:
           c=$(git commit-tree "$(git write-tree)" -m "DCA verileri $(TZ=Europe/Istanbul date '+%d.%m.%Y %H:%M')")
           git push -q --force origin "$c:refs/heads/dca-data"
       - name: Zamanlamayi acik tut   # GitHub, 60 gün hareketsiz depolarda zamanlamayı kapatıyor
-        if: github.event_name == 'schedule'
+        if: ${{ !cancelled() }}
         run: |
           if [ "$(date -u +%H)" = "03" ]; then
             gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/dca.yml/enable" || true
           fi
+      - name: Sonrakini baslat
+        if: ${{ !cancelled() }}
+        run: |
+          for i in 1 2 3; do
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/dca.yml/dispatches" -f ref=main -f 'inputs[mod]=auto' -f 'inputs[bekle]=evet' && exit 0
+            sleep $((i*10))
+          done
+          exit 1
