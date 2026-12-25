@@ -6,6 +6,17 @@
 <title>DCA hesaplayıcı</title>
 <meta name="description" content="Kripto, ABD ve BIST hisseleri ile emtialarda düzenli alım (DCA) yapsaydın bugün ne kadar olurdu?">
 <meta name="theme-color" content="#1a0f1f">
+<script>
+{ /* gündüz/gece: elle seçildiyse o, yoksa telefonun ayarı. Çizimden önce çalışır ki ekran yanıp sönmesin */
+  const q=matchMedia('(prefers-color-scheme: light)'),K='dca-mod',R=document.documentElement;
+  const saved=()=>{try{const v=localStorage.getItem(K);return v==='light'||v==='dark'?v:''}catch(e){return''}};
+  const set=m=>{R.dataset.m=m;document.querySelector('meta[name=theme-color]').content=m==='light'?'#faf6fc':'#1a0f1f';
+    const b=document.getElementById('mode');if(b)b.title=b.ariaLabel=m==='light'?'Gece moduna geç':'Gündüz moduna geç'};
+  const auto=()=>set(saved()||(q.matches?'light':'dark'));
+  auto();q.addEventListener('change',auto);document.addEventListener('DOMContentLoaded',()=>{auto();
+    document.getElementById('mode').onclick=()=>{const m=R.dataset.m==='light'?'dark':'light';try{localStorage.setItem(K,m)}catch(e){}set(m)}});
+}
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="simge.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="simge-180.png">
@@ -13,20 +24,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1a0f1f;--box:#28182f;--ink:#fff;--mute:#cdbfd8;--dim:#a892c0;--accent:#ff9f45;--good:#9fe3b8;--bad:#ff9d9d}
+:root{color-scheme:dark;--bg:#1a0f1f;--box:#28182f;--ink:#fff;--mute:#cdbfd8;--dim:#a892c0;--accent:#ff9f45;--atext:#ff9f45;--line:#ff9f45;--area:#33201f;--edge:transparent;--good:#9fe3b8;--bad:#ff9d9d}
+:root[data-m=light]{color-scheme:light;--bg:#faf6fc;--box:#eee5f4;--ink:#1a0f1f;--mute:#58456a;--dim:#75618a;--atext:#a84a00;--line:#d96b00;--area:#fbe5d2;--edge:rgba(26,15,31,.14);--good:#146c3a;--bad:#b3261e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:focus-visible{outline:2px solid var(--atext);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 main{max-width:1040px;margin:0 auto;padding:14px 18px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 @media(min-width:860px){main{grid-template-columns:minmax(0,1fr) 370px;gap:36px;padding-top:36px}.more{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 #pick{display:flex;align-items:center;gap:8px;min-height:44px;font-size:17px;text-align:start}
-#pick b{flex:none;font-weight:600}#pick #nm{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#pick>svg{flex:none}
-.lg{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;overflow:hidden;background:var(--box);color:#fff;font-size:12px;font-weight:600}
+#pick b{flex:0 1 auto;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pick #nm{flex:0 1000 auto;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pick>svg{flex:none;stroke:var(--atext)}
+#pick{flex:1 1 auto}
+#mode{flex:none;width:36px;height:44px;margin:0 -8px 0 -4px;display:grid;place-items:center;color:var(--mute)}
+:root[data-m=light] #mode .sun,:root:not([data-m=light]) #mode .moon{display:none}
+.lg{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;overflow:hidden;background:var(--box);color:#fff;font-size:12px;font-weight:600;box-shadow:0 0 0 1px var(--edge)}
 .lg img,.lg svg{display:block;width:100%;height:100%;object-fit:contain}.lg.r{border-radius:50%}
 #fresh{flex:none;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 #fresh i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);margin-right:6px}
@@ -36,19 +51,19 @@ main{max-width:1040px;margin:0 auto;padding:14px 18px 32px;display:grid;grid-tem
 #pl{font-size:17px;font-weight:500}#pl.up{color:var(--good)}#pl.down{color:var(--bad)}
 .sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
 #inv{color:var(--mute);font-size:14px}#inv span{white-space:nowrap}
-#note{margin:6px 0 0;font-size:14px;color:var(--accent)}
+#note{margin:6px 0 0;font-size:14px;color:var(--atext)}
 .chart{position:relative;margin-top:10px}
 #ch{display:block;width:100%;height:clamp(130px,21vh,190px);touch-action:pan-y}
 @media(min-width:860px){#ch{height:340px}}
 .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
-#tip{position:absolute;top:0;pointer-events:none;background:#0f0713;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45;display:none;white-space:nowrap}
+#tip{position:absolute;top:0;pointer-events:none;background:#0f0713;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45;display:none;white-space:nowrap}
 .set{display:grid;gap:10px;align-content:start}
 .seg{display:flex;gap:4px;background:var(--box);border-radius:13px;padding:4px}
 .seg button{flex:1;min-height:42px;border-radius:10px;color:var(--mute);white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--accent);color:#1a0f1f;font-weight:600}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--box);border-radius:13px;padding:0 14px;min-height:50px;color:var(--mute)}
 .row input{background:none;border:0;outline-offset:6px;text-align:end;color:var(--ink);font-size:17px;font-weight:500;min-height:44px}
-.row:focus-within{outline:2px solid var(--accent)}.row input:focus-visible{outline:none}
+.row:focus-within{outline:2px solid var(--atext)}.row input:focus-visible{outline:none}
 #amt::placeholder{color:var(--dim);opacity:1}#amt{width:1.4ch;max-width:150px;text-align:start}#amt::-webkit-inner-spin-button{display:none}#amt{appearance:textfield}
 .money{white-space:nowrap;color:var(--ink);font-size:17px;font-weight:500}
 .more{display:grid;gap:10px}
@@ -56,12 +71,12 @@ details{background:var(--box);border-radius:13px;padding:0 14px}
 summary{cursor:pointer;min-height:50px;display:flex;align-items:center;color:var(--mute)}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 14px;margin:0;padding:2px 0 14px}
 dt{color:var(--mute)}dd{margin:0;text-align:end;overflow-wrap:anywhere}
-.rules h3{font-size:15px;margin:10px 0 4px;color:var(--accent)}.rules ul{padding-left:18px;margin:4px 0 14px}.rules li{color:var(--mute);max-width:75ch;margin-bottom:6px}
+.rules h3{font-size:15px;margin:10px 0 4px;color:var(--atext)}.rules ul{padding-left:18px;margin:4px 0 14px}.rules li{color:var(--mute);max-width:75ch;margin-bottom:6px}
 dialog{border:0;padding:0;margin:0 auto;width:min(560px,100%);max-width:100%;height:100dvh;max-height:100dvh;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 .find{position:sticky;top:0;background:var(--bg);display:flex;gap:10px;padding:14px 16px 10px;align-items:center}
 .find input{flex:1;min-height:48px;border:0;border-radius:13px;background:var(--box);padding:0 14px;font-size:16px}
-.find button{min-height:44px;padding:0 6px;color:var(--accent)}
+.find button{min-height:44px;padding:0 6px;color:var(--atext)}
 #list{padding:0 8px 24px}
 #list button{display:flex;gap:12px;align-items:center;width:100%;min-height:50px;padding:9px 10px;border-radius:10px;text-align:start}
 #list button[aria-current=true]{background:var(--box)}
@@ -75,8 +90,9 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <h1 class="sr">DCA hesaplayıcı</h1>
 <section aria-label="Sonuç">
   <div class="top">
-    <button type="button" id="pick" aria-haspopup="dialog"><span id="lg" hidden></span><b id="tk">DCA</b><span id="nm">hesaplayıcı</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="#ff9f45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></button>
+    <button type="button" id="pick" aria-haspopup="dialog"><span id="lg" hidden></span><b id="tk">DCA</b><span id="nm">hesaplayıcı</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></button>
     <span id="fresh"><i></i><span>yükleniyor</span></span>
+    <button type="button" id="mode"><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.300A8.300 8.300 0 0 1 9.700 4a8.300 8.300 0 1 0 10.300 10.300z"/></svg></button>
   </div>
   <div id="val">…</div>
   <div class="sum"><span id="pl"></span><span id="inv"></span></div>
@@ -172,7 +188,7 @@ const TINT=['#7a4b9e','#2f6f8f','#8f4a2f','#3b7a57','#8a3b62','#4a5aa8'];
 function logo(a){
   const e=document.createElement('span'),id=a.f.slice(4);e.className='lg';e.setAttribute('aria-hidden','true');
   const letters=()=>{let h=0;for(const x of a.t)h=h*31+x.charCodeAt(0)>>>0;e.textContent=a.t.slice(0,2);e.style.background=TINT[h%6]};
-  if(a.c==='commodity'){if(ICO[a.t])e.innerHTML=ICO[a.t];else letters();return e}
+  if(a.c==='commodity'){if(ICO[a.t]){e.innerHTML=ICO[a.t];e.style.background='#28182f'}else letters();return e}
   const cr=a.c==='crypto',u=cr?/^\d+$/.test(id)&&'https://s2.coinmarketcap.com/static/img/coins/64x64/'+id+'.png':Object.hasOwn(DOM,a.t)&&'https://cdn.tickerlogos.com/'+DOM[a.t];
   if(cr)e.classList.add('r');
   if(!u){letters();return e}
@@ -268,13 +284,13 @@ let geo=null,noDraw=false,ptr=false;
 function draw(){
   if(noDraw)return;
   svg.textContent='';geo=null;const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
-  if(!last){svg.append(el('path',{d:`M0 ${H-3}L${W} ${H-3}`,stroke:'#a892c0','stroke-width':1.5,'stroke-dasharray':'5 5'}));return}
+  if(!last){svg.append(el('path',{d:`M0 ${H-3}L${W} ${H-3}`,stroke:'var(--dim)','stroke-width':1.5,'stroke-dasharray':'5 5'}));return}
   const P=last.pts,step=Math.max(1,Math.floor(P.length/600)),S=P.filter((_,i)=>i%step===0||i===P.length-1);
   const x0=S[0][0],x1=Math.max(S[S.length-1][0],x0+1),top=Math.max(...S.map(q=>Math.max(q[1],q[2])))||1;
   const X=v=>(v-x0)/(x1-x0)*W,Y=v=>H-3-v/top*(H-10);
   const path=j=>S.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[j]).toFixed(1)).join('');
-  const g=el('g',{visibility:'hidden'});g.append(el('line',{y1:0,y2:H,stroke:'#cdbfd8','stroke-dasharray':'3 3'}),el('circle',{r:5,fill:'#ff9f45',stroke:'#1a0f1f','stroke-width':2}));
-  svg.append(el('path',{d:path(2)+`L${W} ${H}L0 ${H}Z`,fill:'#33201f'}),el('path',{d:path(1),fill:'none',stroke:'#a892c0','stroke-width':1.5,'stroke-dasharray':'5 5'}),el('path',{d:path(2),fill:'none',stroke:'#ff9f45','stroke-width':2.5,'stroke-linejoin':'round'}),g);
+  const g=el('g',{visibility:'hidden'});g.append(el('line',{y1:0,y2:H,stroke:'var(--mute)','stroke-dasharray':'3 3'}),el('circle',{r:5,fill:'var(--line)',stroke:'var(--bg)','stroke-width':2}));
+  svg.append(el('path',{d:path(2)+`L${W} ${H}L0 ${H}Z`,fill:'var(--area)'}),el('path',{d:path(1),fill:'none',stroke:'var(--dim)','stroke-width':1.5,'stroke-dasharray':'5 5'}),el('path',{d:path(2),fill:'none',stroke:'var(--line)','stroke-width':2.5,'stroke-linejoin':'round'}),g);
   geo={S,X,Y,x0,x1,W,g};
 }
 function hover(e){
