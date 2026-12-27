@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117">
 <meta name="description" content="Binance canlı fiyatlarıyla portföy değeri ve hedef hesabı">
-<meta name="app-version" content="2026.12.28-010226">
+<meta name="app-version" content="2026.12.28-013139">
 <title>Kripto</title>
 <script>
 /* Görünüm: renk, sayfa çizilmeden önce seçilir (açılışta yanlış renk parlamasın). koyu | acik | sistem */
@@ -109,7 +109,7 @@ b{font-weight:600;color:var(--ink)}
 :root[data-tasarim=menu] .mh>span{display:flex;justify-content:space-between;gap:10px}:root[data-tasarim=menu] .mh b{color:var(--on-i);white-space:nowrap}:root[data-tasarim=menu] .mh.yok{color:var(--on-i)}:root[data-tasarim=menu] .mh.yok .bar,:root[data-tasarim=menu] .mh2:has(.yok){display:none}:root[data-tasarim=menu] .mh .bar{display:block;height:8px;border-radius:9px;background:var(--line);margin-top:11px;overflow:hidden}:root[data-tasarim=menu] .bar i{display:block;height:100%;width:0;background:var(--on-l);border-radius:9px;transition:width .4s}
 :root[data-tasarim=menu] #holds{margin-top:12px}:root[data-tasarim=menu] .hold{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1px 10px;margin:0 0 10px;padding:13px 17px 13px 68px;background:var(--bg);border:1px solid transparent;border-radius:22px;cursor:pointer}:root[data-tasarim=menu] #holds .hold:last-child{margin-bottom:0}
 :root[data-tasarim=menu] .r1,:root[data-tasarim=menu] .r2{display:contents}:root[data-tasarim=menu] .r2>span:not(.my){display:none}:root[data-tasarim=menu] .badge{grid-area:1/1;display:block;padding:0;border:0;background:none;color:var(--ink);font-size:15px;font-weight:600;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}:root[data-tasarim=menu] .badge .lg{position:absolute;left:17px;top:50%;width:38px;height:38px;margin:-19px 0 0}
-:root[data-tasarim=menu] .qw{grid-area:2/1;display:flex;align-items:baseline;position:relative;font-size:13px;line-height:1.55;color:var(--mut);white-space:nowrap}:root[data-tasarim=menu] .hold:focus-within{border-color:var(--focus)}:root[data-tasarim=menu] .q{position:absolute;inset:-4px 0;height:calc(100% + 8px);opacity:0;pointer-events:none;font-size:16px;font-weight:600;padding:0}:root[data-tasarim=menu] .qw:focus-within .q{opacity:1;pointer-events:auto}:root[data-tasarim=menu] .qw:focus-within .qf{visibility:hidden}:root[data-tasarim=menu] .qf{overflow:hidden;text-overflow:ellipsis}:root[data-tasarim=menu] .qf.yaz{color:var(--on-i);font-weight:600}
+:root[data-tasarim=menu] .qw{grid-area:2/1;display:flex;align-items:baseline;position:relative;font-size:13px;line-height:1.55;color:var(--mut);white-space:nowrap}:root[data-tasarim=menu] .hold:focus-within{border-color:var(--focus)}:root[data-tasarim=menu] .q{position:absolute;inset:-4px 0;height:calc(100% + 8px);opacity:0;pointer-events:none;font-size:16px;font-weight:600;padding:0}:root[data-tasarim=menu] .qw:focus-within .q{opacity:1;pointer-events:auto}:root[data-tasarim=menu] .qw:focus-within .qf{visibility:hidden}:root[data-tasarim=menu] .qf{display:flex;flex-wrap:wrap;height:1.55em;overflow:hidden}:root[data-tasarim=menu] .qf>span:first-child{overflow:hidden;text-overflow:ellipsis}:root[data-tasarim=menu] .qf.yaz{color:var(--on-i);font-weight:600}
 :root[data-tasarim=menu] .mv{grid-area:1/2;text-align:right;font-size:15px;line-height:1.5;color:var(--ink)}:root[data-tasarim=menu] .m24{grid-area:2/2;text-align:right;font-size:13px;line-height:1.55;font-weight:600}
 :root[data-tasarim=menu] .sw.yeni,:root[data-tasarim=menu] .sw.wek{min-height:52px;margin:10px 0 0;background:var(--bg);border:0;border-radius:22px;font-size:14.5px;font-weight:600;color:var(--on-i)}:root[data-tasarim=menu] .sw.dolu{background:var(--on-l);color:#fff;font-size:15.5px}
 :root[data-tasarim=menu] .empty{background:var(--bg);border-radius:22px;border-color:var(--line2);font-size:13.5px}
@@ -117,9 +117,12 @@ b{font-weight:600;color:var(--ink)}
 :root[data-tasarim=menu] .units{gap:10px}:root[data-tasarim=menu] .units .box{background:var(--bg);border:1px solid transparent;border-radius:22px;padding:14px 16px}:root[data-tasarim=menu] .units .lab{font-size:14px;font-weight:600;color:var(--mut)}:root[data-tasarim=menu] .units .lg{width:28px;height:28px;margin-right:9px}:root[data-tasarim=menu] .units .val{font-size:19px;font-weight:600;letter-spacing:-.01em;margin-top:8px;color:var(--ink)}
 :root[data-tasarim=menu] .tw{margin-top:12px;background:var(--bg);border:0;border-radius:22px;padding:0 16px;overflow:hidden}:root[data-tasarim=menu] table,:root[data-tasarim=menu] tbody{display:block}:root[data-tasarim=menu] tbody tr{display:flex;align-items:center;gap:10px;min-height:57px;border-bottom:1px solid var(--line)}:root[data-tasarim=menu] tbody tr:last-child{border-bottom:0}:root[data-tasarim=menu] tbody tr:hover,:root[data-tasarim=menu] tbody tr:active{background:none}:root[data-tasarim=menu] tr.drag,:root[data-tasarim=menu] tr.drag td{background:var(--drag)}
 :root[data-tasarim=menu] td{padding:0;border:0;color:var(--ink);font-size:15px}:root[data-tasarim=menu] td .lg{width:32px;height:32px;margin-right:11px;vertical-align:middle}:root[data-tasarim=menu] tbody tr.in td:first-child b{color:var(--ink)}
-:root[data-tasarim=menu] #tb100 td:nth-child(1){flex:1;font-size:15.5px}:root[data-tasarim=menu] #tb100 td:nth-child(2){color:var(--mut)}:root[data-tasarim=menu] #tb100 td:nth-child(3),:root[data-tasarim=menu] #tb100 small,:root[data-tasarim=menu] #tbTop td:nth-child(5){display:none}:root[data-tasarim=menu] #tb100 td:nth-child(4){position:relative;min-width:98px;padding-left:20px;text-align:right}:root[data-tasarim=menu] #tb100 td:nth-child(4) b{color:var(--on-i)}:root[data-tasarim=menu] #tb100 td:nth-child(4):before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3.5px;border:solid var(--mut);border-width:1.8px 1.8px 0 0;transform:rotate(45deg)}
-:root[data-tasarim=menu] #tb100 tr.uz{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-content:center;padding-left:43px}:root[data-tasarim=menu] #tb100 tr.uz td:nth-child(1){grid-area:1/1;line-height:1.4}:root[data-tasarim=menu] #tb100 tr.uz td:nth-child(2){grid-area:2/1;font-size:13px;line-height:1.4}:root[data-tasarim=menu] #tb100 tr.uz .lg{position:absolute;left:0;top:50%;margin:-16px 0 0}:root[data-tasarim=menu] #tb100 tr.uz td:nth-child(4){grid-area:1/2/3/3;align-self:center}
-:root[data-tasarim=menu] #tbTop tr{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:0 8px;align-content:center}:root[data-tasarim=menu] #tbTop td:nth-child(1){grid-area:1/1/3/2;font-size:13px}:root[data-tasarim=menu] #tbTop td:nth-child(2){grid-area:1/2/3/3;font-size:15.5px;overflow:hidden;text-overflow:ellipsis}:root[data-tasarim=menu] #tbTop td:nth-child(3){grid-area:1/3;text-align:right;font-weight:600;line-height:1.35}:root[data-tasarim=menu] #tbTop td:nth-child(4){grid-area:2/3;text-align:right;font-size:13px;line-height:1.35;color:var(--mut);white-space:nowrap}:root[data-tasarim=menu] #tbTop td:nth-child(4):before{content:"= "}:root[data-tasarim=menu] #tbTop td:nth-child(4) b{font-weight:500;color:inherit}:root[data-tasarim=menu] .sifir #tbTop td:nth-child(4){display:none}:root[data-tasarim=menu] .sifir #tbTop td:nth-child(3){grid-row:1/3}
+:root[data-tasarim=menu] .lb{display:flex;justify-content:space-between;gap:10px;margin:18px 16px 0;font-size:13px;font-weight:600;color:var(--mut)}:root[data-tasarim=menu] .lb+.tw{margin-top:8px}
+:root[data-tasarim=menu] #tb100 tr{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-content:center;min-height:62px;padding-left:43px}:root[data-tasarim=menu] #tb100 tr .lg,:root[data-tasarim=menu] #tbTop td .lg{position:absolute;top:50%;margin:-16px 0 0}:root[data-tasarim=menu] #tb100 tr .lg{left:0}
+:root[data-tasarim=menu] #tb100 td:nth-child(1){grid-area:1/1;line-height:1.4}:root[data-tasarim=menu] #tb100 td:nth-child(2){grid-area:2/1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;line-height:1.45;color:var(--mut)}:root[data-tasarim=menu] #tb100 td:nth-child(3){grid-area:2/2}:root[data-tasarim=menu] #tb100 td:nth-child(4){grid-area:1/2;text-align:right;line-height:1.4}:root[data-tasarim=menu] #tb100 td:nth-child(4) b,:root[data-tasarim=menu] #tbTop td:nth-child(5) b{color:var(--on-i);font-weight:600}:root[data-tasarim=menu] #tb100 small{display:none}
+:root[data-tasarim=menu] #tbTop tr{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:0 8px;align-content:center;min-height:62px}:root[data-tasarim=menu] #tbTop td:nth-child(1){grid-area:1/1/3/2;font-size:13px}:root[data-tasarim=menu] #tbTop td .lg{left:32px}
+:root[data-tasarim=menu] #tbTop td:nth-child(2){grid-area:1/2;padding-left:43px;line-height:1.4;font-size:15.5px;overflow:hidden;text-overflow:ellipsis}:root[data-tasarim=menu] #tbTop td:nth-child(3){grid-area:2/2;padding-left:43px;font-size:13px;line-height:1.45;color:var(--mut);white-space:nowrap}:root[data-tasarim=menu] #tbTop td:nth-child(5){grid-area:1/3;text-align:right;line-height:1.4;font-size:15px}:root[data-tasarim=menu] #tbTop small{display:none}:root[data-tasarim=menu] #tbTop td:nth-child(4){grid-area:2/3}:root[data-tasarim=menu] #tb100 td:nth-child(3),:root[data-tasarim=menu] #tbTop td:nth-child(4){text-align:right;font-size:13px;line-height:1.45;color:var(--mut);white-space:nowrap}:root[data-tasarim=menu] #tb100 td:nth-child(3):before,:root[data-tasarim=menu] #tbTop td:nth-child(4):before{content:"= "}:root[data-tasarim=menu] #tb100 td:nth-child(3) b,:root[data-tasarim=menu] #tbTop td:nth-child(4) b{font-weight:500;color:inherit}
+:root[data-tasarim=menu] .sifir #tb100 td:nth-child(3),:root[data-tasarim=menu] .sifir #tbTop td:nth-child(4),:root[data-tasarim=menu] .hyok #tb100 td:nth-child(4),:root[data-tasarim=menu] .hyok #tbTop td:nth-child(5),:root[data-tasarim=menu] .hyok .lb span+span{display:none}
 :root[data-tasarim=menu] .ara{display:block;width:100%;height:50px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid transparent;border-radius:22px;padding:0 17px;outline:0;-webkit-appearance:none;appearance:none}:root[data-tasarim=menu] .ara:focus{border-color:var(--focus)}:root[data-tasarim=menu] .ara::placeholder{color:var(--ph)}
 :root[data-tasarim=menu][data-sayfa=w] #bol-w{display:flex;flex-direction:column}:root[data-tasarim=menu] .foot{flex-wrap:wrap;order:9;margin:18px 6px 0}:root[data-tasarim=menu] .units .hint{margin:0 6px 4px!important}:root[data-tasarim=menu] .wrap:after{content:"";position:fixed;z-index:39;left:0;right:0;bottom:0;height:calc(92px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--zem) 62%);pointer-events:none}:root[data-tasarim=menu] .card>.hint{margin:12px 6px 0;font-size:13px}:root[data-tasarim=menu] #wBos{background:var(--bg);border-radius:22px;margin:12px 0 0;padding:16px 18px;font-size:14px}
 :root[data-tasarim=menu] .mm{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:568px;height:76px;display:grid;grid-template-columns:repeat(4,1fr);padding:0 8px;border-radius:38px;background:var(--mz);box-shadow:var(--mg)}
@@ -262,6 +265,7 @@ td small{display:block;color:var(--amber);font-size:11px;margin-top:2px}
 <div class="hpan"><span class="hlg" id="hLogo"></span><h2><span data-hk>Hedef</span> <span class="hsub">için gereken fiyat</span></h2><button class="sw ekle" id="hdfBtn2" type="button" aria-haspopup="dialog">Hedef ✎</button></div>
 <p class="hint ky">Basılı tutup sürükle → yerini değiştir · basılı tut, bırak → sil</p>
 <p class="hint" id="wBos" hidden>Henüz coin yok. “+ Coin ekle”ye bas, hedef fiyatını görmek istediğin coini seç.</p>
+<div class="my lb"><span>Coin · şimdi</span><span><span data-hk>100k</span> için gereken fiyat</span></div>
 <div class="tw" id="wTw"><table>
 <thead><tr><th>Coin</th><th>Şimdi $</th><th>Portföy = adet</th><th><span data-hf>Hedef</span> fiyat</th></tr></thead>
 <tbody id="tb100"></tbody>
@@ -274,10 +278,11 @@ td small{display:block;color:var(--amber);font-size:11px;margin-top:2px}
 <section class="card" data-b="t" id="bol-t">
 <div class="ach" role="heading" aria-level="2"><button class="ac" id="ac-t" type="button" aria-expanded="false" aria-controls="bol-t"><span><strong>İlk 100 coin karşılığı</strong></span><b id="acn-t"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
 <style>.boxed{border:1px solid var(--line);border-radius:12px}.boxed tbody tr:last-child td{border-bottom:0}</style>
-<div class="my ba"><h2>İlk 100</h2><p id="mAltT">Coine bas, cüzdanına eklensin</p></div>
+<div class="my ba"><h2>İlk 100</h2><p id="mAltT">Coine bas, nereye ekleneceğini seç</p></div>
 <input class="my ara" id="mAra" type="search" autocomplete="off" enterkeyhint="search" placeholder="Coin ara" aria-label="Coin ara">
 <h2>İlk 100 coin karşılığı</h2>
 <p class="hint" id="topMsg">CoinMarketCap sırası, stabil coinler hariç · coin’e bas → adetlere eklenir · basılı tut → hedef listesine ya da birimlere ekle</p>
+<div class="my lb"><span>Coin · şimdi</span><span><span data-hk>100k</span> için gereken fiyat</span></div>
 <div class="tw boxed"><table>
 <thead><tr><th>#</th><th>Coin</th><th>Fiyat $</th><th>Portföy = adet</th><th><span data-hf>Hedef</span> fiyat</th></tr></thead>
 <tbody id="tbTop"></tbody>
@@ -729,7 +734,7 @@ for (const k of BOL) $('ac-' + k).addEventListener('click', () => acAyarla(k, !a
 // ---- mevcut adet kartları ----
 function card(h){
   return `<div class="box hold" data-s="${esc(h.s)}">
-<div class="r1"><span class="qw"><span class="my qf" data-k="qf"></span><input class="q" id="q-${esc(h.s)}" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="adet yaz" aria-label="${esc(h.s)} adedi" value="${esc(h.q)}"></span><span class="badge" style="--h:${hue(h.s)}">${logoImg(h.s)}${esc(h.s)}</span></div>
+<div class="r1"><span class="qw"><span class="my qf"><span data-k="qf"></span><span data-k="qp"></span></span><input class="q" id="q-${esc(h.s)}" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="adet yaz" aria-label="${esc(h.s)} adedi" value="${esc(h.q)}"></span><span class="badge" style="--h:${hue(h.s)}">${logoImg(h.s)}${esc(h.s)}</span></div>
 <div class="r2"><span>fiyat <b data-k="p">—</b></span><span><b data-k="u">—</b> USDT</span><b class="my mv" data-k="mv">—</b><span class="my m24" data-k="m24"></span></div></div>`;
 }
 const GSVG = '<svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
@@ -788,7 +793,6 @@ function rows(tb, items){
 }
 function cells(s, p, t, m){
   const a = p && t > 0 ? t / p : null, n = p && m ? p * m : null;
-  if (gizli()) return [p ? fp(p) + ' $' : '—', a != null ? '<b>•••</b>' : '—', n ? '<b>•••</b>' : '—'];
   return [
     p ? fp(p) + ' $' : '—',
     a != null ? `<b>${fa(a, s)}</b> <span class="u">${esc(s)}</span>` : '—',
@@ -796,22 +800,22 @@ function cells(s, p, t, m){
   ];
 }
 
-// ---- menülü tasarımın kendi yazıları (gizliyken bakiyeyi belli eden hiçbir sayı yazılmaz) ----
+// ---- menülü tasarımın kendi yazıları (göz kapalıyken yalnız Cüzdan sayfasındaki para tutarları gizlenir) ----
 function menuCiz(t, have, hu, m, hc, prev, cur){
   const gz = gizli(), bos = have && t === 0, tl = tryR && !bos ? t * tryR : null;
   const top_ = bos ? '—' : gz ? '••••••' : loc(t, 2, 2) + ' $'; setT('mTop', top_); $('mTop').classList.toggle('uz', top_.length > 14);
   setT('mTry', (tl == null ? '—' : gz ? '••••••' : loc(tl, tl < 1000 ? 2 : 0, tl < 1000 ? 2 : 0)) + ' TRY');
   const c = prev > 0 ? (cur / prev - 1) * 100 : null; $('mChg').className = c == null ? '' : c >= 0 ? 'up' : 'dn';
-  $('mNok').hidden = c == null; setT('mChg', c == null ? '' : `${c >= 0 ? '▲ +' : '▼ −'}${loc(Math.abs(c), 2, 2)} % bugün`);
-  const y = hu && !bos ? t / hu * 100 : null, yz = !HEDEF ? '' : y == null ? '—' : gz ? '•••' : '% ' + loc(y, 0, y < 1 && y > 0 ? 2 : 1);
+  $('mNok').hidden = c == null; setT('mChg', c == null ? '' : `${c >= 0 ? '▲ +' : '▼ −'}${gz ? '' : loc(Math.abs(cur - prev), 2, 2) + ' $ '}${gz ? '' : '('}${gz ? '' : c >= 0 ? '+' : '−'}${loc(Math.abs(c), 2, 2)} %${gz ? ' bugün' : ')'}`);
+  const y = hu && !bos ? t / hu * 100 : null, yz = !HEDEF ? '' : y == null ? '—' : '% ' + loc(y, 0, y < 1 && y > 0 ? 2 : 1);
   for (const x of ['', '2']){
     $('mHed' + x).classList.toggle('yok', !HEDEF);
     setT('mHdf' + x, !HEDEF ? 'Hedef seç' : (x ? '' : 'Hedef ') + $('hdf').textContent + (x && hc && hu ? ' ≈ ' + loc(hu, 0, 0) + ' $' : '')); setT('mYuz' + x, yz);
-    $('mBar' + x).style.width = y == null || gz ? '0' : Math.min(100, y) + '%';
+    $('mBar' + x).style.width = y == null ? '0' : Math.min(100, y) + '%';
   }
-  setT('mAltU', gz ? 'Bakiyen kaç coin eder' : bos || !(t > 0) ? 'Cüzdanındaki para kaç coin eder' : loc(t, 2, 2) + ' $ kaç coin eder');
-  setT('mAltW', !HEDEF ? 'Önce hedefini seç' : !have ? 'Önce cüzdanına coin ekle' : m == null ? 'Hesaplanıyor…' : m <= 1 ? 'Hedefine ulaştın ✓' : gz ? 'Hedefe varınca coin fiyatları' : loc(m, 2, 2) + ' kat artması gerek');
-  $('bol-t').classList.toggle('sifir', gz || !(t > 0));
+  setT('mAltU', bos || !(t > 0) ? 'Cüzdanındaki para kaç coin eder' : loc(t, 2, 2) + ' $ kaç coin eder');
+  setT('mAltW', !HEDEF ? 'Önce hedefini seç' : !have ? 'Önce cüzdanına coin ekle' : m == null ? 'Hesaplanıyor…' : m <= 1 ? 'Hedefine ulaştın ✓' : loc(m, 2, 2) + ' kat (' + pct(m) + ') artması gerek');
+  for (const k of ['bol-w', 'bol-t']){ $(k).classList.toggle('hyok', !HEDEF); $(k).classList.toggle('sifir', !(t > 0)); }
   if (menuMu()) $('wEkle').hidden = false;
 }
 // İlk 100'de arama
@@ -872,7 +876,7 @@ function render(){
     const u = el.dataset.u; let v = null;
     if (u === 'USDT') v = t; else if (u === 'TRY') v = tryR ? t * tryR : null; else { const p = price(u); v = p ? t / p : null; }
     let txt = (v == null || (have && t === 0) ? '—' : (u === 'USDT' || u === 'TRY' ? loc(v, 2, 2) : fa(v, u))) + ' ' + u;
-    if (menuMu()) txt = gizli() && v != null && !(have && t === 0) ? '•••' : txt.slice(0, -u.length - 1);
+    if (menuMu()) txt = txt.slice(0, -u.length - 1);
     if (el.textContent !== txt) el.textContent = txt;
   }
 
@@ -883,12 +887,11 @@ function render(){
     setK(el, 'p', p ? fp(p) + ' $' : '—');
     setK(el, 'u', p && q ? loc(p * q, 2, 2) : '—');
     const o = openP(h.s), c = p && o ? (p / o - 1) * 100 : null, gz = gizli(), qf = el.querySelector('.qf'), m24 = el.querySelector('.m24');
-    setK(el, 'mv', p && q ? (gz ? '••••' : loc(p * q, 2, 2) + ' $') : '—'); setK(el, 'qf', q > 0 ? (gz ? '•••' : loc(q, 0, 8)) + ' adet' : 'adet yaz'); qf.classList.toggle('yaz', !(q > 0));
+    setK(el, 'mv', p && q ? (gz ? '••••' : loc(p * q, 2, 2) + ' $') : '—'); setK(el, 'qf', q > 0 ? loc(q, 0, 8) + ' adet' : 'adet yaz'); setK(el, 'qp', q > 0 && p ? '\u00a0· ' + fp(p) + ' $' : ''); qf.classList.toggle('yaz', !(q > 0));
     setK(el, 'm24', c == null ? '' : (c >= 0 ? '+' : '−') + loc(Math.abs(c), 2, 2) + ' %'); m24.className = 'my m24 ' + (c == null ? '' : c >= 0 ? 'up' : 'dn');
   }
 
   if (!drag || drag.kind !== 'w') rows($('tb100'), LST.w.map(s => ({s, id: cgId(s), c: [`${logoImg(s)}<b>${esc(s)}</b>`, ...cells(s, price(s), t, m)]})));
-  if (menuMu()) for (const tr of $('tb100').rows) tr.classList.toggle('uz', innerWidth < 375 || (tr.cells[1].textContent + (tr.cells[3].querySelector('b')?.textContent || '') + tr.dataset.s).length > 27);
 
   rows($('tbTop'), top.map((c, i) => ({s: c.s, id: c.id,
     c: [`<span class="u">${c.r || i + 1}</span>`, `${logoImg(c.s, c.img)}<b>${esc(c.s)}</b>`, ...cells(c.s, bp[c.s] ?? c.p, t, m)]})));
@@ -1066,24 +1069,24 @@ async function cgPrices(){
 
 // ---- olaylar ----
 const hb = $('holds');
+// "100.000" → 100000 (nokta binlik ayraç, küsurat virgülle ya da "0.5" gibi). Yalnız yazılırken uygulanır, eski kayıtlar değişmez
+const binlik = v => { const x = String(v).trim().replace(/\s/g, ''); return /^[1-9]\d{0,2}(\.\d{3})+$/.test(x) ? x.replace(/\./g, '') : v; };
 hb.addEventListener('input', e => {
   const el = e.target.closest('.hold'); if (!el) return;
   const h = holds.find(x => x.s === el.dataset.s); if (!h) return;
-  h.q = e.target.value; save(); req();
+  h.q = binlik(e.target.value); el.dataset.yaz = '1'; save(); req();
 });
 hb.addEventListener('focusout', e => {
   const el = e.target.closest('.hold');
-  if (el && num(e.target.value) === 0) drop(el);
+  if (el && num(e.target.value) === 0) return drop(el);
+  if (el && el.dataset.yaz){ delete el.dataset.yaz; const h = holds.find(x => x.s === el.dataset.s); if (h && e.target.value !== h.q) e.target.value = h.q; }
 });
 hb.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.q')) e.target.blur(); });
-// menülü tasarım: karta basınca adet yazılır; gizliyken önce göz açılır
-const gzKapali = h => gizli() && h && num(h.q) > 0;
+// menülü tasarım: karta basınca adet yazılır
 hb.addEventListener('click', e => {
   const el = e.target.closest('.hold'); if (!el || !menuMu() || e.target.matches('.q')) return;
-  if (gzKapali(holds.find(x => x.s === el.dataset.s))) return toast('Adedi değiştirmek için önce göze bas');
   const q = el.querySelector('.q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length);
 });
-hb.addEventListener('focusin', e => { if (e.target.matches('.q') && gzKapali(holds.find(x => x.s === e.target.closest('.hold').dataset.s))){ e.target.blur(); toast('Adedi değiştirmek için önce göze bas'); } });
 $('goz').addEventListener('click', () => { GIZLI = !GIZLI; store(GZKEY, GIZLI); gozGoster(); render(); mirror(); });
 $('mm').addEventListener('click', e => { const b = e.target.closest('[data-sy]'); if (b) sayfaAc(b.dataset.sy); });
 $('mHed').addEventListener('click', () => HEDEF ? sayfaAc('w') : secAc('hedef', 'mHed')); $('mHed2').addEventListener('click', () => secAc('hedef', 'mHed2'));
@@ -1269,7 +1272,9 @@ function dragMove(x, y){
   if (!drag){ if (Math.hypot(x - lpStart.x, y - lpStart.y) < 8) return; drag = armed; dragLoop(); }
   dragOver(x, y);
 }
+const altBos = () => menuMu() ? innerHeight - $('mm').getBoundingClientRect().top : 0;   // alt menünün kapladığı yer
 function dragOver(x, y){
+  const alt = altBos(); if (alt) y = Math.min(y, innerHeight - alt - 6);
   const t = document.elementFromPoint(x, y)?.closest(drag.item);
   if (!t || t === drag.el || t.parentElement !== drag.el.parentElement) return;
   const all = [...t.parentElement.children];
@@ -1280,7 +1285,7 @@ function dragLoop(){                                  // kenara yaklaşınca say
   const step = () => {
     if (!drag) return;
     if (lastPt){
-      const m = 70, y = lastPt.y, v = y < m ? -(m - y) / 3 : y > innerHeight - m ? (y - innerHeight + m) / 3 : 0;
+      const m = 70, y = lastPt.y, a = altBos(), h = innerHeight - (a ? a + 34 : m), v = y < m ? -(m - y) / 3 : y > h ? Math.min(22, (y - h) / 3) : 0;
       if (v){ scrollBy(0, v); dragOver(lastPt.x, lastPt.y); }
     }
     dragRAF = requestAnimationFrame(step);
@@ -1336,24 +1341,26 @@ document.addEventListener('contextmenu', e => {
 // basılı tutmanın ardından gelen dokunuş bir şey eklemesin / pencereyi kapatmasın
 document.addEventListener('click', e => { if (lpFired){ lpFired = false; e.stopPropagation(); e.preventDefault(); } }, true);
 
-function openAct(el){
+function openAct(el, sor){                            // sor: menülü tasarımda satıra dokununca “Nereye eklensin?”
   let s, kind;
   if (el.matches('#units .box')){ s = el.dataset.unit; kind = 'u'; }
   else if (el.matches('#holds .hold')){ s = el.dataset.s; kind = 'h'; }
   else if (el.closest('#tb100')){ s = el.dataset.s; kind = 'w'; }
   else { s = el.dataset.s; kind = 't'; }
+  if (sor) kind = 't';
   act = {s, kind, id: el.dataset.id || null};
   clearTimeout(toastT); $('toast').hidden = true;      // bildirim pencerenin düğmelerini örtmesin
   $('actT').textContent = s;
   let btns;
   if (kind === 't'){
     $('actSub').textContent = 'Nereye eklensin?';
-    btns = [['h', 'Mevcut adetlere ekle', 'Mevcut adetlerde var', holds.some(x => x.s === s)],
+    const var_ = holds.some(x => x.s === s);
+    btns = [menuMu() ? ['h', var_ ? 'Cüzdandaki adedini değiştir' : 'Cüzdana ekle', '', false] : ['h', 'Mevcut adetlere ekle', 'Mevcut adetlerde var', var_],
             ['w', 'Hedef listesine ekle', 'Hedef listesinde var', LST.w.includes(s)],
             ['u', 'Birimlere ekle', 'Birimlerde var', LST.u.includes(s)]]
       .map(([k, t, done, has]) => `<button class="sw" type="button" data-add="${k}"${has ? ' disabled' : ''}>${has ? '✓ ' + done : t}</button>`).join('');
   } else {
-    $('actSub').textContent = {u: 'Portföy diğer birimlerde', h: PF.p[PF.a].n + ' · mevcut adetler', w: hKisa() + ' için gereken fiyat'}[kind];
+    $('actSub').textContent = {u: 'Portföy diğer birimlerde', h: PF.p[PF.a].n + (menuMu() ? '' : ' · mevcut adetler'), w: hKisa() + ' için gereken fiyat'}[kind];
     btns = `<button class="sw del" type="button" data-del="${kind}">Sil</button>`;
   }
   $('actBtns').innerHTML = btns + '<button class="sw" type="button" data-aclose>Vazgeç</button>';
@@ -1404,7 +1411,7 @@ function secNot(){
   if (!m){ n.className = 'msg'; n.textContent = 'Ulaşmak istediğin miktarı yaz.'; return; }
   const hu = hUsd(h), t = sum(holds);
   n.className = 'msg'; n.textContent = (secB === 'USD' ? loc(m, 0, 2) + ' $' : hSayi(m) + ' ' + secB + (hu ? ' ≈ ' + loc(hu, 0, 0) + ' $' : ''))
-    + (hu && t > 0 && !gizli() ? (hu > t ? ' · portföyünün ' + loc(hu / t, 2, 2) + ' katı' : ' · portföyün bunu zaten geçti') : '');
+    + (hu && t > 0 ? (hu > t ? ' · portföyünün ' + loc(hu / t, 2, 2) + ' katı' : ' · portföyün bunu zaten geçti') : '');
 }
 function secAc(tur, kim){
   secTur = tur; secKim = kim; const hd = tur === 'hedef';
@@ -1448,6 +1455,29 @@ $('secOk').addEventListener('click', () => {
   hedefAyarla(h); saveLists(); secKapat(); render(); resub(); cgPrices(); toast('Hedefin kaydedildi ✓');
 });
 
+// ---- geri tuşu: önce açık pencereyi kapatır, sonra Cüzdan'a döner; ikisi de yoksa uygulamadan çıkar ----
+// Her pencere ve her alt sayfa için geçmişe bir adım eklenir, kapanınca o adım geri alınır.
+const PEN = [['act', () => closeAct()], ['sec', () => secKapat()], ['sheet', () => closeSheet()]];
+const katSay = () => PEN.filter(([id]) => !$(id).hidden).length + (menuMu() && document.documentElement.dataset.sayfa !== 'h' ? 1 : 0);
+const katVar = () => (history.state && history.state.kat) || 0;
+let geriBekle = false;
+function katEsle(){
+  if (geriBekle) return;
+  const ist = katSay(); let v = katVar();
+  if (ist < v){ geriBekle = true; setTimeout(() => { if (geriBekle){ geriBekle = false; if (katSay() !== katVar()) katEsle(); } }, 600); return history.go(ist - v); }
+  while (v < ist) history.pushState({kat: ++v}, '');
+}
+try {
+  history.scrollRestoration = 'manual';
+  new MutationObserver(katEsle).observe(document.documentElement, {attributes: true, attributeFilter: ['data-sayfa', 'data-tasarim']});
+  for (const [id] of PEN) new MutationObserver(katEsle).observe($(id), {attributes: true, attributeFilter: ['hidden']});
+  addEventListener('popstate', () => {
+    if (geriBekle){ geriBekle = false; return katEsle(); }
+    for (let n = 0; n < 4 && katSay() > katVar(); n++){ const p = PEN.find(([id]) => !$(id).hidden); if (p) p[1](); else sayfaAc('h'); }
+  });
+  if (katVar()) katEsle();
+} catch(e){}
+
 // ---- listeleri varsayılana döndür ----
 let rstArm = false;
 const RST_TXT = 'Birim ve hedef listelerini varsayılana döndür';
@@ -1467,7 +1497,7 @@ $('rstL').addEventListener('click', () => {
 });
 
 for (const id of ['tb100', 'tbTop']) $(id).addEventListener('click', e => {
-  const tr = e.target.closest('tr[data-s]'); if (tr) add(tr.dataset.s, tr.dataset.id);
+  const tr = e.target.closest('tr[data-s]'); if (tr) menuMu() ? openAct(tr, true) : add(tr.dataset.s, tr.dataset.id);
 });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
@@ -1497,6 +1527,7 @@ async function guncelle(){
     if (n >= 4) return;                                        // aynı sürümü durmadan deneme
     localStorage.setItem(GKEY, JSON.stringify({v, t: Date.now(), n: n + 1}));
     await tazele();
+    if (katVar()){ sayfaAc('h'); await new Promise(r => setTimeout(r, 300)); }   // geçmişte eski sürümün adımı kalmasın
     location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   } catch(_){}
 }
