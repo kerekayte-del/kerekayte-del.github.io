@@ -27,15 +27,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#000;--box:#1c1c1e;--ink:#fff;--mute:#c2c2c7;--dim:#98989d;--edge:transparent;--good:#2fd06e;--bad:#ff8a8a;--tip:#2c2c2e;--on:#000;--accent:#2fd06e;--atext:#2fd06e;--line:#2fd06e;--area:#092a16}
-:root[data-m=light]{color-scheme:light;--bg:#fff;--box:#f0f1f3;--ink:#000;--mute:#48484d;--dim:#6b6b70;--edge:rgba(0,0,0,.13);--good:#007537;--bad:#b3261e;--tip:#111113;--on:#fff;--accent:#00803c;--atext:#007537;--line:#00803c;--area:#e0f0e8}
-:root[data-m=mid]{color-scheme:dark;--bg:#15202b;--box:#22303c;--ink:#fff;--mute:#a9b8c5;--dim:#93a1ae;--edge:transparent;--good:#3ddc7c;--bad:#ff8f8f;--tip:#32465a;--on:#000;--accent:#3ddc7c;--atext:#3ddc7c;--line:#3ddc7c;--area:#1b3e38}
-:root[data-c=mavi]{--accent:#5b9bff;--atext:#5b9bff;--line:#5b9bff;--area:#121f33}
-:root[data-m=light][data-c=mavi]{--accent:#0a5cff;--atext:#0a52e0;--line:#0a5cff;--area:#e2ebff}
-:root[data-m=mid][data-c=mavi]{--accent:#4db2f5;--atext:#4db2f5;--line:#4db2f5;--area:#1e374b}
-:root[data-c=sari]{--accent:#ffd21f;--atext:#ffd21f;--line:#ffd21f;--area:#332a06}
-:root[data-m=mid][data-c=sari]{--area:#3a3c29}
-:root[data-m=light][data-c=sari]{--on:#000;--accent:#ffc400;--atext:#7a5c00;--line:#9a7400;--area:#fff0bf}
+:root{color-scheme:dark;--bg:#000;--box:#1c1c1e;--ink:#fff;--mute:#c2c2c7;--dim:#98989d;--edge:transparent;--good:#2fd06e;--bad:#ff8a8a;--tip:#2c2c2e;--atext:#2fd06e;--line:#2fd06e;--area:#092a16;--accent:#20402e;--on:#6dde9a}
+:root[data-m=light]{color-scheme:light;--bg:#fff;--box:#f0f1f3;--ink:#000;--mute:#48484d;--dim:#6b6b70;--edge:rgba(0,0,0,.13);--good:#007537;--bad:#b3261e;--tip:#111113;--atext:#007537;--line:#00803c;--area:#e0f0e8;--accent:#c0dace;--on:#005226}
+:root[data-m=mid]{color-scheme:dark;--bg:#15202b;--box:#22303c;--ink:#fff;--mute:#a9b8c5;--dim:#93a1ae;--edge:transparent;--good:#3ddc7c;--bad:#ff8f8f;--tip:#32465a;--atext:#3ddc7c;--line:#3ddc7c;--area:#1b3e38;--accent:#275249;--on:#77e6a3}
+:root[data-c=mavi]{--atext:#5b9bff;--line:#5b9bff;--area:#121f33;--accent:#29354b;--on:#8cb9ff}
+:root[data-m=light][data-c=mavi]{--atext:#0a52e0;--line:#0a5cff;--area:#e2ebff;--accent:#c2d3f5;--on:#07399d}
+:root[data-m=mid][data-c=mavi]{--atext:#4db2f5;--line:#4db2f5;--area:#1e374b;--accent:#2b4a61;--on:#82c9f8}
+:root[data-c=sari]{--atext:#ffd21f;--line:#ffd21f;--area:#332a06;--accent:#49401e;--on:#ffe062}
+:root[data-m=mid][data-c=sari]{--area:#3a3c29;--accent:#4e5036;--on:#ffe062}
+:root[data-m=light][data-c=sari]{--atext:#7a5c00;--line:#9a7400;--area:#fff0bf;--accent:#f3e8c2;--on:#554000}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
@@ -96,6 +96,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 #renk{display:flex;justify-content:center;gap:4px;margin-top:8px}
 #renk button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%}#renk i{width:26px;height:26px;border-radius:50%;background:var(--d);outline:2px solid transparent;outline-offset:3px}#renk [aria-pressed=true] i{outline-color:var(--ink)}
 #renk [data-k=yesil]{--d:#2fd06e}#renk [data-k=mavi]{--d:#5b9bff}#renk [data-k=sari]{--d:#ffd21f}
+:root[data-m=mid] #renk [data-k=yesil]{--d:#3ddc7c}:root[data-m=mid] #renk [data-k=mavi]{--d:#4db2f5}
 :root[data-m=light] #renk [data-k=yesil]{--d:#00803c}:root[data-m=light] #renk [data-k=mavi]{--d:#0a5cff}:root[data-m=light] #renk [data-k=sari]{--d:#ffc400}
 .by{margin:0;text-align:center;font-size:13px}.by a{color:var(--mute);display:inline-block;padding:10px}
 </style>
@@ -141,7 +142,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
       <li>BIST: İş Yatırım'ın sermaye artırımı ve temettüye göre düzeltilmiş TL kapanışı. Her günün fiyatı, o gün geçerli TCMB ABD doları döviz satış kuruna bölünerek dolara çevrilir (kur İş Yatırım verisinde birebir yer alır). TCMB kur yayımlamadığı günlerde ve 15:30'dan önce son yayımlanan kur kullanılır. Gün içi fiyat Yahoo Finance'ten alınır. Liste, İş Yatırım'daki piyasa değerine göre en büyük 50 hissedir.</li>
       <li>Emtia: Yahoo Finance, en yakın vadeli işlem sözleşmesinin fiyatı (altın, gümüş, platin, paladyum, bakır, Brent, doğalgaz). Vade değişim günlerinde fiyat sıçrayabilir; örneğin doğalgazda 28–29 Ocak 2026.</li>
       <li>Platin 2010, paladyum 2011 başından başlar; kaynağın daha eski verisinde aylarca boşluk var. Brent'te 14–29 Nisan 2009 kaynakta yok, o günlerde son fiyat geçerlidir.</li>
-      <li>Logolar: kriptoda CoinMarketCap, hisselerde AllInvestView Ticker Logos. Doğru logosu bulunamayan şirkette baş harfler görünür.</li>
+      <li>Logolar: kriptoda CoinMarketCap (ETH: cryptocurrency-icons), hisselerde AllInvestView Ticker Logos. Doğru logosu bulunamayan şirkette baş harfler görünür.</li>
     </ul>
     <h3>Veri düzeltmeleri ve sınırlar</h3>
     <ul>
@@ -201,6 +202,7 @@ const mark=()=>marks.forEach(f=>f());
 
 /* ---- logolar: kripto CoinMarketCap, hisse Ticker Logos (site adresiyle), emtia kendi çizimimiz ---- */
 const DOM=Object.fromEntries('AAPL:apple.com GOOGL:google.com MSFT:microsoft.com NVDA:nvidia.com AMZN:amazon.com SPCX:spacex.com ANT:anthropic.com AVGO:broadcom.com META:meta.com TSM:tsmc.com TSLA:tesla.com LLY:lilly.com SKHY:skhynix.com MU:micron.com V:visa.com JPM:jpmorganchase.com AMD:amd.com JNJ:jnj.com MA:mastercard.com CSCO:cisco.com ASML:asml.com ABBV:abbvie.com PLTR:palantir.com COST:costco.com CVX:chevron.com PANW:paloaltonetworks.com KO:coca-colacompany.com ORCL:oracle.com GE:geaerospace.com MRK:merck.com BAC:bankofamerica.com UNH:unitedhealthgroup.com INTC:intel.com ANET:arista.com NVS:novartis.com AZN:astrazeneca.com SHEL:shell.com HSBC:hsbc.com TMO:thermofisher.com NFLX:netflix.com TXN:ti.com CRWD:crowdstrike.com IBM:ibm.com MS:morganstanley.com CAT:caterpillar.com AMAT:appliedmaterials.com AMGN:amgen.com LRCX:lamresearch.com GS:goldmansachs.com WFC:wellsfargo.com SAP:sap.com TM:global.toyota BABA:alibabagroup.com NVO:novonordisk.com RY:rbc.com LIN:linde.com CRM:salesforce.com ABT:abbott.com MCD:mcdonalds.com PEP:pepsico.com DIS:thewaltdisneycompany.com C:citigroup.com AXP:americanexpress.com KLAC:kla.com ARM:arm.com QCOM:qualcomm.com SCHW:schwab.com TTE:totalenergies.com ISRG:intuitive.com NOW:servicenow.com APP:applovin.com GEV:gevernova.com BHP:bhp.com UBER:uber.com SHOP:shopify.com MUFG:mufg.jp SAN:santander.com T:att.com VZ:verizon.com BA:boeing.com BLK:blackrock.com SNDK:sandisk.com STX:seagate.com WDC:westerndigital.com DELL:dell.com ASELS:aselsan.com.tr QNBTR:qnb.com.tr TUPRS:tupras.com.tr GARAN:garantibbva.com.tr ENKAI:enka.com BIMAS:bim.com.tr THYAO:turkishairlines.com KCHOL:koc.com.tr ISCTR:isbank.com.tr AKBNK:akbank.com YKBNK:yapikredi.com.tr HALKB:halkbank.com.tr VAKBN:vakifbank.com.tr EREGL:erdemir.com.tr CCOLA:cci.com.tr FROTO:fordotosan.com.tr TCELL:turkcell.com.tr SAHOL:sabanci.com ENERY:enerya.com.tr DOCO:doco.com ISDMR:isdemir.com.tr TOASO:tofas.com.tr TTKOM:turktelekom.com.tr AHGAZ:ahlatcidogalgaz.com.tr ASTOR:astoras.com.tr ENJSA:enerjisa.com.tr TAVHL:tavhavalimanlari.com.tr BRSAN:borusanmannesmann.com SISE:sisecam.com.tr GUBRF:gubretas.com.tr MPARK:mlpcare.com PGSUS:flypgs.com OYAKC:oyakcimento.com RYGYO:reysasgyo.com.tr TRGYO:torunlargyo.com.tr QNBFK:qnbfl.com AKSEN:aksaenerji.com.tr ZRGYO:ziraatgyo.com.tr KTLEV:katilimevim.com.tr MGROS:migroskurumsal.com SASA:sasa.com.tr SELEC:selcukecza.com.tr TKFEN:tekfen.com.tr KLNMA:kalkinma.com.tr AGHOL:anadolugrubu.com.tr EKGYO:emlakkonut.com.tr AKFIS:akfeninsaat.com.tr SARKY:sarkuysan.com PETKM:petkim.com.tr OTKAR:otokar.com.tr TSKB:tskb.com.tr ALARK:alarko.com.tr DOHOL:doganholding.com.tr TTRAK:turktraktor.com.tr CIMSA:cimsa.com.tr HEKTS:hektas.com.tr KRDMD:kardemir.com SOKM:sokmarket.com.tr ANSGR:anadolusigorta.com.tr TURSG:turkiyesigorta.com.tr ALBRK:albaraka.com.tr SKBNK:sekerbank.com.tr DSTKF:destekfaktoring.com GENIL:genilac.com.tr ZOREN:zorluenerji.com.tr AYGAZ:aygaz.com.tr BRYAT:borusanyatirim.com LYDHO:lydiaholding.com ECILC:eczacibasi.com.tr NUHCM:nuhcimento.com.tr AKCNS:akcansa.com.tr DOAS:dogusotomotiv.com.tr TABGD:tabgida.com.tr MAGEN:margunenerji.com.tr BTCIM:baticim.com.tr SMRTG:smartsolar.com.tr ODINE:odine.com LOGO:logo.com.tr WMT:corporate.walmart.com XOM:corporate.exxonmobil.com PG:pginvestor.com'.split(' ').map(x=>x.split(':')));
+const OWN={1027:'logo/eth.svg'}; /* ETH: CoinMarketCap'teki gümüş logo yerine mavi olan (cryptocurrency-icons, CC0) */
 const LBG={ISCTR:'#1c2b4a',ABT:'#1c2b4a',WMT:'#0053e2'}; /* açık renkli saydam logolara koyu zemin */
 const ingot=(c,d,t)=>`<svg viewBox="0 0 32 32"><path d="M9.5 8h13L28 24H4z" fill="${c}"/><path d="M9.5 8h13l1 3h-15z" fill="#fff" opacity=".45"/><text x="16" y="21" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="700" fill="${d}">${t}</text></svg>`;
 const ICO={XAU:ingot('#f2c14e','#4a3200','Au'),XAG:ingot('#c9d1d9','#27313b','Ag'),COPPER:ingot('#d9814a','#3d1a06','Cu'),XPT:ingot('#e8edf0','#1f2a33','Pt'),XPD:ingot('#a9b4c4','#141b26','Pd'),
@@ -211,7 +213,7 @@ function logo(a){
   const e=document.createElement('span'),id=a.f.slice(4);e.className='lg';e.setAttribute('aria-hidden','true');
   const letters=()=>{let h=0;for(const x of a.t)h=h*31+x.charCodeAt(0)>>>0;e.textContent=a.t.slice(0,2);e.style.background=TINT[h%6]};
   if(a.c==='commodity'){if(ICO[a.t]){e.innerHTML=ICO[a.t];e.style.background='#2c2c2e'}else letters();return e}
-  const cr=a.c==='crypto',u=cr?/^\d+$/.test(id)&&'https://s2.coinmarketcap.com/static/img/coins/64x64/'+id+'.png':Object.hasOwn(DOM,a.t)&&'https://cdn.tickerlogos.com/'+DOM[a.t];
+  const cr=a.c==='crypto',u=cr?OWN[id]||/^\d+$/.test(id)&&'https://s2.coinmarketcap.com/static/img/coins/64x64/'+id+'.png':Object.hasOwn(DOM,a.t)&&'https://cdn.tickerlogos.com/'+DOM[a.t];
   if(cr)e.classList.add('r');
   if(!u){letters();return e}
   const i=document.createElement('img');i.alt='';i.width=i.height=30;i.loading='lazy';i.decoding='async';
