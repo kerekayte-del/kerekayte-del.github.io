@@ -7,15 +7,16 @@
 <meta name="description" content="Kripto, ABD ve BIST hisseleri ile emtialarda düzenli alım (DCA) yapsaydın bugün ne kadar olurdu?">
 <meta name="theme-color" content="#000000">
 <script>
-{ /* gündüz/gece: elle seçildiyse o, yoksa telefonun ayarı. renk: seçilen, yoksa yeşil. Çizimden önce çalışır ki ekran yanıp sönmesin */
+{ /* gündüz/ara/gece: elle seçildiyse o, yoksa telefonun ayarı (gündüz ya da gece). renk: seçilen, yoksa yeşil. Çizimden önce çalışır ki ekran yanıp sönmesin */
   const q=matchMedia('(prefers-color-scheme: light)'),R=document.documentElement;
+  const TC={light:'#ffffff',mid:'#4a433d',dark:'#000000'},NEXT={light:'mid',mid:'dark',dark:'light'},GO={light:'Ara moda geç',mid:'Gece moduna geç',dark:'Gündüz moduna geç'};
   const get=(k,ok)=>{try{const v=localStorage.getItem(k);return ok.includes(v)?v:''}catch(e){return''}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-  const mode=()=>{const m=R.dataset.m=get('dca-mod',['light','dark'])||(q.matches?'light':'dark');document.querySelector('meta[name=theme-color]').content=m==='light'?'#ffffff':'#000000';
-    const b=document.getElementById('mode');if(b)b.title=b.ariaLabel=m==='light'?'Gece moduna geç':'Gündüz moduna geç';return m};
+  const mode=x=>{const m=R.dataset.m=x||get('dca-mod',['light','mid','dark'])||(q.matches?'light':'dark');document.querySelector('meta[name=theme-color]').content=TC[m];
+    const b=document.getElementById('mode');if(b)b.title=b.ariaLabel=GO[m];return m};
   const color=()=>{const c=R.dataset.c=get('dca-renk',['yesil','mavi','sari'])||'yesil';for(const b of document.querySelectorAll('#renk button'))b.setAttribute('aria-pressed',b.dataset.k===c)};
-  mode();color();q.addEventListener('change',mode);
+  mode();color();q.addEventListener('change',()=>mode());
   document.addEventListener('DOMContentLoaded',()=>{mode();color();
-    document.getElementById('mode').onclick=()=>{const m=R.dataset.m==='light'?'dark':'light';put('dca-mod',m);if(mode()!==m)R.dataset.m=m};
+    document.getElementById('mode').onclick=()=>{const m=NEXT[R.dataset.m];put('dca-mod',m);mode(m)};
     for(const b of document.querySelectorAll('#renk button'))b.onclick=()=>{put('dca-renk',b.dataset.k);color();if(R.dataset.c!==b.dataset.k){R.dataset.c=b.dataset.k;for(const x of document.querySelectorAll('#renk button'))x.setAttribute('aria-pressed',x===b)}}});
 }
 </script>
@@ -28,9 +29,12 @@
 <style>
 :root{color-scheme:dark;--bg:#000;--box:#1c1c1e;--ink:#fff;--mute:#c2c2c7;--dim:#98989d;--edge:transparent;--good:#2fd06e;--bad:#ff8a8a;--tip:#2c2c2e;--on:#000;--accent:#2fd06e;--atext:#2fd06e;--line:#2fd06e;--area:#092a16}
 :root[data-m=light]{color-scheme:light;--bg:#fff;--box:#f0f1f3;--ink:#000;--mute:#48484d;--dim:#6b6b70;--edge:rgba(0,0,0,.13);--good:#007537;--bad:#b3261e;--tip:#111113;--on:#fff;--accent:#00803c;--atext:#007537;--line:#00803c;--area:#e0f0e8}
+:root[data-m=mid]{color-scheme:dark;--bg:#4a433d;--box:#5d554d;--ink:#fff;--mute:#e6dfd6;--dim:#d2ccc4;--edge:transparent;--good:#3ddc7c;--bad:#ffa8a8;--tip:#2b2622;--on:#000;--accent:#3ddc7c;--atext:#3ddc7c;--line:#3ddc7c;--area:#485b47}
 :root[data-c=mavi]{--accent:#5b9bff;--atext:#5b9bff;--line:#5b9bff;--area:#121f33}
 :root[data-m=light][data-c=mavi]{--accent:#0a5cff;--atext:#0a52e0;--line:#0a5cff;--area:#e2ebff}
+:root[data-m=mid][data-c=mavi]{--accent:#86b6ff;--atext:#a6c9ff;--line:#86b6ff;--area:#54555c}
 :root[data-c=sari]{--accent:#ffd21f;--atext:#ffd21f;--line:#ffd21f;--area:#332a06}
+:root[data-m=mid][data-c=sari]{--area:#675a38}
 :root[data-m=light][data-c=sari]{--on:#000;--accent:#ffc400;--atext:#7a5c00;--line:#9a7400;--area:#fff0bf}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -46,7 +50,8 @@ main{max-width:1040px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)
 #pick>svg{flex:none;stroke:var(--atext)}
 #pick{flex:1 1 auto}
 #mode{flex:none;width:36px;height:44px;margin:0 -8px 0 -4px;display:grid;place-items:center;color:var(--mute)}
-:root[data-m=light] #mode .sun,:root:not([data-m=light]) #mode .moon{display:none}
+#s::placeholder{color:var(--dim);opacity:1}
+#mode svg{display:none}:root[data-m=light] #mode .half,:root[data-m=mid] #mode .moon,:root[data-m=dark] #mode .sun{display:block}
 .lg{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;overflow:hidden;background:var(--box);color:#fff;font-size:12px;font-weight:600;box-shadow:0 0 0 1px var(--edge)}
 .lg img,.lg svg{display:block;width:100%;height:100%;object-fit:contain}.lg.r{border-radius:50%}
 #fresh{flex:none;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -102,7 +107,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <div class="top">
     <button type="button" id="pick" aria-haspopup="dialog"><span id="lg" hidden></span><b id="tk">DCA</b><span id="nm">hesaplayıcı</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></button>
     <span id="fresh"><i></i><span>yükleniyor</span></span>
-    <button type="button" id="mode"><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.300A8.300 8.300 0 0 1 9.700 4a8.300 8.300 0 1 0 10.300 10.300z"/></svg></button>
+    <button type="button" id="mode"><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="half" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.300A8.300 8.300 0 0 1 9.700 4a8.300 8.300 0 1 0 10.300 10.300z"/></svg></button>
   </div>
   <div id="val">…</div>
   <div class="sum"><span id="pl"></span><span id="inv"></span></div>
