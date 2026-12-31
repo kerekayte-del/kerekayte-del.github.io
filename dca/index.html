@@ -27,15 +27,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#000;--box:#1c1c1e;--ink:#fff;--mute:#c2c2c7;--dim:#98989d;--edge:transparent;--good:#2fd06e;--bad:#ff8a8a;--tip:#2c2c2e;--atext:#2fd06e;--line:#2fd06e;--area:#092a16;--accent:#20402e;--on:#6dde9a}
-:root[data-m=light]{color-scheme:light;--bg:#fff;--box:#f0f1f3;--ink:#000;--mute:#48484d;--dim:#6b6b70;--edge:rgba(0,0,0,.13);--good:#007537;--bad:#b3261e;--tip:#111113;--atext:#007537;--line:#00803c;--area:#e0f0e8;--accent:#c0dace;--on:#005226}
-:root[data-m=mid]{color-scheme:dark;--bg:#15202b;--box:#22303c;--ink:#fff;--mute:#a9b8c5;--dim:#93a1ae;--edge:transparent;--good:#3ddc7c;--bad:#ff8f8f;--tip:#32465a;--atext:#3ddc7c;--line:#3ddc7c;--area:#1b3e38;--accent:#275249;--on:#77e6a3}
-:root[data-c=mavi]{--atext:#5b9bff;--line:#5b9bff;--area:#121f33;--accent:#29354b;--on:#8cb9ff}
-:root[data-m=light][data-c=mavi]{--atext:#0a52e0;--line:#0a5cff;--area:#e2ebff;--accent:#c2d3f5;--on:#07399d}
-:root[data-m=mid][data-c=mavi]{--atext:#4db2f5;--line:#4db2f5;--area:#1e374b;--accent:#2b4a61;--on:#82c9f8}
-:root[data-c=sari]{--atext:#ffd21f;--line:#ffd21f;--area:#332a06;--accent:#49401e;--on:#ffe062}
-:root[data-m=mid][data-c=sari]{--area:#3a3c29;--accent:#4e5036;--on:#ffe062}
-:root[data-m=light][data-c=sari]{--atext:#7a5c00;--line:#9a7400;--area:#fff0bf;--accent:#f3e8c2;--on:#554000}
+:root{color-scheme:dark;--bg:#000;--box:#1c1c1e;--ink:#fff;--mute:#c2c2c7;--dim:#98989d;--edge:transparent;--good:#2fd06e;--bad:#ff8a8a;--tip:#2c2c2e;--atext:#2fd06e;--line:#2fd06e;--area:#092a16;--accent:#1e3027;--ring:#267646}
+:root[data-m=light]{color-scheme:light;--bg:#fff;--box:#f0f1f3;--ink:#000;--mute:#48484d;--dim:#6b6b70;--edge:rgba(0,0,0,.13);--good:#007537;--bad:#b3261e;--tip:#111113;--atext:#007537;--line:#00803c;--area:#e0f0e8;--accent:#d6e5df;--ring:#78b898}
+:root[data-m=mid]{color-scheme:dark;--bg:#15202b;--box:#22303c;--ink:#fff;--mute:#a9b8c5;--dim:#93a1ae;--edge:transparent;--good:#3ddc7c;--bad:#ff8f8f;--tip:#32465a;--atext:#3ddc7c;--line:#3ddc7c;--area:#1b3e38;--accent:#254343;--ring:#30865c}
+:root[data-c=mavi]{--atext:#5b9bff;--line:#5b9bff;--area:#121f33;--accent:#232a37;--ring:#3c5c8e}
+:root[data-m=light][data-c=mavi]{--atext:#0a52e0;--line:#0a5cff;--area:#e2ebff;--accent:#d7e1f4;--ring:#7da6f9}
+:root[data-m=mid][data-c=mavi]{--atext:#4db2f5;--line:#4db2f5;--area:#1e374b;--accent:#273e50;--ring:#387198}
+:root[data-c=sari]{--atext:#ffd21f;--line:#ffd21f;--area:#332a06;--accent:#35301e;--ring:#8e771e}
+:root[data-m=mid][data-c=sari]{--area:#3a3c29;--accent:#3a4239;--ring:#90812e}
+:root[data-m=light][data-c=sari]{--atext:#7a5c00;--line:#9a7400;--area:#fff0bf;--accent:#f2ecd8;--ring:#c5b27a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
@@ -71,7 +71,7 @@ main{max-width:1040px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)
 .set{display:grid;gap:10px;align-content:start}
 .seg{display:flex;gap:4px;background:var(--box);border-radius:13px;padding:4px}
 .seg button{flex:1;min-height:42px;border-radius:10px;color:var(--mute);white-space:nowrap}
-.seg button[aria-pressed=true]{background:var(--accent);color:var(--on);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--ring)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--box);border-radius:13px;padding:0 14px;min-height:50px;color:var(--mute)}
 .row input{background:none;border:0;outline-offset:6px;text-align:end;color:var(--ink);font-size:17px;font-weight:500;min-height:44px}
 .row:focus-within{outline:2px solid var(--atext)}.row input:focus-visible{outline:none}
