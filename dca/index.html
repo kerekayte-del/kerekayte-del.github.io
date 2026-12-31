@@ -123,9 +123,9 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     <h3>Nasıl hesaplanıyor</h3>
     <ul>
       <li>Her alım o günün kapanış fiyatından yapılır. Son gün için en son gelen fiyat kullanılır.</li>
-      <li>Günlük: verinin olduğu her gün alım yapılır. Hisse ve emtialarda bu her işlem günü, kriptoda takvimin her günüdür.</li>
+      <li>Günlük: takvimin her günü alım yapılır. Hafta sonları ve tatiller de sayılır.</li>
       <li>Haftalık: başlangıç gününden itibaren 7 günde bir alım yapılır. Aylık: her ay başlangıç günüyle aynı günde alım yapılır (ay o kadar uzun değilse ayın son günü).</li>
-      <li>Alım günü piyasanın kapalı olduğu bir güne denk gelirse, alım bir sonraki işlem gününün kapanış fiyatından yapılır.</li>
+      <li>Hisse ve emtia piyasaları hafta sonu ve tatillerde kapalıdır, o günlerde yeni fiyat oluşmaz. Kapalı güne denk gelen alım, piyasanın son kapanış fiyatından yapılmış sayılır.</li>
       <li>Hisselerde fiyatlar temettü ve bölünmelere göre düzeltilmiştir. Temettüler aynı hisseye yeniden yatırılmış kabul edilir. Gösterilen adet bu yüzden bugünkü adet karşılığıdır.</li>
       <li>Komisyon, vergi ve kur makası hesaba katılmaz.</li>
     </ul>
@@ -134,7 +134,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
       <li>Kripto: CoinMarketCap günlük kapanışları (UTC 23:59) ve son fiyatı. Binance'te işlem gören bir coin seçiliyken son fiyat Binance'in USDT paritesinden anlık gelir; geçmiş fiyatlar yine CoinMarketCap'tendir. Liste CoinMarketCap'in stablecoinler hariç ilk 100'üdür.</li>
       <li>ABD hisseleri: Yahoo Finance, temettü ve bölünme düzeltmeli kapanış. Liste, ABD borsalarında (NYSE, Nasdaq) işlem gören en büyük 50 şirkettir; yabancı şirketler dahil, şirket başına tek hisse sınıfı.</li>
       <li>BIST: İş Yatırım'ın sermaye artırımı ve temettüye göre düzeltilmiş TL kapanışı. Her günün fiyatı, o gün geçerli TCMB ABD doları döviz satış kuruna bölünerek dolara çevrilir (kur İş Yatırım verisinde birebir yer alır). TCMB kur yayımlamadığı günlerde ve 15:30'dan önce son yayımlanan kur kullanılır. Gün içi fiyat Yahoo Finance'ten alınır. Liste, İş Yatırım'daki piyasa değerine göre en büyük 50 hissedir.</li>
-      <li>Emtia: Yahoo Finance, en yakın vadeli işlem sözleşmesinin fiyatı (altın, gümüş, Brent, doğalgaz, bakır). Vade değişim günlerinde fiyat sıçrayabilir; örneğin doğalgazda 28–29 Ocak 2026.</li>
+      <li>Emtia: Yahoo Finance, en yakın vadeli işlem sözleşmesinin fiyatı (altın, gümüş, platin, paladyum, bakır, Brent, doğalgaz). Vade değişim günlerinde fiyat sıçrayabilir; örneğin doğalgazda 28–29 Ocak 2026.</li>
+      <li>Platin 2010, paladyum 2011 başından başlar; kaynağın daha eski verisinde aylarca boşluk var. Brent'te 14–29 Nisan 2009 kaynakta yok, o günlerde son fiyat geçerlidir.</li>
       <li>Logolar: kriptoda CoinMarketCap, hisselerde AllInvestView Ticker Logos. Doğru logosu bulunamayan şirkette baş harfler görünür.</li>
     </ul>
     <h3>Veri düzeltmeleri ve sınırlar</h3>
@@ -170,7 +171,7 @@ const nf=o=>new Intl.NumberFormat('tr-TR',o);
 const N2=nf({minimumFractionDigits:2,maximumFractionDigits:2}),N6=nf({maximumSignificantDigits:6}),N0=nf({});
 const usd=v=>{if(!isFinite(v))return'—';const a=Math.abs(v);return(v<0?'-$':'$')+(a>=1||a===0?N2:N6).format(a)};
 /* biriken adet: s anlamlı basamak, büyük sayılarda yuvarlamadan */
-const UNIT={XAU:'ons',XAG:'ons',BRENT:'varil',NATGAS:'MMBtu',COPPER:'libre'};
+const UNIT={XAU:'ons',XAG:'ons',XPT:'ons',XPD:'ons',BRENT:'varil',NATGAS:'MMBtu',COPPER:'libre'};
 const unit=()=>meta.c==='crypto'?meta.t:meta.c==='commodity'?UNIT[meta.t]||'birim':'adet';
 const qty=(v,s)=>nf(v>=10**(s-2)?{maximumFractionDigits:s>6?2:0}:{maximumSignificantDigits:s}).format(v)+' '+unit();
 const pad=n=>String(n).padStart(2,'0');
@@ -197,7 +198,7 @@ const mark=()=>marks.forEach(f=>f());
 const DOM=Object.fromEntries('AAPL:apple.com GOOGL:google.com MSFT:microsoft.com NVDA:nvidia.com AMZN:amazon.com SPCX:spacex.com ANT:anthropic.com AVGO:broadcom.com META:meta.com TSM:tsmc.com TSLA:tesla.com LLY:lilly.com SKHY:skhynix.com MU:micron.com V:visa.com JPM:jpmorganchase.com AMD:amd.com JNJ:jnj.com MA:mastercard.com CSCO:cisco.com ASML:asml.com ABBV:abbvie.com PLTR:palantir.com COST:costco.com CVX:chevron.com PANW:paloaltonetworks.com KO:coca-colacompany.com ORCL:oracle.com GE:geaerospace.com MRK:merck.com BAC:bankofamerica.com UNH:unitedhealthgroup.com INTC:intel.com ANET:arista.com NVS:novartis.com AZN:astrazeneca.com SHEL:shell.com HSBC:hsbc.com TMO:thermofisher.com NFLX:netflix.com TXN:ti.com CRWD:crowdstrike.com IBM:ibm.com MS:morganstanley.com CAT:caterpillar.com AMAT:appliedmaterials.com AMGN:amgen.com LRCX:lamresearch.com GS:goldmansachs.com WFC:wellsfargo.com SAP:sap.com TM:global.toyota BABA:alibabagroup.com NVO:novonordisk.com RY:rbc.com LIN:linde.com CRM:salesforce.com ABT:abbott.com MCD:mcdonalds.com PEP:pepsico.com DIS:thewaltdisneycompany.com C:citigroup.com AXP:americanexpress.com KLAC:kla.com ARM:arm.com QCOM:qualcomm.com SCHW:schwab.com TTE:totalenergies.com ISRG:intuitive.com NOW:servicenow.com APP:applovin.com GEV:gevernova.com BHP:bhp.com UBER:uber.com SHOP:shopify.com MUFG:mufg.jp SAN:santander.com T:att.com VZ:verizon.com BA:boeing.com BLK:blackrock.com SNDK:sandisk.com STX:seagate.com WDC:westerndigital.com DELL:dell.com ASELS:aselsan.com.tr QNBTR:qnb.com.tr TUPRS:tupras.com.tr GARAN:garantibbva.com.tr ENKAI:enka.com BIMAS:bim.com.tr THYAO:turkishairlines.com KCHOL:koc.com.tr ISCTR:isbank.com.tr AKBNK:akbank.com YKBNK:yapikredi.com.tr HALKB:halkbank.com.tr VAKBN:vakifbank.com.tr EREGL:erdemir.com.tr CCOLA:cci.com.tr FROTO:fordotosan.com.tr TCELL:turkcell.com.tr SAHOL:sabanci.com ENERY:enerya.com.tr DOCO:doco.com ISDMR:isdemir.com.tr TOASO:tofas.com.tr TTKOM:turktelekom.com.tr AHGAZ:ahlatcidogalgaz.com.tr ASTOR:astoras.com.tr ENJSA:enerjisa.com.tr TAVHL:tavhavalimanlari.com.tr BRSAN:borusanmannesmann.com SISE:sisecam.com.tr GUBRF:gubretas.com.tr MPARK:mlpcare.com PGSUS:flypgs.com OYAKC:oyakcimento.com RYGYO:reysasgyo.com.tr TRGYO:torunlargyo.com.tr QNBFK:qnbfl.com AKSEN:aksaenerji.com.tr ZRGYO:ziraatgyo.com.tr KTLEV:katilimevim.com.tr MGROS:migroskurumsal.com SASA:sasa.com.tr SELEC:selcukecza.com.tr TKFEN:tekfen.com.tr KLNMA:kalkinma.com.tr AGHOL:anadolugrubu.com.tr EKGYO:emlakkonut.com.tr AKFIS:akfeninsaat.com.tr SARKY:sarkuysan.com PETKM:petkim.com.tr OTKAR:otokar.com.tr TSKB:tskb.com.tr ALARK:alarko.com.tr DOHOL:doganholding.com.tr TTRAK:turktraktor.com.tr CIMSA:cimsa.com.tr HEKTS:hektas.com.tr KRDMD:kardemir.com SOKM:sokmarket.com.tr ANSGR:anadolusigorta.com.tr TURSG:turkiyesigorta.com.tr ALBRK:albaraka.com.tr SKBNK:sekerbank.com.tr DSTKF:destekfaktoring.com GENIL:genilac.com.tr ZOREN:zorluenerji.com.tr AYGAZ:aygaz.com.tr BRYAT:borusanyatirim.com LYDHO:lydiaholding.com ECILC:eczacibasi.com.tr NUHCM:nuhcimento.com.tr AKCNS:akcansa.com.tr DOAS:dogusotomotiv.com.tr TABGD:tabgida.com.tr MAGEN:margunenerji.com.tr BTCIM:baticim.com.tr SMRTG:smartsolar.com.tr ODINE:odine.com LOGO:logo.com.tr WMT:corporate.walmart.com XOM:corporate.exxonmobil.com PG:pginvestor.com'.split(' ').map(x=>x.split(':')));
 const LBG={ISCTR:'#1c2b4a',ABT:'#1c2b4a',WMT:'#0053e2'}; /* açık renkli saydam logolara koyu zemin */
 const ingot=(c,d,t)=>`<svg viewBox="0 0 32 32"><path d="M9.5 8h13L28 24H4z" fill="${c}"/><path d="M9.5 8h13l1 3h-15z" fill="#fff" opacity=".45"/><text x="16" y="21" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="700" fill="${d}">${t}</text></svg>`;
-const ICO={XAU:ingot('#f2c14e','#4a3200','Au'),XAG:ingot('#c9d1d9','#27313b','Ag'),COPPER:ingot('#d9814a','#3d1a06','Cu'),
+const ICO={XAU:ingot('#f2c14e','#4a3200','Au'),XAG:ingot('#c9d1d9','#27313b','Ag'),COPPER:ingot('#d9814a','#3d1a06','Cu'),XPT:ingot('#e8edf0','#1f2a33','Pt'),XPD:ingot('#a9b4c4','#141b26','Pd'),
   BRENT:'<svg viewBox="0 0 32 32"><path d="M16 4c5 6.5 8 10.6 8 15a8 8 0 0 1-16 0c0-4.400 3-8.500 8-15z" fill="#000" stroke="#e8e8ea" stroke-width="2"/><path d="M12.500 19.500a3.700 3.700 0 0 0 3.500 3.700" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round"/></svg>',
   NATGAS:'<svg viewBox="0 0 32 32"><path d="M17 3.500c1 5 7.500 8 7.500 15.500a8.500 8.500 0 0 1-17 0c0-3.500 1.700-5.700 3.500-7.500.3 2 1.200 3 2.300 3.500C13 11 14 6.500 17 3.500z" fill="#4aa8ff"/><path d="M16.300 16.500c.5 2.300 3.400 3.300 3.400 6a3.700 3.700 0 0 1-7.400 0c0-2.600 2.700-3.300 4-6z" fill="#d9efff"/></svg>'};
 const TINT=['#7a4b9e','#2f6f8f','#8f4a2f','#3b7a57','#8a3b62','#4a5aa8'];
@@ -218,17 +219,21 @@ function choose(f){
   else{const ok=k=>IDX.some(a=>a.f===k&&a.c===st.c);st.f=ok(st.f)?st.f:ok(st.l[st.c])?st.l[st.c]:(IDX.find(a=>a.c===st.c)||{}).f||''}
   st.l[st.c]=st.f;mark();load();bnOpen();
 }
+/* Kapalı günler (hafta sonu, tatil) son kapanışla doldurulur: her varlıkta takvimin her günü vardır */
+function fill(d,p){const D=[],P=[];for(let i=0;i<d.length;i++)for(let t=d[i],e=i+1<d.length?d[i+1]:t+1;t<e;t++){D.push(t);P.push(p[i])}return{d:D,p:P}}
 async function base(f){ /* temel geçmiş + sonraki günler, son fiyat hariç */
   if(cache[f])return cache[f];
   const j=await get('d/'+f+'.json'),d=[];let s=0;for(const g of j.g){s+=g;d.push(s)}
   let p=j.p;const R=REC[f];
   if(R){const rd=[];let q=0;for(const g of R.g){q+=g;rd.push(q)}const cut=lb(d,rd[0]);d.length=cut;p.length=cut;if(R.k!==1)p=p.map(v=>v*R.k);for(let i=0;i<rd.length;i++){d.push(rd[i]);p.push(R.p[i])}}
-  return cache[f]={d,p};
+  return cache[f]=fill(d,p);
 }
 function applyLive(f){
   const c=cache[f];if(!c)return;
-  const L=LIVE[f],d=c.d.slice(),p=c.p.slice(),n=d.length;
-  if(L){if(L[0]>d[n-1]){d.push(L[0]);p.push(L[1])}else if(L[0]===d[n-1])p[n-1]=L[1]}
+  const L=LIVE[f],d=c.d.slice(),p=c.p.slice(),end=()=>d[d.length-1];
+  const upto=t=>{while(end()<t){d.push(end()+1);p.push(p[p.length-1])}};
+  if(L&&L[0]>=end()){upto(L[0]);p[p.length-1]=L[1]}
+  if(NOW)upto(Math.floor(NOW.t/86400)); /* bugün kapalıysa da son fiyatla sayılır */
   series={d,p};
 }
 async function load(quiet){
@@ -289,7 +294,7 @@ function show(start){
   $('inv').replaceChildren(...(r?['yatırılan '+usd(r.inv)+' ·',qty(r.units,6)]:[]).flatMap((x,i)=>{const e=document.createElement('span');e.textContent=x;return i?[' ',e]:[e]}));$('d0').textContent=trd(r?r.firstBuy:start);
   $('px').textContent='1 '+(meta.c==='commodity'?unit():meta.t)+' = '+usd(series.p[end]);
   const rows=[...(r?[['Alım sayısı',N0.format(r.n)],['Biriken miktar',qty(r.units,8)],['Ortalama maliyet',usd(r.inv/r.units)],['İlk / son alım',trd(r.firstBuy)+' – '+trd(r.lastBuy)]]:[]),
-    ['Son fiyat',usd(series.p[end])],['Son fiyat zamanı',L&&L[2]?full(L[2]*1000).slice(0,16):trd(series.d[end])],['Veri başlangıcı',trd(series.d[0])],['Kaynak',meta.src],['Son güncelleme',upd?full(upd):'—']];
+    ['Son fiyat',usd(series.p[end])],['Son fiyat zamanı',L?L[2]?full(L[2]*1000).slice(0,16):trd(L[0]):trd(series.d[end])],['Veri başlangıcı',trd(series.d[0])],['Kaynak',meta.src],['Son güncelleme',upd?full(upd):'—']];
   $('info').replaceChildren(...rows.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;return[t,d]}));
   draw();
 }

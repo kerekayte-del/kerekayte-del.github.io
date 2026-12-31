@@ -13,6 +13,7 @@ Dosyalar site/ altında ve "dca-data" dalında durur:
   state.json  temel dosyaların son günleri: yeni veri bunlarla karşılaştırılır
   d/*.json    temel geçmiş (çoğu güncellemede değişmez)
 """
+from zoneinfo import ZoneInfo
 import html, json, os, re, sys, time, statistics, subprocess, zlib, datetime as dt, concurrent.futures as cf
 
 SITE = 'site'
@@ -75,7 +76,9 @@ def cmc_top100():
     return out
 
 KNOWN_BAD = {('TAO', '2023-03-05')}  # CMC'de açıkça hatalı ilk gün kaydı
-DATA_START = {'SHEL': '1989-01-18'}  # Yahoo'da bu tarihten önceki SHEL verisi tutarsız (tek günde x2, sık -%30)
+DATA_START = {'SHEL': '1989-01-18', 'XPT': '2010-01-01', 'XPD': '2011-01-01'}  # Yahoo'da bu tarihten önceki SHEL verisi tutarsız (tek günde x2, sık -%30)
+# Platin ve paladyumda Yahoo'nun daha eski verisinde aylarca boşluk var; eksiksiz olduğu yıldan başlatıldı.
+BASE_V = 2   # artırılınca emtia temelleri bir kez yeniden kurulur (2: yaz saatinde bir gün erkene kayan tarihler düzeltildi)
 
 def cmc_history(c):
     start = int(dt.datetime.fromisoformat(c['dateAdded'].replace('Z', '+00:00')).timestamp()) - 3 * 86400
@@ -104,7 +107,7 @@ def yahoo_chart(sym, full=True):
                 ok=lambda j: j['chart']['result'])['chart']['result'][0]
 
 def yahoo_rows(j, adj=True):
-    off = j['meta'].get('gmtoffset', 0)
+    tz = ZoneInfo(j['meta']['exchangeTimezoneName'])   # yaz/kış saati her gün için ayrı: gmtoffset yalnız bugünün farkını verir
     a = j['indicators'].get('adjclose', [{}])[0].get('adjclose') if adj else None
     c = j['indicators']['quote'][0]['close']
     rows = {}
@@ -112,7 +115,7 @@ def yahoo_rows(j, adj=True):
         p = a[i] if a else c[i]
         if p is None or c[i] is None or p <= 0:
             continue
-        rows[dt.datetime.utcfromtimestamp(t + off).date().isoformat()] = p
+        rows[dt.datetime.fromtimestamp(t, tz).date().isoformat()] = p
     return rows
 
 def yahoo_live(sym):
@@ -142,7 +145,8 @@ def us_top50():
         raise RuntimeError('ABD listesi eksik')
     return out[:50]
 
-COMMODITIES = [('Altın', 'XAU', 'GC=F'), ('Gümüş', 'XAG', 'SI=F'), ('Brent Petrol', 'BRENT', 'BZ=F'), ('Doğalgaz', 'NATGAS', 'NG=F'), ('Bakır', 'COPPER', 'HG=F')]
+COMMODITIES = [('Altın', 'XAU', 'GC=F'), ('Gümüş', 'XAG', 'SI=F'), ('Platin', 'XPT', 'PL=F'), ('Paladyum', 'XPD', 'PA=F'), ('Bakır', 'COPPER', 'HG=F'),
+               ('Brent Petrol', 'BRENT', 'BZ=F'), ('Doğalgaz', 'NATGAS', 'NG=F')]
 
 # ---------------- İş Yatırım + TCMB ----------------
 def isy_rows(t):
@@ -331,7 +335,7 @@ def refresh():
     for name, t, y in COMMODITIES:
         assets.append({'c': 'commodity', 't': t, 'n': name, 'f': 'cmd_' + re.sub(r'[^A-Za-z0-9]', '_', y), 'y': y})
     counts = {c: sum(a['c'] == c for a in assets) for c in SRC}
-    if counts != {'crypto': 100, 'us': 50, 'bist': 50, 'commodity': 5}:
+    if counts != {'crypto': 100, 'us': 50, 'bist': 50, 'commodity': len(COMMODITIES)}:
         raise RuntimeError(f'varlık sayıları hatalı: {counts}')
     try:
         rate = tcmb_today_selling()
@@ -340,6 +344,8 @@ def refresh():
     today = (dt.date.today() - EPOCH).days
     # temeli çok eskiyenler azar azar yeniden kurulur (120-360 gün arası, çalışma başına en çok 15)
     stale = [a['f'] for a in assets if a['f'] in state and today - state[a['f']][-1][0] > 120 + zlib.crc32(a['f'].encode()) % 240][:15]
+    if state.get('_v') != BASE_V:
+        stale += [a['f'] for a in assets if a['c'] == 'commodity']
 
     times, events = [], {}
     def job(a):
@@ -408,6 +414,8 @@ def refresh():
         if a['c'] == 'bist' and f not in pname and meta and meta.get('longName'):
             a['n'] = meta['longName']
         out.append(a)
+    if not any(err is not None and a['c'] == 'commodity' for a, *_, err in results):
+        state['_v'] = BASE_V
     if len(failed) > 20:
         raise RuntimeError(f'{len(failed)} varlığın verisi alınamadı: ' + ', '.join(failed[:30]))
     if failed:
@@ -473,14 +481,14 @@ def quick():
 FULL_AT = [(0, 20), (7, 20), (14, 45), (16, 30), (21, 20)]
 def full_due():
     try:
-        now = json.load(open(f'{SITE}/now.json'))
+        now = json.load(open(f'{SITE}/now.json')); old = json.load(open(f'{SITE}/state.json')).get('_v') != BASE_V
     except Exception:
         return True
     n = dt.datetime.utcfromtimestamp(NOW)
     marks = [dt.datetime(n.year, n.month, n.day, h, m) - dt.timedelta(days=d) for d in (0, 1) for h, m in FULL_AT]
     due = max(x for x in marks if x <= n)
     since = lambda k: dt.datetime.utcfromtimestamp(now.get(k, 0))
-    return since('tf') < due and (n - since('try')).total_seconds() > 1800   # başarısız denemeden sonra yarım saat bekle
+    return (old or since('tf') < due) and (n - since('try')).total_seconds() > 1800   # başarısız denemeden sonra yarım saat bekle
 
 def auto():
     if full_due():
