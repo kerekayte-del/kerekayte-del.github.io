@@ -113,7 +113,9 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 #yg .lg{position:absolute;left:0;top:0;width:26px;height:26px;will-change:transform}
 #yg .lg.para{background:#1f7a46;color:#fff;font:700 16px Georgia,serif;box-shadow:inset 0 0 0 1.5px #1f7a46,inset 0 0 0 2.5px #dff3e2}
 #yr{display:block;width:100%;height:34px;margin:4px 0 6px;accent-color:#14110a}
-#yk{width:100%;min-height:50px;border-radius:13px;background:#14110a;color:#ffd23f;font-size:22px;font-weight:600}
+#yd{display:flex;gap:8px}#ys{flex:none;width:62px;display:grid;place-items:center;border-radius:13px;background:var(--box);color:#14110a}#ys[hidden]{display:none}#ys[aria-pressed=true]{background:#14110a;color:#ffd23f}
+#ys svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#ys path:first-child{fill:currentColor}#ys .d,#ys[aria-pressed=true] .k{display:none}#ys[aria-pressed=true] .d{display:inline}
+#yk{flex:1;min-width:0;min-height:50px;border-radius:13px;background:#14110a;color:#ffd23f;font-size:22px;font-weight:600}
 #ybas{display:block;width:100%;min-height:44px;text-align:center}#ybas u{text-underline-offset:3px}
 #yl{display:flex;flex-wrap:wrap;gap:8px}
 #yl>*{display:flex;align-items:center;background:var(--box);border-radius:13px;min-height:44px}
@@ -189,11 +191,12 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <p id="ynot" role="status"></p>
   <div id="yg" role="img"><canvas id="yc"></canvas></div>
   <input id="yr" type="range" min="0" max="1000" value="1000" aria-label="Yarışı ileri geri sar">
-  <button type="button" id="yk">Koştur</button>
+  <div id="yd"><button type="button" id="yk">Koştur</button><button type="button" id="ys" aria-pressed="false" aria-label="Koşu sesi" title="Koşu sesi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="k" d="M16 9.5l5 5M21 9.5l-5 5"/><path class="d" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4"/></svg></button></div>
   <button type="button" id="ybas"></button>
   <div id="yl"></div>
   <p class="ipucu" id="yipu"></p>
   <p class="by" lang="en"><a href="https://www.allinvestview.com/tools/ticker-logos/" target="_blank" rel="noopener">Logos by AllInvestView</a></p>
+  <p class="by">Nal sesi: <a href="https://freesound.org/people/alanmcki/sounds/403026/" target="_blank" rel="noopener">Alan McKinney</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.tr" target="_blank" rel="noopener">CC BY 3.0</a>, düzenlendi</p>
 </section>
 </main>
 <dialog id="dlg" aria-label="Varlık seç">
@@ -234,7 +237,7 @@ const marks=[
   seg('c',CATS,Object.keys(CATS),()=>st.c,k=>{st.c=k;choose()}),
   seg('q',FREQ,['d','w','m'],()=>st.q,k=>{st.q=k;st.e=1;calc()}),
   seg('tab',{hesapla:'Hesapla',yaris:'Yarış'},['hesapla','yaris'],()=>document.documentElement.dataset.t||'hesapla',k=>tab(k)),
-  seg('yt',{kosu:'Koşu',nefes:'Nefes'},['kosu','nefes'],()=>Y.tur,k=>{Y.tur=k;try{localStorage.setItem('dca-yaris',k)}catch(e){}mark();if(!Y.raf)yDraw()}),
+  seg('yt',{kosu:'Koşu',nefes:'Nefes'},['kosu','nefes'],()=>Y.tur,k=>{Y.tur=k;try{localStorage.setItem('dca-yaris',k)}catch(e){}mark();zDug();if(!Y.raf)yDraw()}),
   seg('dc',CATS,Object.keys(CATS),()=>Y.c,k=>{Y.c=k;$('s').value='';mark();list();$('dlg').scrollTop=0})];
 const mark=()=>marks.forEach(f=>f());
 
@@ -465,11 +468,13 @@ const AYL=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos'
 /* t: saniye, sure: koşu süresi, son: bitişte durma payı, tam: 1 ise durmuş görüntü (boylar ve sıra birebir o günün değeri) */
 const Y={r:[],c:'crypto',slot:null,key:'',n:0,rows:[],F:[],V:[],S:[],P:[],H:[],dec:0,t:0,sure:48,son:1.6,tam:1,raf:0,at:0,tur:'kosu',net:0,agr:0};
 try{if(localStorage.getItem('dca-yaris')==='nefes')Y.tur='nefes'}catch(e){}
+const Z={ac:0,ctx:null,B:null,ana:null,is:null,key:null,l:[],p:0,f:null,cal:new Set()}; /* koşu sesi */
+try{if(localStorage.getItem('dca-ses')==='1')Z.ac=1}catch(e){}
 const nice=a=>a.c==='crypto'?a.n&&a.n.length<=9?a.n:a.t:a.c==='commodity'?a.n.split(' ')[0]:NICE[a.t]||a.t;
 const onYar=()=>document.documentElement.dataset.t==='yaris';
 function tab(k){
   const R=document.documentElement,was=onYar();R.dataset.t=k;document.dispatchEvent(new Event('dca-sekme'));mark();
-  if(onYar()!==was){scrollTo(0,0);if(onYar())yBuild(true);else yStop(1)}
+  if(onYar()!==was){scrollTo(0,0);if(onYar()){if(Z.ac)zKur();yBuild(true)}else yStop(1)}
 }
 const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=cl((x-a)/(b-a||1e-9));return x*x*(3-2*x)},TAU=Math.PI*2,rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 /* gecikmesiz yumuşatma: uçlarda pencere daralır, ilk ve son gün birebir kalır. Yalnızca çizimdeki akış için; yazan rakamlar hep gerçek */
@@ -603,18 +608,18 @@ function yDraw(){
 }
 /* durunca boylar ve sıra, yazan rakamlarla birebir aynı olana kadar kısaca yerine oturur */
 function yStop(hemen){
-  cancelAnimationFrame(Y.raf);Y.raf=0;$('yk').textContent='Koştur';if(hemen||Y.tam===1){Y.tam=1;return}
+  cancelAnimationFrame(Y.raf);Y.raf=0;$('yk').textContent='Koştur';zDur(Y.t<Y.sure+Y.son);if(hemen||Y.tam===1){Y.tam=1;return}
   let pr=0;const f=n=>{const dt=pr?Math.min(.05,(n-pr)/1e3):0;pr=n;Y.tam=Math.min(1,Y.tam+dt/.4);if(Y.tam<1)Y.raf=requestAnimationFrame(f);else Y.raf=0;yDraw()};Y.raf=requestAnimationFrame(f);
 }
 let yKos=false;
 function yGo(){
   cancelAnimationFrame(Y.raf);if(Y.sure<=0){Y.raf=0;yDraw();return}
-  if(Y.t>=Y.sure){Y.t=0;Y.tam=0}$('yk').textContent='Durdur';yKos=true;let pr=0;
+  if(Y.t>=Y.sure){Y.t=0;Y.tam=0}$('yk').textContent='Durdur';yKos=true;Z.p=Y.t;Z.f=null;if(Z.ac)zKur();let pr=0;
   const f=n=>{const ham=pr?(n-pr)/1e3:0,dt=Math.min(.05,ham);pr=n;
     /* telefon yetişemezse çizim keskinliği biraz düşer, akıcılık bozulmaz */
     if(ham<.2){Y.agr=mix(Y.agr||.016,ham,.05);if(Y.agr>.027&&Y.net>1.3){Y.net=Math.max(1.3,Y.net*.84);Y.agr=.018}}
     Y.tam=Math.max(0,Y.tam-dt/.4);Y.t+=dt;if(Y.t>=Y.sure+Y.son){Y.t=Y.sure+Y.son;yKos=false;yStop();yDraw();return}
-    Y.raf=requestAnimationFrame(f);yDraw()};
+    Y.raf=requestAnimationFrame(f);zKare();yDraw()};
   Y.raf=requestAnimationFrame(f);
 }
 function yTick(){ /* yeni fiyat: yarış koşmuyorsa son görüntüyü tazele */
@@ -631,6 +636,53 @@ function yChips(R){
     return d}),...(R.length<YMAX?[(()=>{const b=bt('+ Ekle');b.onclick=()=>ask(Y.r.length);return b})()]:[]));
   $('yipu').textContent='Değiştirmek için isme dokun. En fazla '+YMAX+' yarışmacı.';
 }
+/* ---- koşu sesi: her nal vuruşu, önde koşanın o an ekranda yere basan ayağıdır ---- */
+const ZD=['nal','toprak','kisneme1','kisneme2','puf1'],ZA=[[3.5,.8],[2.7,.62],[.9,.74],[0,1]];
+function zPlan(){ /* yarışın bütün vuruşları ve kişnemeleri, saniyesiyle */
+  const N=Y.P[0].length,w=TAU*1.85,F=new Float32Array(N),o=[],L=[],fz=j=>j*2.05;let f=null,son=-1;
+  for(let i=0;i<N;i++){
+    let j=0;for(let q=1;q<Y.P.length;q++)if(Y.P[q][i]<Y.P[j][i])j=q;const t=i/60;
+    if(f===null)f=fz(j);else{if(j!==son&&t>5&&t<Y.sure-3&&!(t-L[L.length-1]<7))L.push(t);
+      /* lider değişince ritim kopmaz, vuruşlar yeni liderin ayağına yavaşça kayar */
+      let d=(fz(j)-f)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;f+=cl(d*1.6,-1.7,1.7)/60}
+    son=j;F[i]=f}
+  const at=t=>{const x=cl(t*60,0,N-2),i=Math.floor(x);return mix(F[i],F[i+1],x-i)};
+  ZA.forEach(([ph,gu],i)=>{for(let k=-1;;k++){let t=(Math.PI/2-ph-F[0]+TAU*k)/w;for(let n=0;n<12;n++)t=(Math.PI/2-ph-at(Math.max(0,t))+TAU*k)/w;if(t>Y.sure+Y.son)break;if(t<0)continue;
+    const g=ss(0,.9,t)*(1-ss(Y.sure-.3,Y.sure+1.1,t))*gu*(.82+.3*rnd(i*13+k*7.3));if(g<.03)continue;const n=Math.floor(rnd(i*5+k*3.7+2)*10),r=.95+.1*rnd(k*1.9+i);
+    o.push([t,'nal',g*.78,r,.058+n*.22,.166],[t,'toprak',g*.78,r,.058+n*.3,.246])}});
+  o.push([.15,'kisneme1',1.17,1]);L.forEach((t,i)=>o.push([t+.1,i%2?'kisneme1':'kisneme2',.98,i%2?1.05:1]));o.push([Y.sure+.7,'puf1',1.17,1]);
+  Z.l=o.sort((a,b)=>a[0]-b[0]);Z.key=Y.P;
+}
+function zKur(){
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  if(!Z.ctx){
+    const c=Z.ctx=new C(),k=c.createDynamicsCompressor(),v=c.createConvolver(),g=c.createGain(),n=Math.floor(c.sampleRate*.28),b=c.createBuffer(2,n,c.sampleRate);Z.ana=c.createGain();
+    for(let q=0;q<2;q++){const d=b.getChannelData(q);let y=0;for(let i=0;i<n;i++){y+=.45*(Math.random()*2-1-y);d[i]=y*Math.exp(-i/n*6.5)}}
+    v.buffer=b;g.gain.value=.3;k.threshold.value=-12;k.knee.value=10;k.ratio.value=4;k.attack.value=.002;k.release.value=.14;
+    Z.ana.connect(k);Z.ana.connect(v);v.connect(g);g.connect(k);k.connect(c.destination);
+  }
+  clearTimeout(Z.uyu);if(Z.ctx.state!=='running')Z.ctx.resume().catch(()=>{});
+  return Z.is||(Z.is=Promise.all(ZD.map(d=>fetch('ses/'+d+'.mp3').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(x=>new Promise((ok,no)=>Z.ctx.decodeAudioData(x,ok,no))))).then(L=>{
+    Z.B={};ZD.forEach((d,i)=>{const a=L[i].getChannelData(0);let k=0;if(i<2){while(k<a.length&&Math.abs(a[k])<.08)k++;k=Math.max(0,k/L[i].sampleRate-.064)}Z.B[d]=[L[i],k]});return 1}).catch(()=>{Z.is=null;return 0}));
+}
+function zCal([,d,g,r,a,u],z){const s=Z.ctx.createBufferSource(),k=Z.ctx.createGain(),[b,ofs]=Z.B[d];s.buffer=b;s.playbackRate.value=r;k.gain.value=g;s.connect(k);k.connect(Z.ana);if(u)s.start(z,a+ofs,u);else s.start(z);Z.cal.add(s);s.onended=()=>{Z.cal.delete(s);k.disconnect()}}
+function zKare(){
+  const t=Y.t;if(!Z.ac||Y.tur==='nefes'||!Z.B||Z.ctx.state!=='running'||Y.rows.length!==Y.P.length){Z.p=t;Z.f=null;return}
+  if(Z.key!==Y.P)zPlan();
+  /* ses saati ile görüntü saati arasındaki fark yumuşakça izlenir */
+  const a=Z.ctx.currentTime,f=a-t,e=t+.14;if(Z.f===null||Math.abs(f-Z.f)>.09){Z.f=f;Z.p=Math.max(Z.p,t)}else Z.f+=(f-Z.f)*.04;
+  if(e>Z.p){for(const q of Z.l)if(q[0]>=Z.p&&q[0]<e)zCal(q,Math.max(a,q[0]+Z.f+.03));Z.p=e}
+}
+function zSus(){for(const s of Z.cal)try{s.stop()}catch(e){}Z.cal.clear()}
+function zDur(kes){if(!Z.ctx)return;if(kes)zSus();clearTimeout(Z.uyu);Z.uyu=setTimeout(()=>{if(!Y.raf)Z.ctx.suspend().catch(()=>{})},3500)}
+function zDug(){const b=$('ys');b.hidden=Y.tur==='nefes'||!(window.AudioContext||window.webkitAudioContext);b.setAttribute('aria-pressed',!!Z.ac);if(b.hidden)zSus()}
+$('ys').onclick=async()=>{
+  Z.ac=Z.ac?0:1;try{localStorage.setItem('dca-ses',Z.ac)}catch(e){}zDug();if(!Z.ac){zSus();return}
+  const ok=await zKur();if(!ok){if(Z.ac){Z.ac=0;zDug();$('ynot').textContent='Ses yüklenemedi, birazdan yeniden dene.'}return}
+  if(Z.ac&&!Z.cal.size&&onYar()&&Y.tur!=='nefes'){zCal([0,'kisneme2',.9,1],Z.ctx.currentTime+.02);if(!Y.raf)zDur(0)}
+};
+document.addEventListener('visibilitychange',()=>{if(!Z.ctx)return;if(document.hidden){zSus();Z.ctx.suspend().catch(()=>{})}else if(Y.raf&&Z.ac)Z.ctx.resume().catch(()=>{})});
+zDug();
 $('yk').onclick=()=>{if(Y.raf&&yKos){yKos=false;yStop()}else yGo()};
 $('yr').addEventListener('input',()=>{yKos=false;yStop(1);const v=+$('yr').value;Y.t=v>=1000?Y.sure+Y.son:v/1000*Y.sure;yDraw()});
 $('ybas').onclick=()=>tab('hesapla');
